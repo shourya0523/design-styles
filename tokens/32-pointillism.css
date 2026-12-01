@@ -1,0 +1,23 @@
+/* Pointillism — design tokens */
+@import url('https://fonts.googleapis.com/css2?family=Fraunces&family=Work+Sans&display=swap');
+:root{
+  --color-bg: #F6D9E8;
+  --color-surface: #FFF8F2;
+  --color-ink: #121011;
+  --color-muted: #615A57;
+  --color-primary: #CC9771;
+  --color-secondary: #7A9CC6;
+  --color-accent: #E86A92;
+  --color-line: #CBBAC1;
+  --font-display: 'Fraunces', serif;
+  --font-body: 'Work Sans', system-ui, sans-serif;
+  --radius-sm: 4px;
+  --radius-md: 12px;
+  --radius-lg: 999px;
+  --border: none;  /* dotted borders (border-style:dotted) */
+  --shadow: none;  /* none */
+}
+body{background:var(--color-bg);color:var(--color-ink);font-family:var(--font-body)}
+h1,h2,h3{font-family:var(--font-display)}
+/* signature snippet */
+.stipple{background:radial-gradient(#121011 1px,transparent 1.6px) 0 0/6px 6px;-webkit-mask:linear-gradient(#000,transparent)}

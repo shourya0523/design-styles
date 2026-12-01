@@ -1,0 +1,23 @@
+/* Bento Box — design tokens */
+@import url('https://fonts.googleapis.com/css2?family=Inter&display=swap');
+:root{
+  --color-bg: #F5F5F7;
+  --color-surface: #FFFFFF;
+  --color-ink: #1D1D1F;
+  --color-muted: #6E6E73;
+  --color-primary: #0071E3;
+  --color-secondary: #303735;
+  --color-accent: #7C5CFF;
+  --color-line: #E5E5EA;
+  --font-display: 'Inter', serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-lg: 32px;
+  --border: 1px solid var(--color-line);  /* 1px solid #E5E5EA (or none) */
+  --shadow: 0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.06);  /* 0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.06) */
+}
+body{background:var(--color-bg);color:var(--color-ink);font-family:var(--font-body)}
+h1,h2,h3{font-family:var(--font-display)}
+/* signature snippet */
+.bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:180px;gap:16px}.bento>.w2{grid-column:span 2}.bento>.h2{grid-row:span 2}.bento>*{border-radius:24px;background:#fff;padding:24px}

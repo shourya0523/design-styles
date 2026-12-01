@@ -1,0 +1,23 @@
+/* Conceptual Sketch — design tokens */
+@import url('https://fonts.googleapis.com/css2?family=Caveat&family=Kalam&display=swap');
+:root{
+  --color-bg: #F7F0E6;
+  --color-surface: #FFFFFF;
+  --color-ink: #211D1C;
+  --color-muted: #737C6F;
+  --color-primary: #2E7D4F;
+  --color-secondary: #E8E2D4;
+  --color-accent: #E4572E;
+  --color-line: #ADB7A5;
+  --font-display: 'Caveat', serif;
+  --font-body: 'Kalam', system-ui, sans-serif;
+  --radius-sm: 2px;
+  --radius-md: 6px;
+  --radius-lg: 12px;
+  --border: 1.5px solid var(--color-line);  /* 1.5px wobbly stroke (Rough.js) */
+  --shadow: none;  /* none; or offset pencil-hatch shadow */
+}
+body{background:var(--color-bg);color:var(--color-ink);font-family:var(--font-body)}
+h1,h2,h3{font-family:var(--font-display)}
+/* signature snippet */
+.graph{background:linear-gradient(#0000 23px,#ADB7A555 24px),linear-gradient(90deg,#0000 23px,#ADB7A555 24px);background-size:24px 24px}

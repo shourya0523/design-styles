@@ -1,0 +1,23 @@
+/* Mid-Century Modern — design tokens */
+@import url('https://fonts.googleapis.com/css2?family=Josefin+Sans&family=Work+Sans&display=swap');
+:root{
+  --color-bg: #FDFBF1;
+  --color-surface: #FAF1D6;
+  --color-ink: #020938;
+  --color-muted: #5B6E93;
+  --color-primary: #F07732;
+  --color-secondary: #2E8B8B;
+  --color-accent: #F2B630;
+  --color-line: #6C3748;
+  --font-display: 'Josefin Sans', serif;
+  --font-body: 'Work Sans', system-ui, sans-serif;
+  --radius-sm: 0px;
+  --radius-md: 12px;
+  --radius-lg: 999px;
+  --border: none;  /* none */
+  --shadow: none;  /* none */
+}
+body{background:var(--color-bg);color:var(--color-ink);font-family:var(--font-body)}
+h1,h2,h3{font-family:var(--font-display)}
+/* signature snippet */
+.kidney{border-radius:60% 40% 55% 45%/50% 60% 40% 50%}

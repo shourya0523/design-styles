@@ -1,0 +1,23 @@
+/* Surrealism — design tokens */
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans&display=swap');
+:root{
+  --color-bg: #ECDED3;
+  --color-surface: #FFFFFF;
+  --color-ink: #281817;
+  --color-muted: #636D71;
+  --color-primary: #DF1134;
+  --color-secondary: #81AACF;
+  --color-accent: #E8B04B;
+  --color-line: #A2AFBC;
+  --font-display: 'DM Serif Display', serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+  --radius-sm: 0px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --border: none;  /* none */
+  --shadow: none;  /* realistic cast shadows on impossible objects */
+}
+body{background:var(--color-bg);color:var(--color-ink);font-family:var(--font-body)}
+h1,h2,h3{font-family:var(--font-display)}
+/* signature snippet */
+.float{animation:f 6s ease-in-out infinite}@keyframes f{50%{transform:translateY(-12px) rotate(1deg)}}

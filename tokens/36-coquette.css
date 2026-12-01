@@ -1,0 +1,23 @@
+/* Coquette — design tokens */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,700;1,400&display=swap');
+:root{
+  --color-bg: #FAF6F6;
+  --color-surface: #FFFFFF;
+  --color-ink: #613A3E;
+  --color-muted: #A87C76;
+  --color-primary: #F4B6C2;
+  --color-secondary: #CED2DA;
+  --color-accent: #D9415D;
+  --color-line: #EBD9DA;
+  --font-display: 'Playfair Display', serif;
+  --font-body: 'Lora', system-ui, sans-serif;
+  --radius-sm: 6px;
+  --radius-md: 16px;
+  --radius-lg: 999px;
+  --border: 1px solid var(--color-line);  /* 1px solid #EBD9DA, ribbon tabs */
+  --shadow: 0 10px 30px rgba(217,65,93,.12);  /* 0 10px 30px rgba(217,65,93,.12) */
+}
+body{background:var(--color-bg);color:var(--color-ink);font-family:var(--font-body)}
+h1,h2,h3{font-family:var(--font-display)}
+/* signature snippet */
+.pearl{background:radial-gradient(circle at 35% 30%,#fff,#EBD9DA 60%,#C9B8BB);border-radius:50%}

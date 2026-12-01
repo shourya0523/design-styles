@@ -1,0 +1,23 @@
+/* Bohemian — design tokens */
+@import url('https://fonts.googleapis.com/css2?family=Shrikhand&family=Lora:ital,wght@0,400;0,700;1,400&display=swap');
+:root{
+  --color-bg: #FAF3E7;
+  --color-surface: #E8DBC9;
+  --color-ink: #392E26;
+  --color-muted: #94786A;
+  --color-primary: #BE8D5B;
+  --color-secondary: #94AF8B;
+  --color-accent: #D9A23A;
+  --color-line: #D2B293;
+  --font-display: 'Shrikhand', serif;
+  --font-body: 'Lora', system-ui, sans-serif;
+  --radius-sm: 6px;
+  --radius-md: 16px;
+  --radius-lg: 999px;
+  --border: none;  /* none or 1.5px terracotta */
+  --shadow: 0 6px 18px rgba(57,46,38,.12);  /* 0 6px 18px rgba(57,46,38,.12) */
+}
+body{background:var(--color-bg);color:var(--color-ink);font-family:var(--font-body)}
+h1,h2,h3{font-family:var(--font-display)}
+/* signature snippet */
+.arch{border-radius:999px 999px 0 0;overflow:hidden}

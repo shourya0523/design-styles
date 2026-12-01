@@ -1,0 +1,23 @@
+/* Nautical — design tokens */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Libre+Franklin&display=swap');
+:root{
+  --color-bg: #F5EDDE;
+  --color-surface: #FFFFFF;
+  --color-ink: #14284B;
+  --color-muted: #76677A;
+  --color-primary: #1F3F7A;
+  --color-secondary: #C8102E;
+  --color-accent: #B8955A;
+  --color-line: #AAC7C8;
+  --font-display: 'Playfair Display', serif;
+  --font-body: 'Libre Franklin', system-ui, sans-serif;
+  --radius-sm: 2px;
+  --radius-md: 6px;
+  --radius-lg: 12px;
+  --border: 2px solid var(--color-line);  /* 2px navy; rope-pattern borders */
+  --shadow: 0 2px 0 #14284B;  /* 0 2px 0 #14284B */
+}
+body{background:var(--color-bg);color:var(--color-ink);font-family:var(--font-body)}
+h1,h2,h3{font-family:var(--font-display)}
+/* signature snippet */
+.stripes{background:repeating-linear-gradient(180deg,#14284B 0 12px,#FFFFFF 12px 24px)}

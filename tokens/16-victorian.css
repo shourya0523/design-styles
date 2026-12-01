@@ -1,0 +1,23 @@
+/* Victorian — design tokens */
+@import url('https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Libre+Caslon+Text&display=swap');
+:root{
+  --color-bg: #F7ECD4;
+  --color-surface: #E7D2B0;
+  --color-ink: #2B1E17;
+  --color-muted: #8D7059;
+  --color-primary: #7B1E22;
+  --color-secondary: #2F4A36;
+  --color-accent: #B69273;
+  --color-line: #594437;
+  --font-display: 'Abril Fatface', serif;
+  --font-body: 'Libre Caslon Text', system-ui, sans-serif;
+  --radius-sm: 0px;
+  --radius-md: 2px;
+  --radius-lg: 4px;
+  --border: none;  /* double rules, ornamental corners */
+  --shadow: none;  /* none; engraved depth */
+}
+body{background:var(--color-bg);color:var(--color-ink);font-family:var(--font-body)}
+h1,h2,h3{font-family:var(--font-display)}
+/* signature snippet */
+.playbill h1,.playbill h2{text-align:center;margin:.1em 0}.rule{border-top:3px double var(--line)}

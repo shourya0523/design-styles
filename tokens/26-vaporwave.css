@@ -1,0 +1,24 @@
+/* Vaporwave — design tokens */
+@import url('https://fonts.googleapis.com/css2?family=VT323&family=Space+Mono&display=swap');
+:root{
+  --color-bg: #B8E3F2;
+  --color-surface: #D3D8DF;
+  --color-ink: #1515A7;
+  --color-muted: #5B4C7A;
+  --color-primary: #FF71CE;
+  --color-secondary: #01CDFE;
+  --color-accent: #B967FF;
+  --color-line: #05FFA1;
+  --font-display: 'VT323', serif;
+  --font-body: 'Space Mono', system-ui, sans-serif;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --border: 2px solid var(--color-line);  /* Win95 bevel: 2px outset */
+  --shadow: inset -1px -1px #0a0a0a, inset 1px 1px #fff;  /* inset -1px -1px #0a0a0a, inset 1px 1px #fff */
+}
+body{background:var(--color-bg);color:var(--color-ink);font-family:var(--font-body)}
+h1,h2,h3{font-family:var(--font-display)}
+/* signature snippet */
+.checker{background:conic-gradient(#FF71CE 25%,#fff 0 50%,#FF71CE 0 75%,#fff 0) 0 0/40px 40px}
+.vapor{background:linear-gradient(180deg,#FF71CE,#B967FF 50%,#01CDFE)}

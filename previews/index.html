@@ -1,0 +1,601 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lumen in 50 design styles</title>
+  <meta name="description" content="One landing page for a fictional note app, rendered in 50 design styles.">
+  <style>
+    :root { --bg:#f6f5f2; --surface:#fff; --ink:#1b1b1b; --muted:#5c5a55; --line:#dcd9d2; --accent:#2f5bea; }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+    .wrap { width: min(100% - 2rem, 80rem); margin-inline: auto; }
+    header { padding: 3rem 0 1.5rem; }
+    h1 { font-size: clamp(1.8rem, 5vw, 2.8rem); line-height: 1.1; margin: 0 0 .5rem; letter-spacing: -.02em; }
+    .lede { color: var(--muted); max-width: 60ch; margin: 0; }
+    .tools { position: sticky; top: 0; z-index: 2; background: color-mix(in srgb, var(--bg) 92%, transparent);
+             backdrop-filter: blur(8px); padding: 1rem 0; border-bottom: 1px solid var(--line); }
+    .search { display: flex; gap: .75rem; align-items: center; flex-wrap: wrap; }
+    .search input { flex: 1 1 16rem; min-width: 0; font: inherit; padding: .7rem 1rem; border: 1px solid var(--line);
+                    border-radius: 10px; background: var(--surface); color: var(--ink); }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .count { color: var(--muted); font-size: .9rem; white-space: nowrap; }
+    .chips { display: flex; gap: .5rem; margin-top: .75rem; overflow-x: auto; padding-bottom: .25rem; scrollbar-width: thin; }
+    .chip { flex: none; font: inherit; font-size: .85rem; padding: .35rem .8rem; border-radius: 999px; cursor: pointer;
+            border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
+    .chip[aria-pressed="true"] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+    :is(input, .chip, .card__link):focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    .grid { list-style: none; padding: 1.5rem 0 4rem; margin: 0; display: grid; gap: 1.25rem;
+            grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); }
+    .card__link { display: block; height: 100%; text-decoration: none; color: inherit; background: var(--surface);
+                  border: 1px solid var(--line); border-radius: 14px; overflow: hidden; transition: transform .15s, box-shadow .15s; }
+    .card__link:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(0,0,0,.08); }
+    @media (prefers-reduced-motion: reduce) { .card__link { transition: none; } .card__link:hover { transform: none; } }
+    .card__thumb { aspect-ratio: 16 / 10; background: #e9e7e2; display: grid; place-items: center; color: var(--muted); font-size: .9rem; border-bottom: 1px solid var(--line); }
+    .card__thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+    .card__body { padding: .9rem 1rem 1.1rem; }
+    .card__num { margin: 0; font-size: .8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .card__name { margin: .1rem 0 .3rem; font-size: 1.1rem; }
+    .card__essence { margin: 0; font-size: .9rem; color: var(--muted); }
+    .empty { padding: 3rem 0; color: var(--muted); }
+    footer { padding: 2rem 0 3rem; color: var(--muted); font-size: .85rem; border-top: 1px solid var(--line); }
+  </style>
+</head>
+<body>
+  <header class="wrap">
+    <h1>Lumen in 50 design styles</h1>
+    <p class="lede">The same landing page for a fictional note-taking app, rebuilt in each style from the library. Same copy and structure every time, so only the style changes.</p>
+  </header>
+  <div class="tools">
+    <div class="wrap">
+      <div class="search" role="search">
+        <label for="q" class="sr-only">Search styles</label>
+        <input id="q" type="search" placeholder="Search by name, number, or mood, e.g. “retro” or “17”" autocomplete="off">
+        <span class="count" id="count" aria-live="polite">50 styles</span>
+      </div>
+      <div class="chips" role="group" aria-label="Filter by mood">
+        <button type="button" class="chip" aria-pressed="true" data-mood="">All</button>
+        <button type="button" class="chip" aria-pressed="false" data-mood="Luxury">Luxury</button>
+        <button type="button" class="chip" aria-pressed="false" data-mood="Calm">Calm</button>
+        <button type="button" class="chip" aria-pressed="false" data-mood="Ornate">Ornate</button>
+        <button type="button" class="chip" aria-pressed="false" data-mood="Dark">Dark</button>
+        <button type="button" class="chip" aria-pressed="false" data-mood="Tech">Tech</button>
+        <button type="button" class="chip" aria-pressed="false" data-mood="Loud">Loud</button>
+        <button type="button" class="chip" aria-pressed="false" data-mood="Retro internet &amp; nostalgia">Retro internet &amp; nostalgia</button>
+        <button type="button" class="chip" aria-pressed="false" data-mood="Playful">Playful</button>
+        <button type="button" class="chip" aria-pressed="false" data-mood="Raw">Raw</button>
+        <button type="button" class="chip" aria-pressed="false" data-mood="Place-themed">Place-themed</button>
+      </div>
+    </div>
+  </div>
+  <main class="wrap">
+    <ul class="grid" id="grid">
+      <li class="card" data-search="01 neoclassical marble, columns and restraint: greco-roman order with a modern editorial edge. luxury" data-moods="Luxury">
+        <a class="card__link" href="01-neoclassical/index.html">
+          <div class="card__thumb"><img src="_shots/thumbs/01-neoclassical.jpg" alt="" loading="lazy" width="640" height="400"></div>
+          <div class="card__body">
+            <p class="card__num">01</p>
+            <h2 class="card__name">Neoclassical</h2>
+            <p class="card__essence">Marble, columns and restraint: Greco-Roman order with a modern editorial edge.</p>
+          </div>
+        </a>
+      </li>
+      <li class="card" data-search="02 baroque drama and excess: gilded ornament, deep shadow and theatrical light. ornate" data-moods="Ornate">
+        <a class="card__link" href="02-baroque/index.html">
+          <div class="card__thumb"><img src="_shots/thumbs/02-baroque.jpg" alt="" loading="lazy" width="640" height="400"></div>
+          <div class="card__body">
+            <p class="card__num">02</p>
+            <h2 class="card__name">Baroque</h2>
+            <p class="card__essence">Drama and excess: gilded ornament, deep shadow and theatrical light.</p>
+          </div>
+        </a>
+      </li>
+      <li class="card" data-search="03 aurora iridescent light in motion: glowing gradients drifting over darkness. tech" data-moods="Tech">
+        <a class="card__link" href="03-aurora/index.html">
+          <div class="card__thumb"><img src="_shots/thumbs/03-aurora.jpg" alt="" loading="lazy" width="640" height="400"></div>
+          <div class="card__body">
+            <p class="card__num">03</p>
+            <h2 class="card__name">Aurora</h2>
+            <p class="card__essence">Iridescent light in motion: glowing gradients drifting over darkness.</p>
+          </div>
+        </a>
+      </li>
+      <li class="card" data-search="04 ethereal dreamlike softness: blurred motion, haze and whispered contrast. calm" data-moods="Calm">
+        <a class="card__link" href="04-ethereal/index.html">
+          <div class="card__thumb"><img src="_shots/thumbs/04-ethereal.jpg" alt="" loading="lazy" width="640" height="400"></div>
+          <div class="card__body">
+            <p class="card__num">04</p>
+            <h2 class="card__name">Ethereal</h2>
+            <p class="card__essence">Dreamlike softness: blurred motion, haze and whispered contrast.</p>
+          </div>
+        </a>
+      </li>
+      <li class="card" data-search="05 filigree fine metalwork lines: lace-like ornament framing precious content. ornate" data-moods="Ornate">
+        <a class="card__link" href="05-filigree/index.html">
+          <div class="card__thumb"><img src="_shots/thumbs/05-filigree.jpg" alt="" loading="lazy" width="640" height="400"></div>
+          <div class="card__body">
+            <p class="card__num">05</p>
+            <h2 class="card__name">Filigree</h2>
+            <p class="card__essence">Fine metalwork lines: lace-like ornament framing precious content.</p>
+          </div>
+        </a>
+      </li>
+      <li class="card" data-search="06 acanthus leaf ornament: classical foliage in stone, morris-style vines and sage greens. ornate" data-moods="Ornate">
+        <a class="card__link" href="06-acanthus/index.html">
+          <div class="card__thumb"><img src="_shots/thumbs/06-acanthus.jpg" alt="" loading="lazy" width="640" height="400"></div>
+          <div class="card__body">
+            <p class="card__num">06</p>
+            <h2 class="card__name">Acanthus</h2>
+            <p class="card__essence">Leaf ornament: classical foliage in stone, Morris-style vines and sage greens.</p>
+          </div>
+        </a>
+      </li>
+      <li class="card" data-search="07 anthropomorphic objects and animals with personality: expressive characters carry the message. playful" data-moods="Playful">
+        <a class="card__link" href="07-anthropomorphic/index.html">
+          <div class="card__thumb"><img src="_shots/thumbs/07-anthropomorphic.jpg" alt="" loading="lazy" width="640" height="400"></div>
+          <div class="card__body">
+            <p class="card__num">07</p>
+            <h2 class="card__name">Anthropomorphic</h2>
+            <p class="card__essence">Objects and animals with personality: expressive characters carry the message.</p>
+          </div>
+        </a>
+      </li>
+      <li class="card" data-search="08 pixel art visible grid, limited palette: 8/16-bit nostalgia. retro internet &amp; nostalgia" data-moods="Retro internet &amp; nostalgia">
+        <a class="card__link" href="08-pixel-art/index.html">
+          <div class="card__thumb"><img src="_shots/thumbs/08-pixel-art.jpg" alt="" loading="lazy" width="640" height="400"></div>
+          <div class="card__body">
+            <p class="card__num">08</p>
+            <h2 class="card__name">Pixel Art</h2>
+            <p class="card__essence">Visible grid, limited palette: 8/16-bit nostalgia.</p>
+          </div>
+        </a>
+      </li>
+      <li class="card" data-search="09 conceptual sketch pencil and ink thinking made visible: loose lines, annotations, paper. raw" data-moods="Raw">
+        <a class="card__link" href="09-conceptual-sketch/index.html">
+          <div class="card__thumb"><img src="_shots/thumbs/09-conceptual-sketch.jpg" alt="" loading="lazy" width="640" height="400"></div>
+          <div class="card__body">
+            <p class="card__num">09</p>
+            <h2 class="card__name">Conceptual Sketch</h2>
+            <p class="card__essence">Pencil and ink thinking made visible: loose lines, annotations, paper.</p>
+          </div>
+        </a>
+      </li>
+      <li class="card" data-search="10 luxury typography type is the brand: high-contrast serifs, wide tracking, silence. luxury" data-moods="Luxury">
+        <a class="card__link" href="10-luxury-typography/index.html">
+          <div class="card__thumb"><img src="_shots/thumbs/10-luxury-typography.jpg" alt="" loading="lazy" width="640" height="400"></div>
+          <div class="card__body">
+            <p class="card__num">10</p>
+            <h2 class="card__name">Luxury Typography</h2>
+            <p class="card__essence">Type is the brand: high-contrast serifs, wide tracking, silence.</p>
+          </div>
+        </a>
+      </li>
+      <li class="card" data-search="11 japandi japanese calm meets scandinavian warmth: wood, linen, air. calm" data-moods="Calm">
+        <a class="card__link" href="11-japandi/index.html">
+          <div class="card__thumb"><img src="_shots/thumbs/11-japandi.jpg" alt="" loading="lazy" width="640" height="400"></div>
+          <div class="card__body">
+            <p class="card__num">11</p>
+            <h2 class="card__name">Japandi</h2>
+            <p class="card__essence">Japanese calm meets Scandinavian warmth: wood, linen, air.</p>
+          </div>
+        </a>
+      </li>
+      <li class="card" data-search="12 memphis 1980s milan: squiggles, clashing primaries, confetti geometry. loud" data-moods="Loud">
+        <a class="card__link" href="12-memphis/index.html">
+          <div class="card__thumb"><img src="_shots/thumbs/12-memphis.jpg" alt="" loading="lazy" width="640" height="400"></div>
+          <div class="card__body">
+            <p class="card__num">12</p>
+            <h2 class="card__name">Memphis</h2>
+            <p class="card__essence">1980s Milan: squiggles, clashing primaries, confetti geometry.</p>
+          </div>
+        </a>
+      </li>
+      <li class="card" data-search="13 bohemian warm, layered, handmade: suns, leaves and earthy jewel tones. calm" data-moods="Calm">
+        <a class="card__link" href="13-bohemian/index.html">
+          <div class="card__thumb"><img src="_shots/thumbs/13-bohemian.jpg" alt="" loading="lazy" width="640" height="400"></div>
+          <div class="card__body">
+            <p class="card__num">13</p>
+            <h2 class="card__name">Bohemian</h2>
+            <p class="card__essence">Warm, layered, handmade: suns, leaves and earthy jewel tones.</p>
+          </div>
+        </a>
+      </li>
+      <li class="card" data-search="14 shabby chic faded romance: whitewash, soft florals, worn edges. " data-moods="">
+        <a class="card__link" href="14-shabby-chic/index.html">
+          <div class="card__thumb"><img src="_shots/thumbs/14-shabby-chic.jpg" alt="" loading="lazy" width="640" height="400"></div>
+          <div class="card__body">
+            <p class="card__num">14</p>
+            <h2 class="card__name">Shabby Chic</h2>
+            <p class="card__essence">Faded romance: whitewash, soft florals, worn edges.</p>
+          </div>
+        </a>
+      </li>
+      <li class="card" data-search="15 farmhouse / cottagecore countryside nostalgia: gardens, gingham and storybook illustration. calm" data-moods="Calm">
+        <a class="card__link" href="15-farmhouse-cottagecore/index.html">
+          <div class="card__thumb"><img src="_shots/thumbs/15-farmhouse-cottagecore.jpg" alt="" loading="lazy" width="640" height="400"></div>
+          <div class="card__body">
+            <p class="card__num">15</p>
+            <h2 class="card__name">Farmhouse / Cottagecore</h2>
+            <p class="card__essence">Countryside nostalgia: gardens, gingham and storybook illustration.</p>
+          </div>
+        </a>
+      </li>
+      <li class="card" data-search="16 victorian ornate victorian print: decorative type, damask and gilded frames. ornate" data-moods="Ornate">
+        <a class="card__link" href="16-victorian/index.html">
+          <div class="card__thumb"><img src="_shots/thumbs/16-victorian.jpg" alt="" loading="lazy" width="640" height="400"></div>
+          <div class="card__body">
+            <p class="card__num">16</p>
+            <h2 class="card__name">Victorian</h2>
+            <p class="card__essence">Ornate Victorian print: decorative type, damask and gilded frames.</p>
+          </div>
+        </a>
+      </li>
+      <li class="card" data-search="17 art deco jazz-age glamour: gold geometry, sunbursts and stepped symmetry. luxury" data-moods="Luxury">
+        <a class="card__link" href="17-art-deco/index.html">
+          <div class="card__thumb"><img src="_shots/thumbs/17-art-deco.jpg" alt="" loading="lazy" width="640" height="400"></div>
+          <div class="card__body">
+            <p class="card__num">17</p>
+            <h2 class="card__name">Art Deco</h2>
+            <p class="card__essence">Jazz-age glamour: gold geometry, sunbursts and stepped symmetry.</p>
+          </div>
+        </a>
+      </li>
+      <li class="card" data-search="18 art nouveau whiplash curves and flowers: mucha-style organic ornament. ornate" data-moods="Ornate">
+        <a class="card__link" href="18-art-nouveau/index.html">
+          <div class="card__thumb"><img src="_shots/thumbs/18-art-nouveau.jpg" alt="" loading="lazy" width="640" height="400"></div>
+          <div class="card__body">
+            <p class="card__num">18</p>
+            <h2 class="card__name">Art Nouveau</h2>
+            <p class="card__essence">Whiplash curves and flowers: Mucha-style organic ornament.</p>
+          </div>
+        </a>
+      </li>
+      <li class="card" data-search="19 mystical western desert tarot: cacti, moons and cowboy mysticism. dark place-themed" data-moods="Dark|Place-themed">
+        <a class="card__link" href="19-mystical-western/index.html">
+          <div class="card__thumb"><img src="_shots/thumbs/19-mystical-western.jpg" alt="" loading="lazy" width="640" height="400"></div>
+          <div class="card__body">
+            <p class="card__num">19</p>
+            <h2 class="card__name">Mystical Western</h2>
+            <p class="card__essence">Desert tarot: cacti, moons and cowboy mysticism.</p>
+          </div>
+        </a>
+      </li>
+      <li class="card" data-search="20 kitsch deliberate excess: loud prints, retro ads, saturated everything. loud" data-moods="Loud">
+        <a class="card__link" href="20-kitsch/index.html">
+          <div class="card__thumb"><img src="_shots/thumbs/20-kitsch.jpg" alt="" loading="lazy" width="640" height="400"></div>
+          <div class="card__body">
+            <p class="card__num">20</p>
+            <h2 class="card__name">Kitsch</h2>
+            <p class="card__essence">Deliberate excess: loud prints, retro ads, saturated everything.</p>
+          </div>
+        </a>
+      </li>
+      <li class="card" data-search="21 y2k millennium chrome: bubbly gradients, metallic type and early-web optimism. retro internet &amp; nostalgia" data-moods="Retro internet &amp; nostalgia">
+        <a class="card__link" href="21-y2k/index.html">
+          <div class="card__thumb"><img src="_shots/thumbs/21-y2k.jpg" alt="" loading="lazy" width="640" height="400"></div>
+          <div class="card__body">
+            <p class="card__num">21</p>
+            <h2 class="card__name">Y2K</h2>
+            <p class="card__essence">Millennium chrome: bubbly gradients, metallic type and early-web optimism.</p>
+          </div>
+        </a>
+      </li>
+      <li class="card" data-search="22 bauhaus form follows function: primary colors, primitives, grid. raw" data-moods="Raw">
+        <a class="card__link" href="22-bauhaus/index.html">
+          <div class="card__thumb"><img src="_shots/thumbs/22-bauhaus.jpg" alt="" loading="lazy" width="640" height="400"></div>
+          <div class="card__body">
+            <p class="card__num">22</p>
+            <h2 class="card__name">Bauhaus</h2>
+            <p class="card__essence">Form follows function: primary colors, primitives, grid.</p>
+          </div>
+        </a>
+      </li>
+      <li class="card" data-search="23 brutalism raw and unpolished: default ui, harsh edges, concrete. raw" data-moods="Raw">
+        <a class="card__link" href="23-brutalism/index.html">
+          <div class="card__thumb"><img src="_shots/thumbs/23-brutalism.jpg" alt="" loading="lazy" width="640" height="400"></div>
+          <div class="card__body">
+            <p class="card__num">23</p>
+            <h2 class="card__name">Brutalism</h2>
+            <p class="card__essence">Raw and unpolished: default UI, harsh edges, concrete.</p>
+          </div>
+        </a>
+      </li>
+      <li class="card" data-search="24 cybercore hacker neon: glitch, code and electric chrome on black. retro internet &amp; nostalgia" data-moods="Retro internet &amp; nostalgia">
+        <a class="card__link" href="24-cybercore/index.html">
+          <div class="card__thumb"><img src="_shots/thumbs/24-cybercore.jpg" alt="" loading="lazy" width="640" height="400"></div>
+          <div class="card__body">
+            <p class="card__num">24</p>
+            <h2 class="card__name">Cybercore</h2>
+            <p class="card__essence">Hacker neon: glitch, code and electric chrome on black.</p>
+          </div>
+        </a>
+      </li>
+      <li class="card" data-search="25 synthwave outrun 80s: neon grid horizons, chrome type, sunsets. retro internet &amp; nostalgia" data-moods="Retro internet &amp; nostalgia">
+        <a class="card__link" href="25-synthwave/index.html">
+          <div class="card__thumb"><img src="_shots/thumbs/25-synthwave.jpg" alt="" loading="lazy" width="640" height="400"></div>
+          <div class="card__body">
+            <p class="card__num">25</p>
+            <h2 class="card__name">Synthwave</h2>
+            <p class="card__essence">Outrun 80s: neon grid horizons, chrome type, sunsets.</p>
+          </div>
+        </a>
+      </li>
+      <li class="card" data-search="26 vaporwave lo-fi internet surrealism: greek busts, windows 95, pastel glitch. retro internet &amp; nostalgia" data-moods="Retro internet &amp; nostalgia">
+        <a class="card__link" href="26-vaporwave/index.html">
+          <div class="card__thumb"><img src="_shots/thumbs/26-vaporwave.jpg" alt="" loading="lazy" width="640" height="400"></div>
+          <div class="card__body">
+            <p class="card__num">26</p>
+            <h2 class="card__name">Vaporwave</h2>
+            <p class="card__essence">Lo-fi internet surrealism: Greek busts, Windows 95, pastel glitch.</p>
+          </div>
+        </a>
+      </li>
+      <li class="card" data-search="27 pop art comic-book punch: ben-day dots, bold outlines, primary color. loud" data-moods="Loud">
+        <a class="card__link" href="27-pop-art/index.html">
+          <div class="card__thumb"><img src="_shots/thumbs/27-pop-art.jpg" alt="" loading="lazy" width="640" height="400"></div>
+          <div class="card__body">
+            <p class="card__num">27</p>
+            <h2 class="card__name">Pop Art</h2>
+            <p class="card__essence">Comic-book punch: Ben-Day dots, bold outlines, primary color.</p>
+          </div>
+        </a>
+      </li>
+      <li class="card" data-search="28 bento box modular rounded tiles: one idea per cell, apple-style product grids. tech" data-moods="Tech">
+        <a class="card__link" href="28-bento-box/index.html">
+          <div class="card__thumb"><img src="_shots/thumbs/28-bento-box.jpg" alt="" loading="lazy" width="640" height="400"></div>
+          <div class="card__body">
+            <p class="card__num">28</p>
+            <h2 class="card__name">Bento Box</h2>
+            <p class="card__essence">Modular rounded tiles: one idea per cell, Apple-style product grids.</p>
+          </div>
+        </a>
+      </li>
+      <li class="card" data-search="29 graffiti street energy: spray paint, drips, wildstyle letters. loud" data-moods="Loud">
+        <a class="card__link" href="29-graffiti/index.html">
+          <div class="card__thumb"><img src="_shots/thumbs/29-graffiti.jpg" alt="" loading="lazy" width="640" height="400"></div>
+          <div class="card__body">
+            <p class="card__num">29</p>
+            <h2 class="card__name">Graffiti</h2>
+            <p class="card__essence">Street energy: spray paint, drips, wildstyle letters.</p>
+          </div>
+        </a>
+      </li>
+      <li class="card" data-search="30 tenebrism caravaggio light: faces emerging from total black. luxury dark" data-moods="Luxury|Dark">
+        <a class="card__link" href="30-tenebrism/index.html">
+          <div class="card__thumb"><img src="_shots/thumbs/30-tenebrism.jpg" alt="" loading="lazy" width="640" height="400"></div>
+          <div class="card__body">
+            <p class="card__num">30</p>
+            <h2 class="card__name">Tenebrism</h2>
+            <p class="card__essence">Caravaggio light: faces emerging from total black.</p>
+          </div>
+        </a>
+      </li>
+      <li class="card" data-search="31 gothic cathedrals and blackletter: dark romance and pointed arches. dark" data-moods="Dark">
+        <a class="card__link" href="31-gothic/index.html">
+          <div class="card__thumb"><img src="_shots/thumbs/31-gothic.jpg" alt="" loading="lazy" width="640" height="400"></div>
+          <div class="card__body">
+            <p class="card__num">31</p>
+            <h2 class="card__name">Gothic</h2>
+            <p class="card__essence">Cathedrals and blackletter: dark romance and pointed arches.</p>
+          </div>
+        </a>
+      </li>
+      <li class="card" data-search="32 pointillism dots build the image: stippling and optical mixing. raw" data-moods="Raw">
+        <a class="card__link" href="32-pointillism/index.html">
+          <div class="card__thumb"><img src="_shots/thumbs/32-pointillism.jpg" alt="" loading="lazy" width="640" height="400"></div>
+          <div class="card__body">
+            <p class="card__num">32</p>
+            <h2 class="card__name">Pointillism</h2>
+            <p class="card__essence">Dots build the image: stippling and optical mixing.</p>
+          </div>
+        </a>
+      </li>
+      <li class="card" data-search="33 mixed media analog meets digital collage: cutouts, scribbles, paper and photo. raw" data-moods="Raw">
+        <a class="card__link" href="33-mixed-media/index.html">
+          <div class="card__thumb"><img src="_shots/thumbs/33-mixed-media.jpg" alt="" loading="lazy" width="640" height="400"></div>
+          <div class="card__body">
+            <p class="card__num">33</p>
+            <h2 class="card__name">Mixed Media</h2>
+            <p class="card__essence">Analog meets digital collage: cutouts, scribbles, paper and photo.</p>
+          </div>
+        </a>
+      </li>
+      <li class="card" data-search="34 steampunk victorian machinery: copper, gears, goggles and airships. dark" data-moods="Dark">
+        <a class="card__link" href="34-steampunk/index.html">
+          <div class="card__thumb"><img src="_shots/thumbs/34-steampunk.jpg" alt="" loading="lazy" width="640" height="400"></div>
+          <div class="card__body">
+            <p class="card__num">34</p>
+            <h2 class="card__name">Steampunk</h2>
+            <p class="card__essence">Victorian machinery: copper, gears, goggles and airships.</p>
+          </div>
+        </a>
+      </li>
+      <li class="card" data-search="35 kawaii cute overload: pastel, rounded, blushing characters. playful" data-moods="Playful">
+        <a class="card__link" href="35-kawaii/index.html">
+          <div class="card__thumb"><img src="_shots/thumbs/35-kawaii.jpg" alt="" loading="lazy" width="640" height="400"></div>
+          <div class="card__body">
+            <p class="card__num">35</p>
+            <h2 class="card__name">Kawaii</h2>
+            <p class="card__essence">Cute overload: pastel, rounded, blushing characters.</p>
+          </div>
+        </a>
+      </li>
+      <li class="card" data-search="36 coquette soft feminine: bows, pearls, blush pink and dainty serifs. playful" data-moods="Playful">
+        <a class="card__link" href="36-coquette/index.html">
+          <div class="card__thumb"><img src="_shots/thumbs/36-coquette.jpg" alt="" loading="lazy" width="640" height="400"></div>
+          <div class="card__body">
+            <p class="card__num">36</p>
+            <h2 class="card__name">Coquette</h2>
+            <p class="card__essence">Soft feminine: bows, pearls, blush pink and dainty serifs.</p>
+          </div>
+        </a>
+      </li>
+      <li class="card" data-search="37 surrealism dream logic: impossible scale, objects out of place. raw" data-moods="Raw">
+        <a class="card__link" href="37-surrealism/index.html">
+          <div class="card__thumb"><img src="_shots/thumbs/37-surrealism.jpg" alt="" loading="lazy" width="640" height="400"></div>
+          <div class="card__body">
+            <p class="card__num">37</p>
+            <h2 class="card__name">Surrealism</h2>
+            <p class="card__essence">Dream logic: impossible scale, objects out of place.</p>
+          </div>
+        </a>
+      </li>
+      <li class="card" data-search="38 utilitarian function first: grid, mono type, labels, no decoration. tech" data-moods="Tech">
+        <a class="card__link" href="38-utilitarian/index.html">
+          <div class="card__thumb"><img src="_shots/thumbs/38-utilitarian.jpg" alt="" loading="lazy" width="640" height="400"></div>
+          <div class="card__body">
+            <p class="card__num">38</p>
+            <h2 class="card__name">Utilitarian</h2>
+            <p class="card__essence">Function first: grid, mono type, labels, no decoration.</p>
+          </div>
+        </a>
+      </li>
+      <li class="card" data-search="39 mid-century modern optimistic 1950s: boomerangs, organic geometry, warm retro color. playful" data-moods="Playful">
+        <a class="card__link" href="39-mid-century/index.html">
+          <div class="card__thumb"><img src="_shots/thumbs/39-mid-century.jpg" alt="" loading="lazy" width="640" height="400"></div>
+          <div class="card__body">
+            <p class="card__num">39</p>
+            <h2 class="card__name">Mid-Century Modern</h2>
+            <p class="card__essence">Optimistic 1950s: boomerangs, organic geometry, warm retro color.</p>
+          </div>
+        </a>
+      </li>
+      <li class="card" data-search="40 scrapbook personal and tactile: tape, polaroids, stickers, handwriting. loud" data-moods="Loud">
+        <a class="card__link" href="40-scrapbook/index.html">
+          <div class="card__thumb"><img src="_shots/thumbs/40-scrapbook.jpg" alt="" loading="lazy" width="640" height="400"></div>
+          <div class="card__body">
+            <p class="card__num">40</p>
+            <h2 class="card__name">Scrapbook</h2>
+            <p class="card__essence">Personal and tactile: tape, polaroids, stickers, handwriting.</p>
+          </div>
+        </a>
+      </li>
+      <li class="card" data-search="41 neo frutiger aero glossy optimism: aqua skies, bubbles, grass and glass. retro internet &amp; nostalgia" data-moods="Retro internet &amp; nostalgia">
+        <a class="card__link" href="41-neo-frutiger-aero/index.html">
+          <div class="card__thumb"><img src="_shots/thumbs/41-neo-frutiger-aero.jpg" alt="" loading="lazy" width="640" height="400"></div>
+          <div class="card__body">
+            <p class="card__num">41</p>
+            <h2 class="card__name">Neo Frutiger Aero</h2>
+            <p class="card__essence">Glossy optimism: aqua skies, bubbles, grass and glass.</p>
+          </div>
+        </a>
+      </li>
+      <li class="card" data-search="42 dark magic academia candlelit spellbooks: black, gold and old libraries. dark" data-moods="Dark">
+        <a class="card__link" href="42-dark-magic-academia/index.html">
+          <div class="card__thumb"><img src="_shots/thumbs/42-dark-magic-academia.jpg" alt="" loading="lazy" width="640" height="400"></div>
+          <div class="card__body">
+            <p class="card__num">42</p>
+            <h2 class="card__name">Dark Magic Academia</h2>
+            <p class="card__essence">Candlelit spellbooks: black, gold and old libraries.</p>
+          </div>
+        </a>
+      </li>
+      <li class="card" data-search="43 light academia sunlit study: cream linen, classical paintings and serifs. luxury" data-moods="Luxury">
+        <a class="card__link" href="43-light-academia/index.html">
+          <div class="card__thumb"><img src="_shots/thumbs/43-light-academia.jpg" alt="" loading="lazy" width="640" height="400"></div>
+          <div class="card__body">
+            <p class="card__num">43</p>
+            <h2 class="card__name">Light Academia</h2>
+            <p class="card__essence">Sunlit study: cream linen, classical paintings and serifs.</p>
+          </div>
+        </a>
+      </li>
+      <li class="card" data-search="44 wabi sabi beauty in imperfection: earth, texture, asymmetry. calm" data-moods="Calm">
+        <a class="card__link" href="44-wabi-sabi/index.html">
+          <div class="card__thumb"><img src="_shots/thumbs/44-wabi-sabi.jpg" alt="" loading="lazy" width="640" height="400"></div>
+          <div class="card__body">
+            <p class="card__num">44</p>
+            <h2 class="card__name">Wabi Sabi</h2>
+            <p class="card__essence">Beauty in imperfection: earth, texture, asymmetry.</p>
+          </div>
+        </a>
+      </li>
+      <li class="card" data-search="45 south west / wild west frontier americana: buttes, rodeos, slab serifs and sunset rust. place-themed" data-moods="Place-themed">
+        <a class="card__link" href="45-south-west-wild-west/index.html">
+          <div class="card__thumb"><img src="_shots/thumbs/45-south-west-wild-west.jpg" alt="" loading="lazy" width="640" height="400"></div>
+          <div class="card__body">
+            <p class="card__num">45</p>
+            <h2 class="card__name">South West / Wild West</h2>
+            <p class="card__essence">Frontier Americana: buttes, rodeos, slab serifs and sunset rust.</p>
+          </div>
+        </a>
+      </li>
+      <li class="card" data-search="46 nautical maritime classic: navy, white, rope, anchors and stripes. place-themed" data-moods="Place-themed">
+        <a class="card__link" href="46-nautical/index.html">
+          <div class="card__thumb"><img src="_shots/thumbs/46-nautical.jpg" alt="" loading="lazy" width="640" height="400"></div>
+          <div class="card__body">
+            <p class="card__num">46</p>
+            <h2 class="card__name">Nautical</h2>
+            <p class="card__essence">Maritime classic: navy, white, rope, anchors and stripes.</p>
+          </div>
+        </a>
+      </li>
+      <li class="card" data-search="47 rebus words and pictures swap places: inline images as type. playful" data-moods="Playful">
+        <a class="card__link" href="47-rebus/index.html">
+          <div class="card__thumb"><img src="_shots/thumbs/47-rebus.jpg" alt="" loading="lazy" width="640" height="400"></div>
+          <div class="card__body">
+            <p class="card__num">47</p>
+            <h2 class="card__name">Rebus</h2>
+            <p class="card__essence">Words and pictures swap places: inline images as type.</p>
+          </div>
+        </a>
+      </li>
+      <li class="card" data-search="48 glassmorphism frosted layers: blur, translucency and soft color behind glass. tech" data-moods="Tech">
+        <a class="card__link" href="48-glassmorphism/index.html">
+          <div class="card__thumb"><img src="_shots/thumbs/48-glassmorphism.jpg" alt="" loading="lazy" width="640" height="400"></div>
+          <div class="card__body">
+            <p class="card__num">48</p>
+            <h2 class="card__name">Glassmorphism</h2>
+            <p class="card__essence">Frosted layers: blur, translucency and soft color behind glass.</p>
+          </div>
+        </a>
+      </li>
+      <li class="card" data-search="49 modular typography letters from a system: geometric modules and type grids. tech" data-moods="Tech">
+        <a class="card__link" href="49-modular-typography/index.html">
+          <div class="card__thumb"><img src="_shots/thumbs/49-modular-typography.jpg" alt="" loading="lazy" width="640" height="400"></div>
+          <div class="card__body">
+            <p class="card__num">49</p>
+            <h2 class="card__name">Modular Typography</h2>
+            <p class="card__essence">Letters from a system: geometric modules and type grids.</p>
+          </div>
+        </a>
+      </li>
+      <li class="card" data-search="50 neo-brutalism brutalism made friendly: bold color, thick outlines, hard shadows. loud" data-moods="Loud">
+        <a class="card__link" href="50-neo-brutalism/index.html">
+          <div class="card__thumb"><img src="_shots/thumbs/50-neo-brutalism.jpg" alt="" loading="lazy" width="640" height="400"></div>
+          <div class="card__body">
+            <p class="card__num">50</p>
+            <h2 class="card__name">Neo-Brutalism</h2>
+            <p class="card__essence">Brutalism made friendly: bold color, thick outlines, hard shadows.</p>
+          </div>
+        </a>
+      </li>
+    </ul>
+    <p class="empty" id="empty" hidden>No styles match. Try a different word.</p>
+  </main>
+  <footer class="wrap">
+    Lumen is fictional. Each preview's footer credits the open-source generators (Paper Shaders, DiceBear, Rough.js, p5.js, css-doodle and others) and the textures it uses.
+  </footer>
+  <script>
+    const q = document.getElementById('q'), cards = [...document.querySelectorAll('.card')];
+    const chips = [...document.querySelectorAll('.chip')], count = document.getElementById('count'), empty = document.getElementById('empty');
+    let mood = '';
+    function apply() {
+      const terms = q.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+      let n = 0;
+      for (const c of cards) {
+        const show = terms.every((t) => c.dataset.search.includes(t)) && (!mood || c.dataset.moods.split('|').includes(mood));
+        c.hidden = !show; if (show) n++;
+      }
+      count.textContent = n + (n === 1 ? ' style' : ' styles');
+      empty.hidden = n > 0;
+    }
+    q.addEventListener('input', apply);
+    for (const chip of chips) chip.addEventListener('click', () => {
+      mood = chip.dataset.mood;
+      chips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
+      apply();
+    });
+  </script>
+</body>
+</html>

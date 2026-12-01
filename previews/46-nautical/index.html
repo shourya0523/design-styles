@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lumen · Nautical preview</title>
+  <meta name="description" content="Lumen landing page rendered in the Nautical design style.">
+    <link rel="stylesheet" href="../../tokens/46-nautical.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700&display=swap">
+
+  <!-- BASE LAYOUT: identical on every page. Override it in the STYLE block below rather than editing it. -->
+  <style id="base">
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    body { margin: 0; line-height: 1.6; font-size: 1.0625rem; overflow-x: hidden; }
+    img, svg { max-width: 100%; display: block; }
+    h1, h2, h3 { line-height: 1.1; margin: 0 0 .5em; overflow-wrap: break-word; }
+    p { margin: 0 0 1em; }
+    ul, ol { margin: 0; padding: 0; list-style: none; }
+    a { color: inherit; }
+
+    .skip { position: absolute; left: -9999px; }
+    .skip:focus { left: 1rem; top: 1rem; z-index: 10; padding: .5rem 1rem; background: var(--color-surface); color: var(--color-ink); }
+
+    .container { width: min(100% - 2.5rem, 72rem); margin-inline: auto; }
+    .section { padding-block: clamp(3.5rem, 8vw, 6.5rem); position: relative; }
+    .section__title { font-size: clamp(1.75rem, 4.5vw, 2.75rem); max-width: 22ch; }
+    .eyebrow { font-size: .875rem; letter-spacing: .08em; text-transform: uppercase; color: var(--color-muted); margin-bottom: .75rem; }
+
+    /* Buttons */
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: .5em;
+           min-height: 2.75rem; padding: .7em 1.4em; font: inherit; font-weight: 700; line-height: 1.2;
+           text-decoration: none; cursor: pointer; border: var(--border); border-radius: var(--radius-md);
+           background: var(--color-surface); color: var(--color-ink); }
+    .btn--primary { background: var(--color-primary); }
+    .btn--ghost { background: transparent; }
+    .btn:focus-visible, a:focus-visible { outline: 3px solid var(--color-ink); outline-offset: 3px; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: .75rem; }
+
+    /* Nav */
+    .nav { padding-block: 1rem; position: relative; z-index: 2; }
+    .nav__inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+    .nav__logo { font-family: var(--font-display); font-size: 1.5rem; text-decoration: none; }
+    .nav__links { display: flex; gap: 1.5rem; }
+    .nav__links a { text-decoration: none; }
+    @media (max-width: 640px) { .nav__links { display: none; } }
+
+    /* Hero */
+    .hero__inner { display: grid; gap: 2.5rem; align-items: center; }
+    @media (min-width: 860px) { .hero__inner { grid-template-columns: 1.1fr .9fr; } }
+    .hero__title { font-size: clamp(2.4rem, 7vw, 4.5rem); max-width: 14ch; }
+    .hero__sub { font-size: 1.2rem; max-width: 38ch; color: var(--color-muted); }
+    .hero__visual { position: relative; min-height: 18rem; display: grid; place-items: center; }
+    .note { width: min(100%, 22rem); padding: 1.25rem 1.5rem; background: var(--color-surface); color: var(--color-ink);
+            border: var(--border); border-radius: var(--radius-md); box-shadow: var(--shadow); }
+    .note__title { font-family: var(--font-display); font-size: 1.25rem; margin-bottom: .75rem; }
+    .note__lines li { padding-block: .35rem; border-bottom: var(--border); }
+    .note__lines li:last-child { border-bottom: 0; }
+    .note__tags { display: flex; gap: .5rem; margin-top: 1rem; flex-wrap: wrap; }
+    .tag { font-size: .85rem; padding: .2em .7em; border: var(--border); border-radius: var(--radius-lg); }
+
+    /* Features */
+    .features__grid { display: grid; gap: 1.5rem; margin-top: 2.5rem; }
+    @media (min-width: 760px) { .features__grid { grid-template-columns: repeat(3, 1fr); } }
+    .card { padding: 1.75rem; background: var(--color-surface); color: var(--color-ink);
+            border: var(--border); border-radius: var(--radius-md); }
+    .card__title { font-size: 1.35rem; }
+    .card__icon { width: 2.5rem; height: 2.5rem; margin-bottom: 1rem; }
+
+    /* Steps */
+    .steps__list { display: grid; gap: 1.5rem; margin-top: 2.5rem; counter-reset: step; }
+    @media (min-width: 760px) { .steps__list { grid-template-columns: repeat(3, 1fr); } }
+    .step { counter-increment: step; }
+    .step__num { font-family: var(--font-display); font-size: 2.5rem; line-height: 1; margin-bottom: .75rem; }
+    .step__title { font-size: 1.25rem; }
+
+    /* Stats */
+    .stats__list { display: grid; gap: 1.5rem; text-align: center; }
+    @media (min-width: 640px) { .stats__list { grid-template-columns: repeat(3, 1fr); } }
+    .stat__num { display: block; font-family: var(--font-display); font-size: clamp(2.5rem, 6vw, 3.75rem); line-height: 1.1; }
+    .stat__label { display: block; }
+
+    /* Pricing */
+    .pricing__grid { display: grid; gap: 1.5rem; margin-top: 2.5rem; max-width: 52rem; }
+    @media (min-width: 700px) { .pricing__grid { grid-template-columns: 1fr 1fr; } }
+    .plan { display: flex; flex-direction: column; gap: 1rem; padding: 2rem; background: var(--color-surface); color: var(--color-ink);
+            border: var(--border); border-radius: var(--radius-md); position: relative; }
+    .plan__badge { align-self: flex-start; font-size: .8rem; font-weight: 700; padding: .2em .8em;
+                   border: var(--border); border-radius: var(--radius-lg); background: var(--color-accent); color: var(--color-ink); }
+    .plan__name { font-size: 1.5rem; margin: 0; }
+    .plan__price { font-family: var(--font-display); font-size: 2.75rem; line-height: 1; margin: 0; }
+    .plan__price span { font-family: var(--font-body); font-size: 1rem; }
+    .plan__desc { margin: 0; color: var(--color-muted); }
+    .plan__features li { padding-block: .3rem; }
+    .plan__features li::before { content: "✓ "; font-weight: 700; }
+    .plan .btn { margin-top: auto; }
+
+    /* CTA */
+    .cta__inner { text-align: center; display: grid; justify-items: center; gap: .5rem; }
+    .cta__title { font-size: clamp(2rem, 5vw, 3.25rem); max-width: 18ch; }
+
+    /* Footer */
+    .footer { padding-block: 2.5rem; font-size: .95rem; }
+    .footer__inner { display: grid; gap: 1rem; }
+    .footer__top { display: flex; flex-wrap: wrap; gap: 1rem 2rem; justify-content: space-between; align-items: center; }
+    .footer__logo { font-family: var(--font-display); font-size: 1.25rem; }
+    .footer__links { display: flex; gap: 1.25rem; flex-wrap: wrap; }
+    .footer__note, .footer__credits { margin: 0; color: var(--color-muted); }
+    .footer__credits { font-size: .85rem; }
+  </style>
+
+  <!-- STYLE: everything specific to this design style goes here. -->
+  <style id="style">
+    /* Nautical: navy/white stripes, cream canvas, brass + signal red, rope borders, porthole emblem.
+       Textures: custom pinstripe tile (hero), anchorsAway once (stats), rough_linen 14% (sailcloth wash). Generator: Paper Shaders Water sea band. */
+    :root { --muted-strong:#5A4C5E; /* muted token borderline on cream */ --navy-line: 2px solid var(--color-ink);
+            --stripes: repeating-linear-gradient(180deg,#14284B 0 6px,#FFFFFF 6px 12px);
+            --pin:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14'%3E%3Crect width='1.5' height='14' fill='%2314284B' fill-opacity='.16'/%3E%3Crect x='5' width='.6' height='14' fill='%2314284B' fill-opacity='.08'/%3E%3C/svg%3E"); --rope: repeating-linear-gradient(135deg,#B8955A 0 4px,#8F7036 4px 8px); }
+    body { background-color: var(--color-bg); background-image: linear-gradient(rgba(245,237,222,.86),rgba(245,237,222,.86)), url('../../assets/textures/photo/rough_linen.jpg'); background-size: auto, 520px; font-size: 1.06rem; }
+    h1,h2,h3 { font-weight: 700; letter-spacing: -.005em; }
+    .eyebrow, .hero__sub, .plan__desc, .footer__note, .footer__credits { color: var(--muted-strong); }
+    .eyebrow { font-weight: 600; letter-spacing: .18em; color: var(--color-secondary); }
+    .section__title { max-width: 22ch; }
+    .section__title::after { content: ""; display: block; width: 5rem; height: 6px; margin-top: .8rem; background: var(--rope); border-radius: 3px; }
+
+    .btn { font-weight: 600; letter-spacing: .08em; text-transform: uppercase; font-size: .92rem; border: var(--navy-line); border-radius: var(--radius-md); box-shadow: var(--shadow); transition: transform .1s, box-shadow .1s; }
+    .btn--primary { background: var(--color-primary); color: #fff; }
+    .btn--primary:hover { background: var(--color-secondary); }
+    .btn--ghost { background: #fff; color: var(--color-ink); }
+    .btn:active { transform: translateY(2px); box-shadow: none; }
+    .btn:focus-visible, a:focus-visible { outline: 3px solid var(--color-secondary); outline-offset: 3px; }
+
+    /* Nav: striped header with navy bar */
+    .nav { background: #fff; border-bottom: var(--navy-line); position: relative; padding-top: 1.4rem; }
+    .nav::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 12px; background: var(--stripes); border-bottom: 2px solid var(--color-ink); }
+    .nav__logo { font-style: italic; font-size: 1.8rem; color: var(--color-ink); }
+    .nav__logo::before { content: "\2693 "; color: var(--color-secondary); font-style: normal; }
+    .nav__links a { text-decoration: none; text-transform: uppercase; letter-spacing: .1em; font-size: .85rem; font-weight: 600; }
+    .nav__links a:hover { text-decoration: underline; text-decoration-color: var(--color-secondary); text-decoration-thickness: 2px; text-underline-offset: .4em; }
+
+    .hero { background-image: var(--pin); background-color: var(--color-bg); border-bottom: var(--navy-line); overflow: hidden; isolation: isolate; }
+    .hero__copy { position: relative; }
+    .hero__copy::before { content: ""; position: absolute; inset: -1.2rem -1.2rem -1rem; background: var(--color-bg); opacity: .94; z-index: -1; border: var(--navy-line); outline: 6px solid var(--color-bg); box-shadow: 0 0 0 8px transparent; }
+    .hero__copy { padding-inline: .2rem; }
+    .hero__title { font-size: clamp(2.4rem, 6.4vw, 4.2rem); }
+    .hero__title { color: var(--color-ink); }
+
+    .hero__visual { min-height: 28rem; display: block; width: 100%; max-width: 24rem; margin-inline: auto; position: relative; }
+    .porthole { width: 13rem; margin-inline: auto; filter: drop-shadow(0 3px 0 rgba(20,40,75,.35)); }
+    .note { position: relative; margin: .6rem auto 0; width: min(100%, 22rem); background: #fff; border: var(--navy-line); border-radius: var(--radius-md); box-shadow: var(--shadow); padding: 1.1rem 1.3rem 1.2rem; }
+    .note::before { content: ""; position: absolute; inset: -9px; border-radius: 10px; background: var(--rope); z-index: -1; }
+    .note__bar { display: flex; justify-content: space-between; font-size: .72rem; letter-spacing: .16em; font-weight: 600; color: #fff; background: var(--color-ink); margin: -1.1rem -1.3rem .8rem; padding: .4rem 1.3rem; border-radius: 4px 4px 0 0; }
+    .note__title { font-size: 1.3rem; font-style: italic; }
+    .note__lines li { border-bottom: 1px solid var(--color-line); padding-block: .3rem; }
+    .tag { border: var(--navy-line); font-weight: 600; background: var(--color-bg); border-radius: var(--radius-sm); }
+    .tag + .tag { background: var(--color-secondary); color: #fff; border-color: var(--color-secondary); }
+
+    .sea { position: relative; height: 7rem; overflow: hidden; border-bottom: var(--navy-line); isolation: isolate;
+           background: var(--color-primary) repeating-linear-gradient(90deg, transparent 0 40px, rgba(245,237,222,.22) 40px 42px); }
+    .sea::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(40px 14px at 20px 18px, rgba(245,237,222,.35) 98%, transparent) 0 0/80px 36px, linear-gradient(var(--color-primary), var(--color-ink)); }
+    .sea .fx { position: absolute; inset: 0; z-index: 0; }
+    .sea:has(.fx--on)::before { display: none; }
+    .card { background: #fff; border: var(--navy-line); box-shadow: var(--shadow); border-radius: var(--radius-md); border-top: 8px solid var(--color-ink); }
+    .card__icon { width: 3.2rem; height: 3.2rem; border-radius: 50%; background: var(--color-ink); color: var(--color-bg); display: grid; place-items: center; margin-bottom: 1rem; box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--color-accent); }
+    .card__icon svg { width: 1.5rem; height: 1.5rem; }
+    .card__title { font-style: italic; font-size: 1.4rem; }
+    .card__body { margin: 0; }
+
+    .steps { background: #fff; border-block: var(--navy-line); position: relative; }
+    .steps::before, .steps::after { content: ""; position: absolute; left: 0; right: 0; height: 12px; background: var(--stripes); }
+    .steps::before { top: 0; border-bottom: 2px solid var(--color-ink); } .steps::after { bottom: 0; border-top: 2px solid var(--color-ink); }
+    .step__num { display: inline-grid; place-items: center; width: 4rem; height: 4rem; border-radius: 50%; background: var(--color-secondary); color: #fff; box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--color-ink); font-size: 1.6rem; }
+    .step__title { font-style: italic; }
+
+    .stats { background-color: var(--color-ink); background-image: url('../../assets/textures/hero-patterns/46-nautical/anchorsAway.svg'); padding-block: 3rem; }
+    .stat { background: var(--color-bg); border: var(--navy-line); box-shadow: 0 0 0 3px var(--color-accent); border-radius: var(--radius-md); padding: 1.2rem 1rem; }
+    .stat__num { color: var(--color-primary); }
+    .stat__label { font-weight: 600; text-transform: uppercase; letter-spacing: .1em; font-size: .8rem; color: var(--color-ink); }
+
+    .pricing__grid { margin-inline: auto; }
+    .plan { background: #fff; border: var(--navy-line); box-shadow: var(--shadow); border-radius: var(--radius-md); }
+    .plan--featured { background: var(--color-primary); color: #fff; outline: 3px solid var(--color-accent); outline-offset: 3px; }
+    .plan--featured .plan__desc { color: #E8EEF9; }
+    .plan--featured .btn--primary { background: var(--color-secondary); border-color: #fff; }
+    .plan--featured .btn:focus-visible { outline-color: #fff; }
+    .plan__badge { background: var(--color-secondary); color: #fff; border: 2px solid #fff; border-radius: var(--radius-sm); text-transform: uppercase; letter-spacing: .12em; font-weight: 600; }
+    .plan__name { font-style: italic; }
+    .plan__features li { border-bottom: 1px solid rgba(170,199,200,.7); }
+    .plan__features li::before { content: "\2693  "; color: var(--color-secondary); }
+    .plan--featured .plan__features li::before { color: var(--color-accent); }
+
+    .cta { background: var(--color-ink); color: #fff; border-block: 0; position: relative; }
+    .cta::before, .cta::after { content: ""; position: absolute; left: 0; right: 0; height: 12px; background: var(--stripes); }
+    .cta::before { top: 0; } .cta::after { bottom: 0; }
+    .cta__title { color: #fff; font-style: italic; }
+    .cta__sub { color: #E8EEF9; }
+    .cta .btn--primary { background: var(--color-secondary); border-color: #fff; }
+    .cta .btn:focus-visible { outline-color: #fff; }
+
+    .footer { background: #fff; border-top: var(--navy-line); }
+    .footer__logo { font-style: italic; font-weight: 700; }
+    @media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="container nav__inner">
+      <a class="nav__logo" href="#top" aria-label="Lumen home">Lumen</a>
+      <nav aria-label="Primary">
+        <ul class="nav__links">
+          <li><a href="#features">Features</a></li>
+          <li><a href="#how">How it works</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+        </ul>
+      </nav>
+      <a class="btn btn--primary nav__cta" href="#cta">Get Lumen</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero section" id="top" aria-labelledby="hero-title">
+      <div class="container hero__inner">
+        <div class="hero__copy">
+          <p class="eyebrow">Notes, beautifully connected</p>
+          <h1 class="hero__title" id="hero-title">Your thoughts, finally in one place.</h1>
+          <p class="hero__sub">Lumen turns scattered notes into a calm, searchable second brain.</p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="#cta">Start writing free</a>
+            <a class="btn btn--ghost" href="#how">See how it works</a>
+          </div>
+        </div>
+                <div class="hero__visual" aria-hidden="true">
+          <div class="porthole">
+            <svg viewBox="0 0 200 200"><defs><clipPath id="pc"><circle cx="100" cy="100" r="78"/></clipPath></defs>
+              <circle cx="100" cy="100" r="96" fill="#B8955A"/><circle cx="100" cy="100" r="86" fill="#14284B"/>
+              <g clip-path="url(#pc)"><rect width="200" height="200" fill="#F5EDDE"/><rect y="104" width="200" height="100" fill="#1F3F7A"/>
+              <path d="M0 118q12-8 25 0t25 0 25 0 25 0 25 0 25 0 25 0v90H0z" fill="#14284B"/>
+              <path d="M0 132q12-8 25 0t25 0 25 0 25 0 25 0 25 0 25 0" fill="none" stroke="#F5EDDE" stroke-width="2"/>
+              <path d="M96 104V42h8v62z" fill="#fff"/><path d="M96 56h8v10h-8zM96 78h8v10h-8z" fill="#C8102E"/><path d="M92 42h16l-8-12z" fill="#C8102E"/>
+              <path d="M40 98 70 98 58 70z" fill="#fff"/><path d="M58 66v32" stroke="#14284B" stroke-width="2"/><path d="M42 100h32l-6 8H48z" fill="#C8102E"/></g>
+              <g fill="#F5EDDE"><circle cx="100" cy="8" r="3"/><circle cx="100" cy="192" r="3"/><circle cx="8" cy="100" r="3"/><circle cx="192" cy="100" r="3"/></g></svg>
+          </div>
+          <div class="note">
+            <div class="note__bar"><span>lumen.app</span><span>SHIP'S LOG</span></div>
+            <p class="note__title">Ideas for Saturday</p>
+            <ul class="note__lines">
+              <li>Visit the flower market</li>
+              <li>Call Grandma about the recipe</li>
+              <li>Sketch the new shelf</li>
+            </ul>
+            <div class="note__tags"><span class="tag">#weekend</span><span class="tag">#home</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="sea" aria-hidden="true"><div class="fx fx-sea"></div></div>
+
+    <section class="features section" id="features" aria-labelledby="features-title">
+      <div class="container">
+        <h2 class="section__title" id="features-title">Everything a note needs. Nothing it doesn't.</h2>
+        <div class="features__grid">
+          <article class="card">
+            <div class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2"/><path d="M12 7v14M7 11h10M5 15c0 3 3 6 7 6s7-3 7-6"/></svg></div>
+            <h3 class="card__title">Capture anywhere.</h3>
+            <p class="card__body">Jot it down on your phone, laptop, or watch. Lumen syncs in a heartbeat.</p>
+          </article>
+          <article class="card">
+            <div class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></div>
+            <h3 class="card__title">Link your thinking.</h3>
+            <p class="card__body">Type two brackets to connect any note to another and watch ideas find each other.</p>
+          </article>
+          <article class="card">
+            <div class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z" fill="currentColor"/></svg></div>
+            <h3 class="card__title">Find it instantly.</h3>
+            <p class="card__body">Search every word, tag, and handwritten scan in under a second.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="steps section" id="how" aria-labelledby="how-title">
+      <div class="container">
+        <h2 class="section__title" id="how-title">How it works</h2>
+        <ol class="steps__list">
+          <li class="step">
+            <div class="step__num" aria-hidden="true">01</div>
+            <h3 class="step__title">Write.</h3>
+            <p>Open Lumen and start typing. No folders to set up first.</p>
+          </li>
+          <li class="step">
+            <div class="step__num" aria-hidden="true">02</div>
+            <h3 class="step__title">Connect.</h3>
+            <p>Link related notes as you go, or let Lumen suggest them.</p>
+          </li>
+          <li class="step">
+            <div class="step__num" aria-hidden="true">03</div>
+            <h3 class="step__title">Recall.</h3>
+            <p>Search, browse the map, or ask for a daily digest.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="stats section" aria-label="Lumen in numbers">
+      <div class="container">
+        <ul class="stats__list">
+          <li class="stat"><span class="stat__num">2M+</span><span class="stat__label">notes written each week</span></li>
+          <li class="stat"><span class="stat__num">0.3s</span><span class="stat__label">average search time</span></li>
+          <li class="stat"><span class="stat__num">99.9%</span><span class="stat__label">sync uptime</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="pricing section" id="pricing" aria-labelledby="pricing-title">
+      <div class="container">
+        <h2 class="section__title" id="pricing-title">Simple pricing</h2>
+        <div class="pricing__grid">
+          <article class="plan">
+            <h3 class="plan__name">Free</h3>
+            <p class="plan__price">$0 <span>/ month</span></p>
+            <p class="plan__desc">For personal notes.</p>
+            <ul class="plan__features">
+              <li>Unlimited notes</li>
+              <li>2 devices</li>
+              <li>Basic search</li>
+            </ul>
+            <a class="btn btn--ghost" href="#cta">Start free</a>
+          </article>
+          <article class="plan plan--featured">
+            <p class="plan__badge">Most popular</p>
+            <h3 class="plan__name">Pro</h3>
+            <p class="plan__price">$8 <span>/ month</span></p>
+            <p class="plan__desc">For serious thinkers.</p>
+            <ul class="plan__features">
+              <li>Everything in Free</li>
+              <li>Unlimited devices</li>
+              <li>Linked-note map</li>
+              <li>Handwriting search</li>
+            </ul>
+            <a class="btn btn--primary" href="#cta">Go Pro</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta section" id="cta" aria-labelledby="cta-title">
+      <div class="container cta__inner">
+        <h2 class="cta__title" id="cta-title">Clear your head. Keep every idea.</h2>
+        <p class="cta__sub">Join Lumen today. It takes thirty seconds.</p>
+        <a class="btn btn--primary" href="#top">Get Lumen free</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__top">
+        <span class="footer__logo">Lumen</span>
+        <ul class="footer__links">
+          <li><a href="#">Privacy</a></li>
+          <li><a href="#">Terms</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+      <p class="footer__note">© 2026 Lumen. A fictional product made for a design-style preview.</p>
+      <p class="footer__credits">Sea: Paper Shaders Water (Apache-2.0) with React (MIT). Border: anchorsAway from Hero Patterns by Steve Schoger (CC BY 4.0). Rough Linen photo texture from Poly Haven (CC0). Pinstripe tile: our own SVG.</p>
+    </div>
+  </footer>
+  <script type="module">
+    // Paper Shaders Water for the sea band. The CSS wave band stays as the fallback.
+    const t = (n) => getComputedStyle(document.documentElement).getPropertyValue('--color-' + n).trim();
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    try {
+      const [{ createElement: h }, { createRoot }, P] = await Promise.all([
+        import('https://esm.sh/react@19.2.0'),
+        import('https://esm.sh/react-dom@19.2.0/client'),
+        import('https://esm.sh/@paper-design/shaders-react@0.0.82?deps=react@19.2.0,react-dom@19.2.0'),
+      ]);
+      document.querySelectorAll('.fx-sea').forEach((el) => {
+        createRoot(el).render(h(P.Water, { style: { position: 'absolute', inset: 0 }, colorBack: t('primary'), colorHighlight: t('surface'), waves: 0.5, caustic: 0.15, speed: still ? 0 : 0.25 }));
+        el.classList.add('fx--on');
+      });
+      document.documentElement.dataset.gen = 'ok';
+    } catch (e) { document.documentElement.dataset.gen = 'fallback'; }
+  </script>
+</body>
+</html>

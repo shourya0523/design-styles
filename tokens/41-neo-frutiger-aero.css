@@ -1,0 +1,24 @@
+/* Neo Frutiger Aero — design tokens */
+@import url('https://fonts.googleapis.com/css2?family=Nunito&family=PT+Sans&display=swap');
+:root{
+  --color-bg: #DFF3FB;
+  --color-surface: #FFFFFF;
+  --color-ink: #0E3A4A;
+  --color-muted: #4A818C;
+  --color-primary: #2BA8E0;
+  --color-secondary: #6CC24A;
+  --color-accent: #FFFFFF;
+  --color-line: #8CC8E1;
+  --font-display: 'Nunito', serif;
+  --font-body: 'PT Sans', system-ui, sans-serif;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 999px;
+  --border: 1px solid var(--color-line);  /* 1px solid rgba(255,255,255,.7) */
+  --shadow: inset 0 1px 0 #fff, 0 6px 16px rgba(14,58,74,.2);  /* inset 0 1px 0 #fff, 0 6px 16px rgba(14,58,74,.2) */
+}
+body{background:var(--color-bg);color:var(--color-ink);font-family:var(--font-body)}
+h1,h2,h3{font-family:var(--font-display)}
+/* signature snippet */
+.gloss{background:linear-gradient(180deg,#7FD3F7 0%,#2BA8E0 50%,#1B8CC4 51%,#5CC6F2 100%);border-radius:999px;box-shadow:inset 0 1px 0 #fff}
+.bubble{background:radial-gradient(circle at 30% 25%,#fff 0 12%,#BDEBFF55 40%,#2BA8E033 70%);border-radius:50%;border:1px solid #fff8}

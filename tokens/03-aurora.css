@@ -1,0 +1,23 @@
+/* Aurora — design tokens */
+@import url('https://fonts.googleapis.com/css2?family=Sora&family=Inter&display=swap');
+:root{
+  --color-bg: #05080C;
+  --color-surface: #0E1A24;
+  --color-ink: #EAF4FF;
+  --color-muted: #86B9DB;
+  --color-primary: #4EAFE0;
+  --color-secondary: #7B5CF0;
+  --color-accent: #3CF2B4;
+  --color-line: #1C3A52;
+  --font-display: 'Sora', serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 28px;
+  --border: 1px solid var(--color-line);  /* 1px rgba(255,255,255,.12) */
+  --shadow: 0 0 40px rgba(78,175,224,.35);  /* 0 0 40px rgba(78,175,224,.35) glows instead of drop shadows */
+}
+body{background:var(--color-bg);color:var(--color-ink);font-family:var(--font-body)}
+h1,h2,h3{font-family:var(--font-display)}
+/* signature snippet */
+.aurora{background:radial-gradient(60% 50% at 30% 30%,#3CF2B4AA,transparent),radial-gradient(50% 60% at 70% 40%,#7B5CF0AA,transparent),radial-gradient(70% 50% at 50% 80%,#4EAFE0AA,transparent),#05080C;filter:saturate(1.2)}

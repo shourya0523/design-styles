@@ -1,0 +1,24 @@
+/* Art Deco — design tokens */
+@import url('https://fonts.googleapis.com/css2?family=Poiret+One&family=Josefin+Sans&display=swap');
+:root{
+  --color-bg: #0C1724;
+  --color-surface: #1E2A3C;
+  --color-ink: #F7EBDD;
+  --color-muted: #B7A88E;
+  --color-primary: #C9A24A;
+  --color-secondary: #1F5D57;
+  --color-accent: #E6C37A;
+  --color-line: #C9A24A;
+  --font-display: 'Poiret One', serif;
+  --font-body: 'Josefin Sans', system-ui, sans-serif;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 2px;
+  --border: 2px solid var(--color-line);  /* 1–2px gold lines, nested stepped frames */
+  --shadow: none;  /* none */
+}
+body{background:var(--color-bg);color:var(--color-ink);font-family:var(--font-body)}
+h1,h2,h3{font-family:var(--font-display)}
+/* signature snippet */
+.sunburst{background:repeating-conic-gradient(from 0deg at 50% 100%,#C9A24A22 0 4deg,transparent 4deg 8deg)}
+.step{clip-path:polygon(12px 0,calc(100% - 12px) 0,calc(100% - 12px) 12px,100% 12px,100% 100%,0 100%,0 12px,12px 12px)}

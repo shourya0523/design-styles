@@ -1,0 +1,24 @@
+/* Kawaii — design tokens */
+@import url('https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=M+PLUS+Rounded+1c&display=swap');
+:root{
+  --color-bg: #FFF5D6;
+  --color-surface: #FFFFFF;
+  --color-ink: #5B3A44;
+  --color-muted: #B28074;
+  --color-primary: #FFB3C7;
+  --color-secondary: #98DAED;
+  --color-accent: #FFD36E;
+  --color-line: #F7C9B6;
+  --font-display: 'Mochiy Pop One', serif;
+  --font-body: 'M PLUS Rounded 1c', system-ui, sans-serif;
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-lg: 999px;
+  --border: 2.5px solid var(--color-line);  /* 2.5px solid #5B3A44 (brown, not black) */
+  --shadow: 0 4px 0 #F7C9B6;  /* 0 4px 0 #F7C9B6 */
+}
+body{background:var(--color-bg);color:var(--color-ink);font-family:var(--font-body)}
+h1,h2,h3{font-family:var(--font-display)}
+/* signature snippet */
+.puffy{border:2.5px solid #5B3A44;border-radius:999px;box-shadow:0 4px 0 #F7C9B6;background:#FFB3C7}
+.blush::after{content:'';width:10px;height:6px;border-radius:50%;background:#FF8FA3}

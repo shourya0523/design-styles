@@ -1,0 +1,23 @@
+/* Art Nouveau — design tokens */
+@import url('https://fonts.googleapis.com/css2?family=Federant&family=Cormorant+Garamond:ital,wght@0,400;0,700;1,400&display=swap');
+:root{
+  --color-bg: #F7ECDB;
+  --color-surface: #E3D3B4;
+  --color-ink: #3F2A1A;
+  --color-muted: #7E6A4A;
+  --color-primary: #B86A3C;
+  --color-secondary: #7D8B5E;
+  --color-accent: #D9A066;
+  --color-line: #735D40;
+  --font-display: 'Federant', serif;
+  --font-body: 'Cormorant Garamond', system-ui, sans-serif;
+  --radius-sm: 8px;
+  --radius-md: 20px;
+  --radius-lg: 40px;
+  --border: 2px solid var(--color-line);  /* 2px brown outlines with curved inner frames */
+  --shadow: none;  /* none */
+}
+body{background:var(--color-bg);color:var(--color-ink);font-family:var(--font-body)}
+h1,h2,h3{font-family:var(--font-display)}
+/* signature snippet */
+.halo{border-radius:50% 50% 8px 8px/40% 40% 8px 8px;border:2px solid var(--line)}

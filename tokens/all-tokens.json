@@ -1,0 +1,1152 @@
+{
+ "01-neoclassical": {
+  "name": "Neoclassical",
+  "palette": {
+   "bg": "#0E0C0B",
+   "surface": "#23201F",
+   "ink": "#E7DDD5",
+   "muted": "#A59C9A",
+   "primary": "#E7D3CC",
+   "secondary": "#6E0F0D",
+   "accent": "#B8954A",
+   "line": "#3A3532"
+  },
+  "fonts": {
+   "display": "Cinzel",
+   "body": "Cormorant Garamond",
+   "extra": "Bodoni Moda (headlines with contrast)"
+  },
+  "radius": [
+   0,
+   2,
+   4
+  ]
+ },
+ "02-baroque": {
+  "name": "Baroque",
+  "palette": {
+   "bg": "#14110C",
+   "surface": "#2A231A",
+   "ink": "#EEE7D8",
+   "muted": "#8D8A84",
+   "primary": "#C9A14A",
+   "secondary": "#5A1E1B",
+   "accent": "#7A5A2E",
+   "line": "#685B4C"
+  },
+  "fonts": {
+   "display": "Playfair Display SC",
+   "body": "EB Garamond",
+   "extra": "Pinyon Script (flourish accents)"
+  },
+  "radius": [
+   0,
+   4,
+   8
+  ]
+ },
+ "03-aurora": {
+  "name": "Aurora",
+  "palette": {
+   "bg": "#05080C",
+   "surface": "#0E1A24",
+   "ink": "#EAF4FF",
+   "muted": "#86B9DB",
+   "primary": "#4EAFE0",
+   "secondary": "#7B5CF0",
+   "accent": "#3CF2B4",
+   "line": "#1C3A52"
+  },
+  "fonts": {
+   "display": "Sora",
+   "body": "Inter",
+   "extra": "Space Grotesk"
+  },
+  "radius": [
+   8,
+   16,
+   28
+  ]
+ },
+ "04-ethereal": {
+  "name": "Ethereal",
+  "palette": {
+   "bg": "#E9EFEC",
+   "surface": "#A5C5BE",
+   "ink": "#1B2A29",
+   "muted": "#4F7F88",
+   "primary": "#30677E",
+   "secondary": "#C9796A",
+   "accent": "#E8D5C4",
+   "line": "#C8D6D2"
+  },
+  "fonts": {
+   "display": "Cormorant",
+   "body": "Karla",
+   "extra": "Italiana"
+  },
+  "radius": [
+   4,
+   12,
+   24
+  ]
+ },
+ "05-filigree": {
+  "name": "Filigree",
+  "palette": {
+   "bg": "#0F1013",
+   "surface": "#231F20",
+   "ink": "#F2EDE3",
+   "muted": "#767160",
+   "primary": "#C9A75C",
+   "secondary": "#1F3E7A",
+   "accent": "#D8D8D8",
+   "line": "#4A453B"
+  },
+  "fonts": {
+   "display": "Cinzel Decorative",
+   "body": "Cormorant Garamond",
+   "extra": "Great Vibes (monograms)"
+  },
+  "radius": [
+   0,
+   2,
+   6
+  ]
+ },
+ "06-acanthus": {
+  "name": "Acanthus",
+  "palette": {
+   "bg": "#F0EBE6",
+   "surface": "#FBF6F4",
+   "ink": "#2F2C2A",
+   "muted": "#776E62",
+   "primary": "#6E7F5E",
+   "secondary": "#BDC8B7",
+   "accent": "#B8954A",
+   "line": "#C4B6A1"
+  },
+  "fonts": {
+   "display": "Marcellus",
+   "body": "Libre Baskerville",
+   "extra": "Cormorant SC"
+  },
+  "radius": [
+   2,
+   4,
+   8
+  ]
+ },
+ "07-anthropomorphic": {
+  "name": "Anthropomorphic",
+  "palette": {
+   "bg": "#FFF8EC",
+   "surface": "#FFFFFF",
+   "ink": "#1E1E1E",
+   "muted": "#715A3F",
+   "primary": "#FED057",
+   "secondary": "#F49AC1",
+   "accent": "#2F6FED",
+   "line": "#1E1E1E"
+  },
+  "fonts": {
+   "display": "Fredoka",
+   "body": "Nunito",
+   "extra": "Bricolage Grotesque"
+  },
+  "radius": [
+   10,
+   20,
+   32
+  ]
+ },
+ "08-pixel-art": {
+  "name": "Pixel Art",
+  "palette": {
+   "bg": "#0B0F2A",
+   "surface": "#1D2B53",
+   "ink": "#FFF1E8",
+   "muted": "#83769C",
+   "primary": "#29ADFF",
+   "secondary": "#FF004D",
+   "accent": "#FFEC27",
+   "line": "#000000"
+  },
+  "fonts": {
+   "display": "Press Start 2P",
+   "body": "VT323",
+   "extra": "Pixelify Sans, Silkscreen"
+  },
+  "radius": [
+   0,
+   0,
+   0
+  ]
+ },
+ "09-conceptual-sketch": {
+  "name": "Conceptual Sketch",
+  "palette": {
+   "bg": "#F7F0E6",
+   "surface": "#FFFFFF",
+   "ink": "#211D1C",
+   "muted": "#737C6F",
+   "primary": "#2E7D4F",
+   "secondary": "#E8E2D4",
+   "accent": "#E4572E",
+   "line": "#ADB7A5"
+  },
+  "fonts": {
+   "display": "Caveat",
+   "body": "Kalam",
+   "extra": "Patrick Hand, Virgil (Excalidraw)"
+  },
+  "radius": [
+   2,
+   6,
+   12
+  ]
+ },
+ "10-luxury-typography": {
+  "name": "Luxury Typography",
+  "palette": {
+   "bg": "#0C0907",
+   "surface": "#18262F",
+   "ink": "#E9E4DC",
+   "muted": "#C7C2B7",
+   "primary": "#B08D57",
+   "secondary": "#2C3B2F",
+   "accent": "#866D55",
+   "line": "#453B31"
+  },
+  "fonts": {
+   "display": "Bodoni Moda",
+   "body": "Jost",
+   "extra": "Italiana, Cormorant Garamond Italic"
+  },
+  "radius": [
+   0,
+   0,
+   2
+  ]
+ },
+ "11-japandi": {
+  "name": "Japandi",
+  "palette": {
+   "bg": "#F6ECE2",
+   "surface": "#FEF7F1",
+   "ink": "#3B302A",
+   "muted": "#8F8476",
+   "primary": "#AF9679",
+   "secondary": "#BBB5A0",
+   "accent": "#9A3B2E",
+   "line": "#E4D5C5"
+  },
+  "fonts": {
+   "display": "Shippori Mincho",
+   "body": "Zen Kaku Gothic New",
+   "extra": "DM Sans"
+  },
+  "radius": [
+   4,
+   10,
+   18
+  ]
+ },
+ "12-memphis": {
+  "name": "Memphis",
+  "palette": {
+   "bg": "#FFF4E0",
+   "surface": "#FFFFFF",
+   "ink": "#111111",
+   "muted": "#5A8270",
+   "primary": "#FF5CA8",
+   "secondary": "#00B5AD",
+   "accent": "#FFD400",
+   "line": "#111111"
+  },
+  "fonts": {
+   "display": "Rubik Mono One",
+   "body": "Rubik",
+   "extra": "Bungee"
+  },
+  "radius": [
+   0,
+   8,
+   999
+  ]
+ },
+ "13-bohemian": {
+  "name": "Bohemian",
+  "palette": {
+   "bg": "#FAF3E7",
+   "surface": "#E8DBC9",
+   "ink": "#392E26",
+   "muted": "#94786A",
+   "primary": "#BE8D5B",
+   "secondary": "#94AF8B",
+   "accent": "#D9A23A",
+   "line": "#D2B293"
+  },
+  "fonts": {
+   "display": "Shrikhand",
+   "body": "Lora",
+   "extra": "Fraunces"
+  },
+  "radius": [
+   6,
+   16,
+   999
+  ]
+ },
+ "14-shabby-chic": {
+  "name": "Shabby Chic",
+  "palette": {
+   "bg": "#F5F1ED",
+   "surface": "#FFFFFF",
+   "ink": "#5E4B43",
+   "muted": "#8C7264",
+   "primary": "#EFCDB2",
+   "secondary": "#BFD3DF",
+   "accent": "#D99AA5",
+   "line": "#E8DFD8"
+  },
+  "fonts": {
+   "display": "Playfair Display",
+   "body": "Lora",
+   "extra": "Dancing Script"
+  },
+  "radius": [
+   4,
+   10,
+   16
+  ]
+ },
+ "15-farmhouse-cottagecore": {
+  "name": "Farmhouse / Cottagecore",
+  "palette": {
+   "bg": "#F3EAD3",
+   "surface": "#FFF9EC",
+   "ink": "#3A3E2F",
+   "muted": "#806745",
+   "primary": "#7C897A",
+   "secondary": "#C9784A",
+   "accent": "#E0BE89",
+   "line": "#B3B08F"
+  },
+  "fonts": {
+   "display": "IM Fell English",
+   "body": "Lora",
+   "extra": "Homemade Apple"
+  },
+  "radius": [
+   4,
+   8,
+   14
+  ]
+ },
+ "16-victorian": {
+  "name": "Victorian",
+  "palette": {
+   "bg": "#F7ECD4",
+   "surface": "#E7D2B0",
+   "ink": "#2B1E17",
+   "muted": "#8D7059",
+   "primary": "#7B1E22",
+   "secondary": "#2F4A36",
+   "accent": "#B69273",
+   "line": "#594437"
+  },
+  "fonts": {
+   "display": "Abril Fatface",
+   "body": "Libre Caslon Text",
+   "extra": "Rye, Ewert (playbill)"
+  },
+  "radius": [
+   0,
+   2,
+   4
+  ]
+ },
+ "17-art-deco": {
+  "name": "Art Deco",
+  "palette": {
+   "bg": "#0C1724",
+   "surface": "#1E2A3C",
+   "ink": "#F7EBDD",
+   "muted": "#B7A88E",
+   "primary": "#C9A24A",
+   "secondary": "#1F5D57",
+   "accent": "#E6C37A",
+   "line": "#C9A24A"
+  },
+  "fonts": {
+   "display": "Poiret One",
+   "body": "Josefin Sans",
+   "extra": "Limelight, Federo"
+  },
+  "radius": [
+   0,
+   0,
+   2
+  ]
+ },
+ "18-art-nouveau": {
+  "name": "Art Nouveau",
+  "palette": {
+   "bg": "#F7ECDB",
+   "surface": "#E3D3B4",
+   "ink": "#3F2A1A",
+   "muted": "#7E6A4A",
+   "primary": "#B86A3C",
+   "secondary": "#7D8B5E",
+   "accent": "#D9A066",
+   "line": "#735D40"
+  },
+  "fonts": {
+   "display": "Federant",
+   "body": "Cormorant Garamond",
+   "extra": "Fondamento (fallback display)"
+  },
+  "radius": [
+   8,
+   20,
+   40
+  ]
+ },
+ "19-mystical-western": {
+  "name": "Mystical Western",
+  "palette": {
+   "bg": "#1B2422",
+   "surface": "#263230",
+   "ink": "#F2DDC0",
+   "muted": "#9EA791",
+   "primary": "#B88453",
+   "secondary": "#2F5D5A",
+   "accent": "#E07A3F",
+   "line": "#846446"
+  },
+  "fonts": {
+   "display": "Rye",
+   "body": "Cormorant Garamond",
+   "extra": "Smokum, Sancreek"
+  },
+  "radius": [
+   0,
+   6,
+   12
+  ]
+ },
+ "20-kitsch": {
+  "name": "Kitsch",
+  "palette": {
+   "bg": "#FDF5EE",
+   "surface": "#F4C66D",
+   "ink": "#2A1420",
+   "muted": "#636269",
+   "primary": "#C5251E",
+   "secondary": "#2BA59A",
+   "accent": "#FF4FA3",
+   "line": "#4E1E2D"
+  },
+  "fonts": {
+   "display": "Bungee",
+   "body": "Rubik",
+   "extra": "Bangers, Shrikhand, Luckiest Guy"
+  },
+  "radius": [
+   4,
+   12,
+   999
+  ]
+ },
+ "21-y2k": {
+  "name": "Y2K",
+  "palette": {
+   "bg": "#EFEFF5",
+   "surface": "#C7C5E3",
+   "ink": "#152641",
+   "muted": "#5E6A99",
+   "primary": "#8576C5",
+   "secondary": "#5BC0EB",
+   "accent": "#FF6EC7",
+   "line": "#B4A4DA"
+  },
+  "fonts": {
+   "display": "Syne",
+   "body": "Space Grotesk",
+   "extra": "DotGothic16, Orbitron"
+  },
+  "radius": [
+   12,
+   20,
+   999
+  ]
+ },
+ "22-bauhaus": {
+  "name": "Bauhaus",
+  "palette": {
+   "bg": "#F0E8DB",
+   "surface": "#FCF2E7",
+   "ink": "#12212F",
+   "muted": "#6B6B6B",
+   "primary": "#D4372C",
+   "secondary": "#2E5EAA",
+   "accent": "#F2B52A",
+   "line": "#12212F"
+  },
+  "fonts": {
+   "display": "Jost",
+   "body": "Jost",
+   "extra": "Josefin Sans, Bebas Neue"
+  },
+  "radius": [
+   0,
+   0,
+   999
+  ]
+ },
+ "23-brutalism": {
+  "name": "Brutalism",
+  "palette": {
+   "bg": "#ECE9E6",
+   "surface": "#FFFFFF",
+   "ink": "#000000",
+   "muted": "#6B6A85",
+   "primary": "#F2708A",
+   "secondary": "#C8102E",
+   "accent": "#0000EE",
+   "line": "#000000"
+  },
+  "fonts": {
+   "display": "Archivo Black",
+   "body": "IBM Plex Mono",
+   "extra": "Anton, Terminal Grotesque (Velvetyne)"
+  },
+  "radius": [
+   0,
+   0,
+   0
+  ]
+ },
+ "24-cybercore": {
+  "name": "Cybercore",
+  "palette": {
+   "bg": "#01030B",
+   "surface": "#0A0F2A",
+   "ink": "#DCE6FF",
+   "muted": "#7F88BF",
+   "primary": "#3D5AFE",
+   "secondary": "#B14CFF",
+   "accent": "#00FF9C",
+   "line": "#272A53"
+  },
+  "fonts": {
+   "display": "Orbitron",
+   "body": "Share Tech Mono",
+   "extra": "JetBrains Mono, Major Mono Display"
+  },
+  "radius": [
+   0,
+   2,
+   4
+  ]
+ },
+ "25-synthwave": {
+  "name": "Synthwave",
+  "palette": {
+   "bg": "#0A041A",
+   "surface": "#1D1A3B",
+   "ink": "#F8E9FF",
+   "muted": "#AB8F88",
+   "primary": "#FF2E97",
+   "secondary": "#00E5FF",
+   "accent": "#FFB800",
+   "line": "#663355"
+  },
+  "fonts": {
+   "display": "Monoton",
+   "body": "Audiowide",
+   "extra": "Righteous, Mr Dafoe (script)"
+  },
+  "radius": [
+   0,
+   6,
+   12
+  ]
+ },
+ "26-vaporwave": {
+  "name": "Vaporwave",
+  "palette": {
+   "bg": "#B8E3F2",
+   "surface": "#D3D8DF",
+   "ink": "#1515A7",
+   "muted": "#5B4C7A",
+   "primary": "#FF71CE",
+   "secondary": "#01CDFE",
+   "accent": "#B967FF",
+   "line": "#05FFA1"
+  },
+  "fonts": {
+   "display": "VT323",
+   "body": "Space Mono",
+   "extra": "DotGothic16, Noto Sans JP"
+  },
+  "radius": [
+   0,
+   0,
+   0
+  ]
+ },
+ "27-pop-art": {
+  "name": "Pop Art",
+  "palette": {
+   "bg": "#FFF6D6",
+   "surface": "#FFFFFF",
+   "ink": "#09090B",
+   "muted": "#5B5B5B",
+   "primary": "#E4002B",
+   "secondary": "#0057B8",
+   "accent": "#FFD500",
+   "line": "#09090B"
+  },
+  "fonts": {
+   "display": "Bangers",
+   "body": "Rubik",
+   "extra": "Luckiest Guy, Anton"
+  },
+  "radius": [
+   0,
+   8,
+   16
+  ]
+ },
+ "28-bento-box": {
+  "name": "Bento Box",
+  "palette": {
+   "bg": "#F5F5F7",
+   "surface": "#FFFFFF",
+   "ink": "#1D1D1F",
+   "muted": "#6E6E73",
+   "primary": "#0071E3",
+   "secondary": "#303735",
+   "accent": "#7C5CFF",
+   "line": "#E5E5EA"
+  },
+  "fonts": {
+   "display": "Inter",
+   "body": "Inter",
+   "extra": "Geist, Manrope"
+  },
+  "radius": [
+   12,
+   20,
+   32
+  ]
+ },
+ "29-graffiti": {
+  "name": "Graffiti",
+  "palette": {
+   "bg": "#2C3122",
+   "surface": "#54412C",
+   "ink": "#F7F3E9",
+   "muted": "#969178",
+   "primary": "#FF3EA5",
+   "secondary": "#A6E22E",
+   "accent": "#FF7A00",
+   "line": "#120F0C"
+  },
+  "fonts": {
+   "display": "Permanent Marker",
+   "body": "Rubik",
+   "extra": "Rubik Spray Paint, Sedgwick Ave Display"
+  },
+  "radius": [
+   2,
+   8,
+   999
+  ]
+ },
+ "30-tenebrism": {
+  "name": "Tenebrism",
+  "palette": {
+   "bg": "#000000",
+   "surface": "#0B0D0D",
+   "ink": "#F2EDE6",
+   "muted": "#91867E",
+   "primary": "#C8A26B",
+   "secondary": "#5A1A12",
+   "accent": "#E5D3B3",
+   "line": "#1C1616"
+  },
+  "fonts": {
+   "display": "Cormorant Garamond",
+   "body": "Inter",
+   "extra": "Cinzel"
+  },
+  "radius": [
+   0,
+   0,
+   2
+  ]
+ },
+ "31-gothic": {
+  "name": "Gothic",
+  "palette": {
+   "bg": "#0B0B10",
+   "surface": "#162E44",
+   "ink": "#E6DCCB",
+   "muted": "#846A6C",
+   "primary": "#8B0000",
+   "secondary": "#4B2A5C",
+   "accent": "#E07AA0",
+   "line": "#4D3A3C"
+  },
+  "fonts": {
+   "display": "UnifrakturMaguntia",
+   "body": "EB Garamond",
+   "extra": "Pirata One, Grenze Gotisch"
+  },
+  "radius": [
+   0,
+   0,
+   0
+  ]
+ },
+ "32-pointillism": {
+  "name": "Pointillism",
+  "palette": {
+   "bg": "#F6D9E8",
+   "surface": "#FFF8F2",
+   "ink": "#121011",
+   "muted": "#615A57",
+   "primary": "#CC9771",
+   "secondary": "#7A9CC6",
+   "accent": "#E86A92",
+   "line": "#CBBAC1"
+  },
+  "fonts": {
+   "display": "Fraunces",
+   "body": "Work Sans",
+   "extra": "Space Grotesk"
+  },
+  "radius": [
+   4,
+   12,
+   999
+  ]
+ },
+ "33-mixed-media": {
+  "name": "Mixed Media",
+  "palette": {
+   "bg": "#F2EEE6",
+   "surface": "#FFFFFF",
+   "ink": "#252621",
+   "muted": "#6B7466",
+   "primary": "#FF5B1F",
+   "secondary": "#7A4CFF",
+   "accent": "#805A59",
+   "line": "#D8BBB3"
+  },
+  "fonts": {
+   "display": "Instrument Serif",
+   "body": "Inter",
+   "extra": "Caveat (annotations)"
+  },
+  "radius": [
+   0,
+   4,
+   8
+  ]
+ },
+ "34-steampunk": {
+  "name": "Steampunk",
+  "palette": {
+   "bg": "#EAE2C5",
+   "surface": "#D0C9A9",
+   "ink": "#1E1612",
+   "muted": "#695345",
+   "primary": "#B87333",
+   "secondary": "#513836",
+   "accent": "#C9A24A",
+   "line": "#8B7862"
+  },
+  "fonts": {
+   "display": "Rye",
+   "body": "IM Fell English",
+   "extra": "Smokum, Special Elite"
+  },
+  "radius": [
+   0,
+   4,
+   8
+  ]
+ },
+ "35-kawaii": {
+  "name": "Kawaii",
+  "palette": {
+   "bg": "#FFF5D6",
+   "surface": "#FFFFFF",
+   "ink": "#5B3A44",
+   "muted": "#B28074",
+   "primary": "#FFB3C7",
+   "secondary": "#98DAED",
+   "accent": "#FFD36E",
+   "line": "#F7C9B6"
+  },
+  "fonts": {
+   "display": "Mochiy Pop One",
+   "body": "M PLUS Rounded 1c",
+   "extra": "Gaegu, Fredoka"
+  },
+  "radius": [
+   12,
+   20,
+   999
+  ]
+ },
+ "36-coquette": {
+  "name": "Coquette",
+  "palette": {
+   "bg": "#FAF6F6",
+   "surface": "#FFFFFF",
+   "ink": "#613A3E",
+   "muted": "#A87C76",
+   "primary": "#F4B6C2",
+   "secondary": "#CED2DA",
+   "accent": "#D9415D",
+   "line": "#EBD9DA"
+  },
+  "fonts": {
+   "display": "Playfair Display (italic)",
+   "body": "Lora",
+   "extra": "Pinyon Script, Bodoni Moda"
+  },
+  "radius": [
+   6,
+   16,
+   999
+  ]
+ },
+ "37-surrealism": {
+  "name": "Surrealism",
+  "palette": {
+   "bg": "#ECDED3",
+   "surface": "#FFFFFF",
+   "ink": "#281817",
+   "muted": "#636D71",
+   "primary": "#DF1134",
+   "secondary": "#81AACF",
+   "accent": "#E8B04B",
+   "line": "#A2AFBC"
+  },
+  "fonts": {
+   "display": "DM Serif Display",
+   "body": "DM Sans",
+   "extra": "Instrument Serif"
+  },
+  "radius": [
+   0,
+   8,
+   16
+  ]
+ },
+ "38-utilitarian": {
+  "name": "Utilitarian",
+  "palette": {
+   "bg": "#F5F3EC",
+   "surface": "#FFFFFF",
+   "ink": "#1A1A1A",
+   "muted": "#6F6F6F",
+   "primary": "#FF4F00",
+   "secondary": "#F5E776",
+   "accent": "#1A1A1A",
+   "line": "#C4C3B4"
+  },
+  "fonts": {
+   "display": "Inter Tight",
+   "body": "IBM Plex Mono",
+   "extra": "Space Mono, JetBrains Mono"
+  },
+  "radius": [
+   0,
+   2,
+   4
+  ]
+ },
+ "39-mid-century": {
+  "name": "Mid-Century Modern",
+  "palette": {
+   "bg": "#FDFBF1",
+   "surface": "#FAF1D6",
+   "ink": "#020938",
+   "muted": "#5B6E93",
+   "primary": "#F07732",
+   "secondary": "#2E8B8B",
+   "accent": "#F2B630",
+   "line": "#6C3748"
+  },
+  "fonts": {
+   "display": "Josefin Sans",
+   "body": "Work Sans",
+   "extra": "Righteous, Futura-like: Jost"
+  },
+  "radius": [
+   0,
+   12,
+   999
+  ]
+ },
+ "40-scrapbook": {
+  "name": "Scrapbook",
+  "palette": {
+   "bg": "#EEEDEB",
+   "surface": "#FFFFFF",
+   "ink": "#2B2426",
+   "muted": "#6C7C86",
+   "primary": "#6CA0B3",
+   "secondary": "#E8B04B",
+   "accent": "#E8505B",
+   "line": "#C4A88B"
+  },
+  "fonts": {
+   "display": "Gochi Hand",
+   "body": "Patrick Hand",
+   "extra": "Reenie Beanie, Special Elite"
+  },
+  "radius": [
+   0,
+   4,
+   8
+  ]
+ },
+ "41-neo-frutiger-aero": {
+  "name": "Neo Frutiger Aero",
+  "palette": {
+   "bg": "#DFF3FB",
+   "surface": "#FFFFFF",
+   "ink": "#0E3A4A",
+   "muted": "#4A818C",
+   "primary": "#2BA8E0",
+   "secondary": "#6CC24A",
+   "accent": "#FFFFFF",
+   "line": "#8CC8E1"
+  },
+  "fonts": {
+   "display": "Nunito",
+   "body": "PT Sans",
+   "extra": "Signika (closest open Frutiger-style)"
+  },
+  "radius": [
+   10,
+   16,
+   999
+  ]
+ },
+ "42-dark-magic-academia": {
+  "name": "Dark Magic Academia",
+  "palette": {
+   "bg": "#0D0D0C",
+   "surface": "#1E140D",
+   "ink": "#E1D9C6",
+   "muted": "#95938A",
+   "primary": "#C9A24A",
+   "secondary": "#1C313A",
+   "accent": "#6B1D1D",
+   "line": "#443A2D"
+  },
+  "fonts": {
+   "display": "Cinzel",
+   "body": "Crimson Pro",
+   "extra": "IM Fell English SC, UnifrakturCook"
+  },
+  "radius": [
+   0,
+   2,
+   4
+  ]
+ },
+ "43-light-academia": {
+  "name": "Light Academia",
+  "palette": {
+   "bg": "#FAF6ED",
+   "surface": "#FFFFFF",
+   "ink": "#503A2D",
+   "muted": "#8F7E6D",
+   "primary": "#B08D57",
+   "secondary": "#9DB0C2",
+   "accent": "#C98E7A",
+   "line": "#E0DAD0"
+  },
+  "fonts": {
+   "display": "Cormorant Garamond",
+   "body": "EB Garamond",
+   "extra": "Italiana"
+  },
+  "radius": [
+   0,
+   4,
+   999
+  ]
+ },
+ "44-wabi-sabi": {
+  "name": "Wabi Sabi",
+  "palette": {
+   "bg": "#F5F3EF",
+   "surface": "#EDE6DC",
+   "ink": "#201D18",
+   "muted": "#8F7D65",
+   "primary": "#766445",
+   "secondary": "#BAAFA1",
+   "accent": "#A0522D",
+   "line": "#DED8CE"
+  },
+  "fonts": {
+   "display": "Zen Old Mincho",
+   "body": "Karla",
+   "extra": "Tenor Sans"
+  },
+  "radius": [
+   6,
+   18,
+   32
+  ]
+ },
+ "45-south-west-wild-west": {
+  "name": "South West / Wild West",
+  "palette": {
+   "bg": "#F5F2E5",
+   "surface": "#DDC6A0",
+   "ink": "#261E26",
+   "muted": "#838C68",
+   "primary": "#C75B2B",
+   "secondary": "#2F4F6F",
+   "accent": "#CF9661",
+   "line": "#6C3D34"
+  },
+  "fonts": {
+   "display": "Rye",
+   "body": "Zilla Slab",
+   "extra": "Sancreek, Alfa Slab One"
+  },
+  "radius": [
+   0,
+   4,
+   8
+  ]
+ },
+ "46-nautical": {
+  "name": "Nautical",
+  "palette": {
+   "bg": "#F5EDDE",
+   "surface": "#FFFFFF",
+   "ink": "#14284B",
+   "muted": "#76677A",
+   "primary": "#1F3F7A",
+   "secondary": "#C8102E",
+   "accent": "#B8955A",
+   "line": "#AAC7C8"
+  },
+  "fonts": {
+   "display": "Playfair Display",
+   "body": "Libre Franklin",
+   "extra": "Stardos Stencil, Saira Stencil One"
+  },
+  "radius": [
+   2,
+   6,
+   12
+  ]
+ },
+ "47-rebus": {
+  "name": "Rebus",
+  "palette": {
+   "bg": "#F4EEEA",
+   "surface": "#FFFFFF",
+   "ink": "#1A1A1A",
+   "muted": "#72838A",
+   "primary": "#FF3B30",
+   "secondary": "#B3B0A8",
+   "accent": "#3A86FF",
+   "line": "#DBD1C5"
+  },
+  "fonts": {
+   "display": "Instrument Sans",
+   "body": "Inter",
+   "extra": "Instrument Serif (mixed with sans)"
+  },
+  "radius": [
+   0,
+   6,
+   12
+  ]
+ },
+ "48-glassmorphism": {
+  "name": "Glassmorphism",
+  "palette": {
+   "bg": "#0E1116",
+   "surface": "#FFFFFF1F",
+   "ink": "#FFFFFF",
+   "muted": "#C9CED6",
+   "primary": "#7C5CFF",
+   "secondary": "#00C2FF",
+   "accent": "#FF5C8A",
+   "line": "#FFFFFF33"
+  },
+  "fonts": {
+   "display": "Plus Jakarta Sans",
+   "body": "Inter",
+   "extra": "Satoshi-like: Manrope"
+  },
+  "radius": [
+   12,
+   20,
+   28
+  ]
+ },
+ "49-modular-typography": {
+  "name": "Modular Typography",
+  "palette": {
+   "bg": "#F7F6F6",
+   "surface": "#DEE0E0",
+   "ink": "#1F1828",
+   "muted": "#646E8F",
+   "primary": "#2747FF",
+   "secondary": "#000000",
+   "accent": "#FF4F00",
+   "line": "#AFB6B9"
+  },
+  "fonts": {
+   "display": "Major Mono Display",
+   "body": "Space Grotesk",
+   "extra": "Doto, Unbounded, Big Shoulders Display"
+  },
+  "radius": [
+   0,
+   0,
+   999
+  ]
+ },
+ "50-neo-brutalism": {
+  "name": "Neo-Brutalism",
+  "palette": {
+   "bg": "#FFF4E0",
+   "surface": "#FFFFFF",
+   "ink": "#000000",
+   "muted": "#493B46",
+   "primary": "#FF6B9D",
+   "secondary": "#88AAEE",
+   "accent": "#FFDC58",
+   "line": "#000000"
+  },
+  "fonts": {
+   "display": "Archivo Black",
+   "body": "Space Grotesk",
+   "extra": "Lexend Mega, Public Sans"
+  },
+  "radius": [
+   5,
+   8,
+   999
+  ]
+ }
+}

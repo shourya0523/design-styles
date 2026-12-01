@@ -1,0 +1,7 @@
+{
+  "name": "design-styles-preview-tools",
+  "private": true,
+  "type": "module",
+  "description": "Screenshot tooling for previews/. Not used by the pages themselves.",
+  "devDependencies": { "playwright": "1.49.1" }
+}

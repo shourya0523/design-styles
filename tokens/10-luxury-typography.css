@@ -1,0 +1,24 @@
+/* Luxury Typography — design tokens */
+@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda&family=Jost&display=swap');
+:root{
+  --color-bg: #0C0907;
+  --color-surface: #18262F;
+  --color-ink: #E9E4DC;
+  --color-muted: #C7C2B7;
+  --color-primary: #B08D57;
+  --color-secondary: #2C3B2F;
+  --color-accent: #866D55;
+  --color-line: #453B31;
+  --font-display: 'Bodoni Moda', serif;
+  --font-body: 'Jost', system-ui, sans-serif;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 2px;
+  --border: none;  /* none or 0.5px hairline */
+  --shadow: none;  /* none */
+}
+body{background:var(--color-bg);color:var(--color-ink);font-family:var(--font-body)}
+h1,h2,h3{font-family:var(--font-display)}
+/* signature snippet */
+.caption{font:500 11px/1.4 Jost;letter-spacing:.32em;text-transform:uppercase}
+h1{font-family:'Bodoni Moda';font-weight:400;font-size:clamp(48px,9vw,140px);line-height:.9}

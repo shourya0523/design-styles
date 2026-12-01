@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lumen · Neo Frutiger Aero preview</title>
+  <meta name="description" content="Lumen landing page rendered in the Neo Frutiger Aero design style.">
+  <link rel="stylesheet" href="../../tokens/41-neo-frutiger-aero.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&family=PT+Sans:wght@400;700&display=swap">
+
+  <!-- BASE LAYOUT: identical on every page. Override it in the STYLE block below rather than editing it. -->
+  <style id="base">
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    body { margin: 0; line-height: 1.6; font-size: 1.0625rem; overflow-x: hidden; }
+    img, svg { max-width: 100%; display: block; }
+    h1, h2, h3 { line-height: 1.1; margin: 0 0 .5em; overflow-wrap: break-word; }
+    p { margin: 0 0 1em; }
+    ul, ol { margin: 0; padding: 0; list-style: none; }
+    a { color: inherit; }
+
+    .skip { position: absolute; left: -9999px; }
+    .skip:focus { left: 1rem; top: 1rem; z-index: 10; padding: .5rem 1rem; background: var(--color-surface); color: var(--color-ink); }
+
+    .container { width: min(100% - 2.5rem, 72rem); margin-inline: auto; }
+    .section { padding-block: clamp(3.5rem, 8vw, 6.5rem); position: relative; }
+    .section__title { font-size: clamp(1.75rem, 4.5vw, 2.75rem); max-width: 22ch; }
+    .eyebrow { font-size: .875rem; letter-spacing: .08em; text-transform: uppercase; color: var(--color-muted); margin-bottom: .75rem; }
+
+    /* Buttons */
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: .5em;
+           min-height: 2.75rem; padding: .7em 1.4em; font: inherit; font-weight: 700; line-height: 1.2;
+           text-decoration: none; cursor: pointer; border: var(--border); border-radius: var(--radius-md);
+           background: var(--color-surface); color: var(--color-ink); }
+    .btn--primary { background: var(--color-primary); }
+    .btn--ghost { background: transparent; }
+    .btn:focus-visible, a:focus-visible { outline: 3px solid var(--color-ink); outline-offset: 3px; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: .75rem; }
+
+    /* Nav */
+    .nav { padding-block: 1rem; position: relative; z-index: 2; }
+    .nav__inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+    .nav__logo { font-family: var(--font-display); font-size: 1.5rem; text-decoration: none; }
+    .nav__links { display: flex; gap: 1.5rem; }
+    .nav__links a { text-decoration: none; }
+    @media (max-width: 640px) { .nav__links { display: none; } }
+
+    /* Hero */
+    .hero__inner { display: grid; gap: 2.5rem; align-items: center; }
+    @media (min-width: 860px) { .hero__inner { grid-template-columns: 1.1fr .9fr; } }
+    .hero__title { font-size: clamp(2.4rem, 7vw, 4.5rem); max-width: 14ch; }
+    .hero__sub { font-size: 1.2rem; max-width: 38ch; color: var(--color-muted); }
+    .hero__visual { position: relative; min-height: 18rem; display: grid; place-items: center; }
+    .note { width: min(100%, 22rem); padding: 1.25rem 1.5rem; background: var(--color-surface); color: var(--color-ink);
+            border: var(--border); border-radius: var(--radius-md); box-shadow: var(--shadow); }
+    .note__title { font-family: var(--font-display); font-size: 1.25rem; margin-bottom: .75rem; }
+    .note__lines li { padding-block: .35rem; border-bottom: var(--border); }
+    .note__lines li:last-child { border-bottom: 0; }
+    .note__tags { display: flex; gap: .5rem; margin-top: 1rem; flex-wrap: wrap; }
+    .tag { font-size: .85rem; padding: .2em .7em; border: var(--border); border-radius: var(--radius-lg); }
+
+    /* Features */
+    .features__grid { display: grid; gap: 1.5rem; margin-top: 2.5rem; }
+    @media (min-width: 760px) { .features__grid { grid-template-columns: repeat(3, 1fr); } }
+    .card { padding: 1.75rem; background: var(--color-surface); color: var(--color-ink);
+            border: var(--border); border-radius: var(--radius-md); }
+    .card__title { font-size: 1.35rem; }
+    .card__icon { width: 2.5rem; height: 2.5rem; margin-bottom: 1rem; }
+
+    /* Steps */
+    .steps__list { display: grid; gap: 1.5rem; margin-top: 2.5rem; counter-reset: step; }
+    @media (min-width: 760px) { .steps__list { grid-template-columns: repeat(3, 1fr); } }
+    .step { counter-increment: step; }
+    .step__num { font-family: var(--font-display); font-size: 2.5rem; line-height: 1; margin-bottom: .75rem; }
+    .step__title { font-size: 1.25rem; }
+
+    /* Stats */
+    .stats__list { display: grid; gap: 1.5rem; text-align: center; }
+    @media (min-width: 640px) { .stats__list { grid-template-columns: repeat(3, 1fr); } }
+    .stat__num { display: block; font-family: var(--font-display); font-size: clamp(2.5rem, 6vw, 3.75rem); line-height: 1.1; }
+    .stat__label { display: block; }
+
+    /* Pricing */
+    .pricing__grid { display: grid; gap: 1.5rem; margin-top: 2.5rem; max-width: 52rem; }
+    @media (min-width: 700px) { .pricing__grid { grid-template-columns: 1fr 1fr; } }
+    .plan { display: flex; flex-direction: column; gap: 1rem; padding: 2rem; background: var(--color-surface); color: var(--color-ink);
+            border: var(--border); border-radius: var(--radius-md); position: relative; }
+    .plan__badge { align-self: flex-start; font-size: .8rem; font-weight: 700; padding: .2em .8em;
+                   border: var(--border); border-radius: var(--radius-lg); background: var(--color-accent); color: var(--color-ink); }
+    .plan__name { font-size: 1.5rem; margin: 0; }
+    .plan__price { font-family: var(--font-display); font-size: 2.75rem; line-height: 1; margin: 0; }
+    .plan__price span { font-family: var(--font-body); font-size: 1rem; }
+    .plan__desc { margin: 0; color: var(--color-muted); }
+    .plan__features li { padding-block: .3rem; }
+    .plan__features li::before { content: "✓ "; font-weight: 700; }
+    .plan .btn { margin-top: auto; }
+
+    /* CTA */
+    .cta__inner { text-align: center; display: grid; justify-items: center; gap: .5rem; }
+    .cta__title { font-size: clamp(2rem, 5vw, 3.25rem); max-width: 18ch; }
+
+    /* Footer */
+    .footer { padding-block: 2.5rem; font-size: .95rem; }
+    .footer__inner { display: grid; gap: 1rem; }
+    .footer__top { display: flex; flex-wrap: wrap; gap: 1rem 2rem; justify-content: space-between; align-items: center; }
+    .footer__logo { font-family: var(--font-display); font-size: 1.25rem; }
+    .footer__links { display: flex; gap: 1.25rem; flex-wrap: wrap; }
+    .footer__note, .footer__credits { margin: 0; color: var(--color-muted); }
+    .footer__credits { font-size: .85rem; }
+  </style>
+
+  <!-- STYLE: everything specific to this design style goes here. -->
+  <style id="style">
+    /* Neo Frutiger Aero: sky gradient, glossy pill buttons, Aero glass windows, bubbles, green hills. Textures: bubbles (hero), white-wave overlay (stats, CTA). */
+    :root { --muted-d:#2F6470; --sky: linear-gradient(180deg,#7CC8F0 0%,#BDE6F7 55%,#DFF3FB 100%);
+            --gloss-b: linear-gradient(180deg,#8FDCFA 0%,#4FBDEB 50%,#2BA8E0 51%,#6BCFF5 100%);
+            --gloss-g: linear-gradient(180deg,#B8EE9A 0%,#8BD468 50%,#6CC24A 51%,#9BDF7C 100%);
+            --glass: linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,255,255,.55)); }
+    body { background: var(--color-bg); }
+    h1,h2,h3,.nav__logo,.footer__logo,.step__num,.stat__num,.plan__price,.note__title,.btn { font-family: var(--font-display); }
+    h1,h2,h3,.stat__num,.plan__price,.step__num { font-weight: 800; }
+    .eyebrow { color: var(--muted-d); font-weight:700; font-family: var(--font-display); display:inline-block; background: var(--glass); border: var(--border); border-color: rgba(255,255,255,.8); border-radius: 999px; padding:.3rem 1rem; box-shadow: var(--shadow); text-transform:none; letter-spacing:.02em; font-size:.95rem; }
+    .hero__sub,.plan__desc,.footer__note,.footer__credits { color: var(--muted-d); }
+    .hero__title { color: var(--color-ink); text-shadow: 0 2px 0 rgba(255,255,255,.8), 0 6px 20px rgba(43,168,224,.35); font-size: clamp(2.5rem,7vw,4.6rem); }
+
+    .btn { border: 1px solid rgba(255,255,255,.8); border-radius: 999px; font-weight:800; background: var(--glass); color: var(--color-ink); box-shadow: var(--shadow); position:relative; overflow:hidden; transition: filter .15s, transform .15s; }
+    .btn::before { content:""; position:absolute; left:8%; right:8%; top:2px; height:44%; border-radius: 999px 999px 60% 60%; background: linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,.05)); pointer-events:none; }
+    .btn--primary { background: var(--gloss-b); border-color:#1B8CC4; }
+    .btn--ghost { background: linear-gradient(180deg,#fff,#d9f0fa); border-color: var(--color-line); }
+    .btn:hover { filter: brightness(1.07); transform: translateY(-1px); }
+    .btn:focus-visible, a:focus-visible { outline: 3px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 6px var(--color-ink); }
+    .nav { background: var(--glass); border-bottom: 1px solid rgba(255,255,255,.8); box-shadow: 0 4px 12px rgba(14,58,74,.12); backdrop-filter: blur(8px); }
+    .nav__logo { font-weight:800; text-decoration:none; display:inline-flex; gap:.5rem; align-items:center; }
+    .nav__logo::before { content:""; width:1.5rem; height:1.5rem; border-radius:50%; background: radial-gradient(circle at 30% 25%,#fff 0 14%,#BDEBFF 40%,#2BA8E0 100%); border:1px solid #fff; box-shadow: 0 2px 4px rgba(14,58,74,.3); }
+    .nav__links a { font-weight:700; padding:.3rem .8rem; border-radius:999px; }
+    .nav__links a:hover { background: rgba(255,255,255,.7); }
+
+    .hero { background: var(--sky); overflow:hidden; padding-bottom: clamp(6rem,12vw,9rem); }
+    .grain { position:absolute; inset:0; z-index:0; pointer-events:none; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); opacity:.08; mix-blend-mode:soft-light; }
+    /* glossy lagoon behind the window: Paper Shaders Water, CSS aqua as fallback */
+    .lagoon { position:absolute; inset:2% 4% 2% 4%; border-radius:2.2rem; overflow:hidden; border:1px solid rgba(255,255,255,.9); box-shadow:0 0 0 5px rgba(255,255,255,.35), 0 18px 36px rgba(14,58,74,.25); background:linear-gradient(180deg,#8FDCFA,#2BA8E0); z-index:0; }
+    .lagoon::after { content:""; position:absolute; left:6%; right:6%; top:2%; height:34%; border-radius:2rem 2rem 60% 60%; background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,0)); pointer-events:none; }
+    .lagoon .fx { position:absolute; inset:0; }
+    .hero__visual > .note { margin-block:3rem; }
+    .hero > .container { position:relative; z-index:1; }
+    .hill { position:absolute; left:-10%; right:-10%; bottom:-1px; height: 7rem; z-index:0; pointer-events:none; }
+    .hill::before { content:""; position:absolute; left:0; right:0; bottom:0; height:100%; background: linear-gradient(180deg,#9BDF7C,#6CC24A 60%,#4a9f2e); border-radius: 60% 40% 0 0 / 100% 100% 0 0; }
+    .hill::after { content:""; position:absolute; left:30%; right:-20%; bottom:0; height:70%; background: linear-gradient(180deg,#8BD468,#58b03a); border-radius: 50% 50% 0 0 / 100% 100% 0 0; opacity:.9; }
+
+    .hero__visual { min-height: 25rem; }
+    .bubble { position:absolute; border-radius:50%; background: radial-gradient(circle at 30% 25%,#fff 0 12%,#BDEBFF55 40%,#2BA8E033 70%); border: 1px solid #fff8; box-shadow: inset 0 -6px 12px rgba(43,168,224,.25); }
+    .bubble--a { width:5.5rem; height:5.5rem; left:0; top:4%; } .bubble--b { width:3rem; height:3rem; right:4%; top:0; } .bubble--c { width:7rem; height:7rem; right:-1.5rem; bottom:8%; } .bubble--d { width:1.8rem; height:1.8rem; left:10%; bottom:6%; }
+    @media (prefers-reduced-motion: no-preference) { .bubble { animation: rise 7s ease-in-out infinite; } .bubble--b { animation-delay:-2s; } .bubble--c { animation-delay:-4s; animation-duration:9s; } @keyframes rise { 50% { transform: translateY(-14px); } } }
+    .note { padding:0; overflow:hidden; border: 1px solid rgba(255,255,255,.9); border-radius: var(--radius-md); background: rgba(255,255,255,.72); box-shadow: 0 0 0 4px rgba(255,255,255,.35), 0 14px 28px rgba(14,58,74,.25), inset 0 1px 0 #fff; backdrop-filter: blur(6px); position:relative; z-index:1; }
+    .note__bar { display:flex; justify-content:space-between; align-items:center; padding:.5rem .9rem; font: 700 .85rem var(--font-display); color: var(--color-ink); background: linear-gradient(180deg,#d6f1fc,#8fd2ee 50%,#6bbfe6 51%,#a9e0f6); border-bottom: 1px solid #7bbbd6; }
+    .note__bar i { display:inline-block; width:1.2rem; height:.9rem; margin-left:.2rem; border:1px solid #5a9fbb; border-radius:3px; background: linear-gradient(#fff,#cde); }
+    .note__bar i:last-child { background: linear-gradient(#f9a79a,#d93d28); width:1.7rem; }
+    .note__body { padding: 1.1rem 1.3rem 1.3rem; }
+    .note__title { font-weight:800; font-size:1.3rem; }
+    .note__lines li { border-bottom: 1px solid rgba(43,168,224,.3); }
+    .tag { border: 1px solid #fff; background: var(--gloss-g); color: var(--color-ink); font-weight:700; box-shadow: var(--shadow); }
+    .tag + .tag { background: var(--gloss-b); }
+
+    .features { background: var(--color-bg); }
+    .card { background: var(--glass); border: 1px solid rgba(255,255,255,.9); border-radius: var(--radius-md); box-shadow: var(--shadow); }
+    .card__icon { width:3.4rem; height:3.4rem; display:grid; place-items:center; border-radius:50%; background: var(--gloss-b); border:1px solid #fff; box-shadow: var(--shadow); margin-bottom:1rem; }
+    .card:nth-child(2) .card__icon { background: var(--gloss-g); }
+    .card:nth-child(3) .card__icon { background: linear-gradient(180deg,#fff,#cfeefb); }
+    .card__icon svg { width:1.6rem; height:1.6rem; }
+    .card__title { font-weight:800; }
+    .card__body { margin:0; }
+
+    .steps { background: linear-gradient(180deg,#DFF3FB,#BDE6F7); }
+    .step { background: var(--glass); border:1px solid #fff; border-radius: var(--radius-md); box-shadow: var(--shadow); padding:1.4rem; }
+    .step__num { display:grid; place-items:center; width:3.6rem; height:3.6rem; border-radius:50%; font-size:1.4rem; background: var(--gloss-b); border:1px solid #fff; box-shadow: var(--shadow); color: var(--color-ink); }
+    .step:nth-child(2) .step__num { background: var(--gloss-g); } .step:nth-child(3) .step__num { background: linear-gradient(180deg,#fff,#cfeefb); }
+    .step p:last-child { margin:0; }
+
+    .stats { background-color: #2BA8E0; background-image: linear-gradient(180deg,#5CC6F2,#2BA8E0); position:relative; }
+    .stats::before { content:""; position:absolute; inset:0; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); opacity:.08; mix-blend-mode:soft-light; pointer-events:none; }
+    .stats .container { position:relative; }
+    .stat { background: var(--glass); border:1px solid #fff; border-radius: var(--radius-md); box-shadow: var(--shadow); padding:1.4rem 1rem; }
+    .stat__num { color: var(--color-ink); }
+    .stat__label { font-weight:700; color: var(--muted-d); }
+
+    .plan { background: var(--glass); border:1px solid #fff; border-radius: var(--radius-md); box-shadow: var(--shadow); }
+    .plan--featured { background: linear-gradient(180deg,#fff,#d8f2fc); border-color:#2BA8E0; box-shadow: 0 0 0 3px rgba(43,168,224,.35), 0 10px 24px rgba(14,58,74,.25); }
+    .plan__badge { background: var(--gloss-g); border:1px solid #fff; color: var(--color-ink); border-radius:999px; box-shadow: var(--shadow); }
+    .plan__features li::before { content:"✓ "; color:#2e8a14; }
+
+    .cta { background: var(--sky); overflow:hidden; padding-bottom: clamp(7rem,13vw,10rem); }
+    .cta::before { content:""; position:absolute; inset:0; background:radial-gradient(40% 60% at 20% 30%,rgba(255,255,255,.6),transparent),radial-gradient(35% 50% at 85% 60%,rgba(255,255,255,.45),transparent); pointer-events:none; }
+    .cta .container { position:relative; z-index:1; }
+    .cta__title { text-shadow: 0 2px 0 rgba(255,255,255,.8); }
+    .cta__sub { color: var(--muted-d); }
+    .footer { background: linear-gradient(180deg,#4a9f2e,#2f7a1a); color:#fff; }
+    .footer__note,.footer__credits { color:#EAFBDF; }
+    .footer a:focus-visible { outline-color:#fff; }
+
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="container nav__inner">
+      <a class="nav__logo" href="#top" aria-label="Lumen home">Lumen</a>
+      <nav aria-label="Primary">
+        <ul class="nav__links">
+          <li><a href="#features">Features</a></li>
+          <li><a href="#how">How it works</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+        </ul>
+      </nav>
+      <a class="btn btn--primary nav__cta" href="#cta">Get Lumen</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero section" id="top" aria-labelledby="hero-title">
+      <div class="grain" aria-hidden="true"></div>
+      <div class="hill" aria-hidden="true"></div>
+      <div class="container hero__inner">
+        <div class="hero__copy">
+          <p class="eyebrow">Notes, beautifully connected</p>
+          <h1 class="hero__title" id="hero-title">Your thoughts, finally in one place.</h1>
+          <p class="hero__sub">Lumen turns scattered notes into a calm, searchable second brain.</p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="#cta">Start writing free</a>
+            <a class="btn btn--ghost" href="#how">See how it works</a>
+          </div>
+        </div>
+        <div class="hero__visual" aria-hidden="true">
+          <div class="lagoon"><div class="fx fx-water"></div></div>
+          <i class="bubble bubble--a"></i><i class="bubble bubble--b"></i><i class="bubble bubble--c"></i><i class="bubble bubble--d"></i>
+          <div class="note">
+            <div class="note__bar"><span>lumen.app</span><span><i></i><i></i><i></i></span></div>
+            <div class="note__body">
+              <p class="note__title">Ideas for Saturday</p>
+              <ul class="note__lines">
+                <li>Visit the flower market</li>
+                <li>Call Grandma about the recipe</li>
+                <li>Sketch the new shelf</li>
+              </ul>
+              <div class="note__tags"><span class="tag">#weekend</span><span class="tag">#home</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="features section" id="features" aria-labelledby="features-title">
+      <div class="container">
+        <h2 class="section__title" id="features-title">Everything a note needs. Nothing it doesn't.</h2>
+        <div class="features__grid">
+          <article class="card">
+            <div class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#0E3A4A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.500" width="10" height="19" rx="2.500"/><path d="M11 18h2"/></svg></div>
+            <h3 class="card__title">Capture anywhere.</h3>
+            <p class="card__body">Jot it down on your phone, laptop, or watch. Lumen syncs in a heartbeat.</p>
+          </article>
+          <article class="card">
+            <div class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#0E3A4A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.700 0l3-3a4 4 0 0 0-5.700-5.700l-1 1M14 10a4 4 0 0 0-5.700 0l-3 3a4 4 0 0 0 5.700 5.700l1-1"/></svg></div>
+            <h3 class="card__title">Link your thinking.</h3>
+            <p class="card__body">Type two brackets to connect any note to another and watch ideas find each other.</p>
+          </article>
+          <article class="card">
+            <div class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#0E3A4A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.500" cy="10.500" r="6"/><path d="m15 15 5.500 5.500"/></svg></div>
+            <h3 class="card__title">Find it instantly.</h3>
+            <p class="card__body">Search every word, tag, and handwritten scan in under a second.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="steps section" id="how" aria-labelledby="how-title">
+      <div class="container">
+        <h2 class="section__title" id="how-title">How it works</h2>
+        <ol class="steps__list">
+          <li class="step">
+            <div class="step__num" aria-hidden="true">01</div>
+            <h3 class="step__title">Write.</h3>
+            <p>Open Lumen and start typing. No folders to set up first.</p>
+          </li>
+          <li class="step">
+            <div class="step__num" aria-hidden="true">02</div>
+            <h3 class="step__title">Connect.</h3>
+            <p>Link related notes as you go, or let Lumen suggest them.</p>
+          </li>
+          <li class="step">
+            <div class="step__num" aria-hidden="true">03</div>
+            <h3 class="step__title">Recall.</h3>
+            <p>Search, browse the map, or ask for a daily digest.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="stats section" aria-label="Lumen in numbers">
+      <div class="container">
+        <ul class="stats__list">
+          <li class="stat"><span class="stat__num">2M+</span><span class="stat__label">notes written each week</span></li>
+          <li class="stat"><span class="stat__num">0.3s</span><span class="stat__label">average search time</span></li>
+          <li class="stat"><span class="stat__num">99.9%</span><span class="stat__label">sync uptime</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="pricing section" id="pricing" aria-labelledby="pricing-title">
+      <div class="container">
+        <h2 class="section__title" id="pricing-title">Simple pricing</h2>
+        <div class="pricing__grid">
+          <article class="plan">
+            <h3 class="plan__name">Free</h3>
+            <p class="plan__price">$0 <span>/ month</span></p>
+            <p class="plan__desc">For personal notes.</p>
+            <ul class="plan__features">
+              <li>Unlimited notes</li>
+              <li>2 devices</li>
+              <li>Basic search</li>
+            </ul>
+            <a class="btn btn--ghost" href="#cta">Start free</a>
+          </article>
+          <article class="plan plan--featured">
+            <p class="plan__badge">Most popular</p>
+            <h3 class="plan__name">Pro</h3>
+            <p class="plan__price">$8 <span>/ month</span></p>
+            <p class="plan__desc">For serious thinkers.</p>
+            <ul class="plan__features">
+              <li>Everything in Free</li>
+              <li>Unlimited devices</li>
+              <li>Linked-note map</li>
+              <li>Handwriting search</li>
+            </ul>
+            <a class="btn btn--primary" href="#cta">Go Pro</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta section" id="cta" aria-labelledby="cta-title">
+      <div class="hill" aria-hidden="true"></div>
+      <div class="container cta__inner">
+        <h2 class="cta__title" id="cta-title">Clear your head. Keep every idea.</h2>
+        <p class="cta__sub">Join Lumen today. It takes thirty seconds.</p>
+        <a class="btn btn--primary" href="#top">Get Lumen free</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__top">
+        <span class="footer__logo">Lumen</span>
+        <ul class="footer__links">
+          <li><a href="#">Privacy</a></li>
+          <li><a href="#">Terms</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+      <p class="footer__note">© 2026 Lumen. A fictional product made for a design-style preview.</p>
+      <p class="footer__credits">Aqua water: Paper Shaders Water (Apache-2.0) with React (MIT). Sky grain: procedural SVG noise.</p>
+    </div>
+  </footer>
+
+  <script type="module">
+    const t = (n) => getComputedStyle(document.documentElement).getPropertyValue('--color-' + n).trim();
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    try {
+      const [{ createElement: h }, { createRoot }, P] = await Promise.all([
+        import('https://esm.sh/react@19.2.0'),
+        import('https://esm.sh/react-dom@19.2.0/client'),
+        import('https://esm.sh/@paper-design/shaders-react@0.0.82?deps=react@19.2.0,react-dom@19.2.0'),
+      ]);
+      document.querySelectorAll('.fx-water').forEach((el) => {
+        createRoot(el).render(h(P.Water, { colorBack: t('primary'), colorHighlight: t('accent'), caustic: 0.25, waves: 0.4, speed: still ? 0 : 0.3, style: { position: 'absolute', inset: 0 } }));
+        el.classList.add('fx--on');
+      });
+      document.documentElement.dataset.gen = 'ok';
+    } catch (e) { document.documentElement.dataset.gen = 'fallback'; }
+  </script>
+</body>
+</html>

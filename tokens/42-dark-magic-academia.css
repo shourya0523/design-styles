@@ -1,0 +1,23 @@
+/* Dark Magic Academia — design tokens */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel&family=Crimson+Pro:ital,wght@0,400;0,700;1,400&display=swap');
+:root{
+  --color-bg: #0D0D0C;
+  --color-surface: #1E140D;
+  --color-ink: #E1D9C6;
+  --color-muted: #95938A;
+  --color-primary: #C9A24A;
+  --color-secondary: #1C313A;
+  --color-accent: #6B1D1D;
+  --color-line: #443A2D;
+  --font-display: 'Cinzel', serif;
+  --font-body: 'Crimson Pro', system-ui, sans-serif;
+  --radius-sm: 0px;
+  --radius-md: 2px;
+  --radius-lg: 4px;
+  --border: 1px solid var(--color-line);  /* 1px gold rule frames */
+  --shadow: 0 0 40px rgba(201,162,74,.12);  /* 0 0 40px rgba(201,162,74,.12) (candle glow) */
+}
+body{background:var(--color-bg);color:var(--color-ink);font-family:var(--font-body)}
+h1,h2,h3{font-family:var(--font-display)}
+/* signature snippet */
+.candle{background:radial-gradient(50% 40% at 50% 30%,#C9A24A22,transparent 70%),#0D0D0C}

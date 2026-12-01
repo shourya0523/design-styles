@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lumen · Rebus preview</title>
+  <meta name="description" content="Lumen landing page rendered in the Rebus design style.">
+    <link rel="stylesheet" href="../../tokens/47-rebus.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap">
+
+  <!-- BASE LAYOUT: identical on every page. Override it in the STYLE block below rather than editing it. -->
+  <style id="base">
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    body { margin: 0; line-height: 1.6; font-size: 1.0625rem; overflow-x: hidden; }
+    img, svg { max-width: 100%; display: block; }
+    h1, h2, h3 { line-height: 1.1; margin: 0 0 .5em; overflow-wrap: break-word; }
+    p { margin: 0 0 1em; }
+    ul, ol { margin: 0; padding: 0; list-style: none; }
+    a { color: inherit; }
+
+    .skip { position: absolute; left: -9999px; }
+    .skip:focus { left: 1rem; top: 1rem; z-index: 10; padding: .5rem 1rem; background: var(--color-surface); color: var(--color-ink); }
+
+    .container { width: min(100% - 2.5rem, 72rem); margin-inline: auto; }
+    .section { padding-block: clamp(3.5rem, 8vw, 6.5rem); position: relative; }
+    .section__title { font-size: clamp(1.75rem, 4.5vw, 2.75rem); max-width: 22ch; }
+    .eyebrow { font-size: .875rem; letter-spacing: .08em; text-transform: uppercase; color: var(--color-muted); margin-bottom: .75rem; }
+
+    /* Buttons */
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: .5em;
+           min-height: 2.75rem; padding: .7em 1.4em; font: inherit; font-weight: 700; line-height: 1.2;
+           text-decoration: none; cursor: pointer; border: var(--border); border-radius: var(--radius-md);
+           background: var(--color-surface); color: var(--color-ink); }
+    .btn--primary { background: var(--color-primary); }
+    .btn--ghost { background: transparent; }
+    .btn:focus-visible, a:focus-visible { outline: 3px solid var(--color-ink); outline-offset: 3px; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: .75rem; }
+
+    /* Nav */
+    .nav { padding-block: 1rem; position: relative; z-index: 2; }
+    .nav__inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+    .nav__logo { font-family: var(--font-display); font-size: 1.5rem; text-decoration: none; }
+    .nav__links { display: flex; gap: 1.5rem; }
+    .nav__links a { text-decoration: none; }
+    @media (max-width: 640px) { .nav__links { display: none; } }
+
+    /* Hero */
+    .hero__inner { display: grid; gap: 2.5rem; align-items: center; }
+    @media (min-width: 860px) { .hero__inner { grid-template-columns: 1.1fr .9fr; } }
+    .hero__title { font-size: clamp(2.4rem, 7vw, 4.5rem); max-width: 14ch; }
+    .hero__sub { font-size: 1.2rem; max-width: 38ch; color: var(--color-muted); }
+    .hero__visual { position: relative; min-height: 18rem; display: grid; place-items: center; }
+    .note { width: min(100%, 22rem); padding: 1.25rem 1.5rem; background: var(--color-surface); color: var(--color-ink);
+            border: var(--border); border-radius: var(--radius-md); box-shadow: var(--shadow); }
+    .note__title { font-family: var(--font-display); font-size: 1.25rem; margin-bottom: .75rem; }
+    .note__lines li { padding-block: .35rem; border-bottom: var(--border); }
+    .note__lines li:last-child { border-bottom: 0; }
+    .note__tags { display: flex; gap: .5rem; margin-top: 1rem; flex-wrap: wrap; }
+    .tag { font-size: .85rem; padding: .2em .7em; border: var(--border); border-radius: var(--radius-lg); }
+
+    /* Features */
+    .features__grid { display: grid; gap: 1.5rem; margin-top: 2.5rem; }
+    @media (min-width: 760px) { .features__grid { grid-template-columns: repeat(3, 1fr); } }
+    .card { padding: 1.75rem; background: var(--color-surface); color: var(--color-ink);
+            border: var(--border); border-radius: var(--radius-md); }
+    .card__title { font-size: 1.35rem; }
+    .card__icon { width: 2.5rem; height: 2.5rem; margin-bottom: 1rem; }
+
+    /* Steps */
+    .steps__list { display: grid; gap: 1.5rem; margin-top: 2.5rem; counter-reset: step; }
+    @media (min-width: 760px) { .steps__list { grid-template-columns: repeat(3, 1fr); } }
+    .step { counter-increment: step; }
+    .step__num { font-family: var(--font-display); font-size: 2.5rem; line-height: 1; margin-bottom: .75rem; }
+    .step__title { font-size: 1.25rem; }
+
+    /* Stats */
+    .stats__list { display: grid; gap: 1.5rem; text-align: center; }
+    @media (min-width: 640px) { .stats__list { grid-template-columns: repeat(3, 1fr); } }
+    .stat__num { display: block; font-family: var(--font-display); font-size: clamp(2.5rem, 6vw, 3.75rem); line-height: 1.1; }
+    .stat__label { display: block; }
+
+    /* Pricing */
+    .pricing__grid { display: grid; gap: 1.5rem; margin-top: 2.5rem; max-width: 52rem; }
+    @media (min-width: 700px) { .pricing__grid { grid-template-columns: 1fr 1fr; } }
+    .plan { display: flex; flex-direction: column; gap: 1rem; padding: 2rem; background: var(--color-surface); color: var(--color-ink);
+            border: var(--border); border-radius: var(--radius-md); position: relative; }
+    .plan__badge { align-self: flex-start; font-size: .8rem; font-weight: 700; padding: .2em .8em;
+                   border: var(--border); border-radius: var(--radius-lg); background: var(--color-accent); color: var(--color-ink); }
+    .plan__name { font-size: 1.5rem; margin: 0; }
+    .plan__price { font-family: var(--font-display); font-size: 2.75rem; line-height: 1; margin: 0; }
+    .plan__price span { font-family: var(--font-body); font-size: 1rem; }
+    .plan__desc { margin: 0; color: var(--color-muted); }
+    .plan__features li { padding-block: .3rem; }
+    .plan__features li::before { content: "✓ "; font-weight: 700; }
+    .plan .btn { margin-top: auto; }
+
+    /* CTA */
+    .cta__inner { text-align: center; display: grid; justify-items: center; gap: .5rem; }
+    .cta__title { font-size: clamp(2rem, 5vw, 3.25rem); max-width: 18ch; }
+
+    /* Footer */
+    .footer { padding-block: 2.5rem; font-size: .95rem; }
+    .footer__inner { display: grid; gap: 1rem; }
+    .footer__top { display: flex; flex-wrap: wrap; gap: 1rem 2rem; justify-content: space-between; align-items: center; }
+    .footer__logo { font-family: var(--font-display); font-size: 1.25rem; }
+    .footer__links { display: flex; gap: 1.25rem; flex-wrap: wrap; }
+    .footer__note, .footer__credits { margin: 0; color: var(--color-muted); }
+    .footer__credits { font-size: .85rem; }
+  </style>
+
+  <!-- STYLE: everything specific to this design style goes here. -->
+  <style id="style">
+    /* Rebus: big Instrument Sans sentences with inline picture "words" at cap height, off-white page, red/blue spot colour, no borders or shadows.
+       Texture: flat paper, 6% SVG grain. Generator: OpenMoji pictogram equation + feature icons. Signature: h1 img rule restated for .rb pictograms (inline SVG, same sizing). */
+    :root { --muted-strong:#4E5E65; /* muted token fails 4.5:1 */ --ink-strong:#1A1A1A; }
+    body { background: var(--color-bg); }
+    h1,h2,h3 { font-weight: 600; letter-spacing: -.02em; line-height: 1.06; }
+    .eyebrow, .hero__sub, .plan__desc, .footer__note, .footer__credits { color: var(--muted-strong); }
+    .eyebrow { text-transform: none; letter-spacing: 0; font-size: 1rem; font-weight: 500; color: var(--color-ink); }
+    .eyebrow::before { content: ""; display: inline-block; width: .55em; height: .55em; background: var(--color-primary); border-radius: 50%; margin-right: .5em; }
+    .section__title { font-size: clamp(2.2rem, 6vw, 4.4rem); max-width: 16ch; letter-spacing: -.035em; }
+
+    /* the rebus pictogram */
+    .rb { display: inline-block; height: .78em; width: 1.35em; vertical-align: -.08em; border-radius: .2em; overflow: hidden; margin-inline: .04em; }
+    .rb svg { width: 100%; height: 100%; display: block; object-fit: cover; }
+    .rb--note { background: transparent; }
+
+    .btn { font-family: var(--font-display); font-weight: 600; border: 0; border-radius: var(--radius-lg); box-shadow: none; padding: .8em 1.6em; transition: background-color .15s, color .15s; }
+    .btn--primary { background: var(--color-ink); color: #fff; }
+    .btn--primary:hover { background: var(--color-primary); }
+    .btn--ghost { background: transparent; color: var(--color-ink); box-shadow: inset 0 0 0 1.5px var(--color-ink); }
+    .btn--ghost:hover { background: #fff; }
+    .btn:focus-visible, a:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 3px; }
+    .nav__logo { font-weight: 700; letter-spacing: -.04em; font-size: 1.7rem; }
+    .nav__links a { text-decoration: none; font-weight: 500; }
+    .nav__links a:hover { text-decoration: underline; text-underline-offset: .3em; text-decoration-thickness: 2px; }
+
+    .hero { background-color: var(--color-bg); isolation: isolate; overflow: hidden; }
+    .hero::before { content:""; position:absolute; inset:0; z-index:-2; pointer-events:none; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .1 0 0 0 0 .1 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); opacity:.06; mix-blend-mode:multiply; }
+    .eq { display:flex; align-items:center; justify-content:center; gap:.6rem; margin-bottom:1.2rem; font-family:var(--font-display); font-weight:600; font-size:clamp(2.4rem,5vw,3.6rem); color:var(--color-ink); }
+    .eq img { width:clamp(3.4rem,7vw,5.4rem); height:auto; }
+    .eq .op { color:var(--color-primary); }
+    .hero__visual:has(.eq) .sticker { display:none; }
+    .hero__visual:has(.eq) { align-content:center; }
+    .card__icon img { width:100%; height:100%; }
+    .hero__copy { position: relative; }
+    .hero__copy::before { content: ""; position: absolute; inset: -1.5rem -1rem; background: var(--color-bg); opacity: .96; z-index: -1; }
+    .hero__title { font-size: clamp(2.6rem, 7.4vw, 5.2rem); max-width: 13ch; letter-spacing: -.045em; }
+    .hero__sub { font-size: 1.25rem; max-width: 34ch; }
+
+    .hero__visual { min-height: 24rem; position: relative; }
+    .note { background: #fff; border: 0; box-shadow: none; border-radius: var(--radius-lg); padding: 1.2rem 1.4rem 1.4rem; width: min(100%, 22rem); }
+    .note__bar { display: flex; justify-content: space-between; align-items: center; font-size: .85rem; color: var(--muted-strong); margin-bottom: .6rem; }
+    .note__dot { width: .7rem; height: .7rem; border-radius: 50%; background: var(--color-primary); }
+    .note__title { font-size: 1.5rem; font-weight: 600; letter-spacing: -.03em; }
+    .note__lines li { border-bottom: 1px solid var(--color-line); display: flex; align-items: center; gap: .6rem; padding-block: .45rem; }
+    .pg { flex: none; width: 1.9rem; height: 1.3rem; border-radius: .2rem; background: var(--color-secondary); }
+    .pg--flower { background: radial-gradient(circle at 50% 50%, #FFE27A 0 22%, transparent 24%), radial-gradient(circle at 50% 50%, #FF3B30 0 62%, transparent 64%) #F4EEEA; }
+    .pg--phone { background: linear-gradient(#1A1A1A,#1A1A1A) 50% 50%/30% 70% no-repeat, #3A86FF; }
+    .pg--shelf { background: linear-gradient(#C48A52 0 30%, transparent 30% 36%, #C48A52 36% 66%, transparent 66% 72%, #C48A52 72%) #F4EEEA; }
+    .tag { border: 0; background: var(--color-bg); font-weight: 500; }
+    .tag + .tag { background: var(--color-accent); color: #fff; }
+    .sticker { position: absolute; width: 4.2rem; border-radius: .4rem; overflow: hidden; }
+    .sticker svg { width: 100%; }
+    .sticker--a { top: 4%; right: 4%; transform: rotate(8deg); } .sticker--b { bottom: 2%; left: 2%; transform: rotate(-6deg); }
+
+    .features__grid { gap: 1rem; }
+    .card { border: 0; border-radius: var(--radius-lg); background: #fff; padding: 2rem; }
+    .card__title { font-size: 1.6rem; letter-spacing: -.03em; }
+    .card__body { margin: 0; color: var(--color-ink); }
+    .card:nth-child(1) { border-top: 6px solid var(--color-primary); } .card:nth-child(2) { border-top: 6px solid var(--color-accent); } .card:nth-child(3) { border-top: 6px solid var(--color-ink); }
+
+    .steps__list { gap: 1.5rem; }
+    .step__num { font-size: clamp(4rem, 10vw, 7rem); font-weight: 600; letter-spacing: -.06em; line-height: .9; margin-bottom: .4rem; color: var(--color-ink); }
+    .step:nth-child(2) .step__num { color: var(--color-primary); } .step:nth-child(3) .step__num { color: var(--color-accent); }
+    .step__title { font-size: 1.8rem; letter-spacing: -.03em; }
+
+    .stats { background: var(--color-ink); color: #fff; }
+    .stat__num { font-size: clamp(3rem, 8vw, 5.5rem); font-weight: 600; letter-spacing: -.05em; }
+    .stat:nth-child(1) .stat__num { color: #FF6A60; } .stat:nth-child(3) .stat__num { color: #7DB0FF; }
+    .stat__label { color: #DDD8D0; }
+
+    .pricing__grid { margin-inline: auto; gap: 1rem; }
+    .plan { border: 0; border-radius: var(--radius-lg); background: #fff; }
+    .plan--featured { background: var(--color-ink); color: #fff; }
+    .plan--featured .plan__desc { color: #DDD8D0; }
+    .plan--featured .btn--primary { background: #fff; color: var(--color-ink); }
+    .plan--featured .btn:focus-visible { outline-color: #fff; }
+    .plan__badge { border: 0; background: var(--color-primary); color: #fff; border-radius: var(--radius-lg); font-weight: 600; }
+    .plan__name { font-weight: 600; } .plan__price { font-weight: 600; letter-spacing: -.04em; }
+    .plan__features li::before { content: "+ "; color: var(--color-primary); }
+    .plan--featured .plan__features li::before { color: #FF6A60; }
+
+    .cta__title { font-size: clamp(2.4rem, 7vw, 5.2rem); max-width: 14ch; letter-spacing: -.045em; }
+    .cta__sub { font-size: 1.2rem; color: var(--muted-strong); }
+    .footer { border-top: 1px solid var(--color-line); }
+    .footer__logo { font-weight: 700; letter-spacing: -.04em; }
+    @media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="container nav__inner">
+      <a class="nav__logo" href="#top" aria-label="Lumen home">Lumen</a>
+      <nav aria-label="Primary">
+        <ul class="nav__links">
+          <li><a href="#features">Features</a></li>
+          <li><a href="#how">How it works</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+        </ul>
+      </nav>
+      <a class="btn btn--primary nav__cta" href="#cta">Get Lumen</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero section" id="top" aria-labelledby="hero-title">
+      <div class="container hero__inner">
+        <div class="hero__copy">
+          <p class="eyebrow">Notes, beautifully connected</p>
+          <h1 class="hero__title" id="hero-title">Your <span class="rb rb--note" aria-hidden="true"><svg viewBox="0 0 60 40"><rect x="8" y="3" width="44" height="34" rx="4" fill="#FFE27A"/><path d="M15 13h30M15 21h30M15 29h18" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round"/><path d="M52 3v10h-10z" fill="#E0B93A"/></svg></span> thoughts, finally in <span class="rb rb--pin" aria-hidden="true"><svg viewBox="0 0 60 40"><rect width="60" height="40" fill="#3A86FF"/><circle cx="30" cy="17" r="10" fill="#FF3B30"/><circle cx="30" cy="17" r="4" fill="#fff"/><path d="M24 24l6 14 6-14z" fill="#FF3B30"/></svg></span> one place.</h1>
+          <p class="hero__sub">Lumen turns scattered notes into a calm, searchable second brain.</p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="#cta">Start writing free</a>
+            <a class="btn btn--ghost" href="#how">See how it works</a>
+          </div>
+        </div>
+                <div class="hero__visual" aria-hidden="true">
+          <div class="note">
+            <div class="note__bar"><span>lumen.app</span><span class="note__dot"></span></div>
+            <p class="note__title">Ideas for Saturday</p>
+            <ul class="note__lines">
+              <li><span class="pg pg--flower"></span>Visit the flower market</li>
+              <li><span class="pg pg--phone"></span>Call Grandma about the recipe</li>
+              <li><span class="pg pg--shelf"></span>Sketch the new shelf</li>
+            </ul>
+            <div class="note__tags"><span class="tag">#weekend</span><span class="tag">#home</span></div>
+          </div>
+          <span class="sticker sticker--a"><svg viewBox="0 0 60 40"><rect width="60" height="40" rx="6" fill="#FF3B30"/><path d="M12 20h36M36 10l12 10-12 10" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="sticker sticker--b"><svg viewBox="0 0 60 40"><rect width="60" height="40" rx="6" fill="#3A86FF"/><circle cx="30" cy="20" r="9" fill="#fff"/><circle cx="30" cy="20" r="4" fill="#3A86FF"/></svg></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="features section" id="features" aria-labelledby="features-title">
+      <div class="container">
+        <h2 class="section__title" id="features-title">Everything a note needs. Nothing it doesn't.</h2>
+        <div class="features__grid">
+          <article class="card">
+            <h3 class="card__title">Capture anywhere.</h3>
+            <p class="card__body">Jot it down on your phone, laptop, or watch. Lumen syncs in a heartbeat.</p>
+          </article>
+          <article class="card">
+            <h3 class="card__title">Link your thinking.</h3>
+            <p class="card__body">Type two brackets to connect any note to another and watch ideas find each other.</p>
+          </article>
+          <article class="card">
+            <h3 class="card__title">Find it instantly.</h3>
+            <p class="card__body">Search every word, tag, and handwritten scan in under a second.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="steps section" id="how" aria-labelledby="how-title">
+      <div class="container">
+        <h2 class="section__title" id="how-title">How it works</h2>
+        <ol class="steps__list">
+          <li class="step">
+            <div class="step__num" aria-hidden="true">01</div>
+            <h3 class="step__title">Write.</h3>
+            <p>Open Lumen and start typing. No folders to set up first.</p>
+          </li>
+          <li class="step">
+            <div class="step__num" aria-hidden="true">02</div>
+            <h3 class="step__title">Connect.</h3>
+            <p>Link related notes as you go, or let Lumen suggest them.</p>
+          </li>
+          <li class="step">
+            <div class="step__num" aria-hidden="true">03</div>
+            <h3 class="step__title">Recall.</h3>
+            <p>Search, browse the map, or ask for a daily digest.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="stats section" aria-label="Lumen in numbers">
+      <div class="container">
+        <ul class="stats__list">
+          <li class="stat"><span class="stat__num">2M+</span><span class="stat__label">notes written each week</span></li>
+          <li class="stat"><span class="stat__num">0.3s</span><span class="stat__label">average search time</span></li>
+          <li class="stat"><span class="stat__num">99.9%</span><span class="stat__label">sync uptime</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="pricing section" id="pricing" aria-labelledby="pricing-title">
+      <div class="container">
+        <h2 class="section__title" id="pricing-title">Simple pricing</h2>
+        <div class="pricing__grid">
+          <article class="plan">
+            <h3 class="plan__name">Free</h3>
+            <p class="plan__price">$0 <span>/ month</span></p>
+            <p class="plan__desc">For personal notes.</p>
+            <ul class="plan__features">
+              <li>Unlimited notes</li>
+              <li>2 devices</li>
+              <li>Basic search</li>
+            </ul>
+            <a class="btn btn--ghost" href="#cta">Start free</a>
+          </article>
+          <article class="plan plan--featured">
+            <p class="plan__badge">Most popular</p>
+            <h3 class="plan__name">Pro</h3>
+            <p class="plan__price">$8 <span>/ month</span></p>
+            <p class="plan__desc">For serious thinkers.</p>
+            <ul class="plan__features">
+              <li>Everything in Free</li>
+              <li>Unlimited devices</li>
+              <li>Linked-note map</li>
+              <li>Handwriting search</li>
+            </ul>
+            <a class="btn btn--primary" href="#cta">Go Pro</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta section" id="cta" aria-labelledby="cta-title">
+      <div class="container cta__inner">
+        <h2 class="cta__title" id="cta-title">Clear your head. <span class="rb rb--bulb" aria-hidden="true"><svg viewBox="0 0 60 40"><rect width="60" height="40" fill="#1A1A1A"/><circle cx="30" cy="16" r="11" fill="#FFD84A"/><rect x="25" y="27" width="10" height="6" rx="2" fill="#B3B0A8"/><path d="M30 1v-0M10 8l4 3M50 8l-4 3M6 18h5M49 18h5" stroke="#FFD84A" stroke-width="2.5" stroke-linecap="round"/></svg></span> Keep every idea.</h2>
+        <p class="cta__sub">Join Lumen today. It takes thirty seconds.</p>
+        <a class="btn btn--primary" href="#top">Get Lumen free</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__top">
+        <span class="footer__logo">Lumen</span>
+        <ul class="footer__links">
+          <li><a href="#">Privacy</a></li>
+          <li><a href="#">Terms</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+      <p class="footer__note">© 2026 Lumen. A fictional product made for a design-style preview.</p>
+      <p class="footer__credits">Pictograms: OpenMoji (CC BY-SA 4.0), plus original inline SVG drawings in the headline. Grain: procedural SVG noise.</p>
+    </div>
+  </footer>
+  <script type="module">
+    // OpenMoji pictograms: a rebus equation in the hero and a pictogram above each feature title.
+    // The hand-drawn stickers and the plain cards stay as the fallback.
+    const base = 'https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/';
+    try {
+      const load = (code) => new Promise((res, rej) => { const i = new Image(); i.alt = ''; i.onload = () => res(i); i.onerror = rej; i.src = base + code + '.svg'; });
+      const [bulb, pen, spark, pencil, link, find] = await Promise.all(['1F4A1', '1F4DD', '2728', '270F', '1F517', '1F50D'].map(load));
+      const visual = document.querySelector('.hero__visual');
+      const eq = document.createElement('div');
+      eq.className = 'eq'; eq.setAttribute('aria-hidden', 'true');
+      const op = (c) => Object.assign(document.createElement('span'), { className: 'op', textContent: c });
+      eq.append(bulb, op('+'), pen, op('='), spark);
+      visual.prepend(eq);
+      document.querySelectorAll('.card').forEach((card, i) => {
+        const d = document.createElement('div');
+        d.className = 'card__icon'; d.setAttribute('aria-hidden', 'true');
+        d.append([pencil, link, find][i]);
+        card.prepend(d);
+      });
+      document.documentElement.dataset.gen = 'ok';
+    } catch (e) { document.documentElement.dataset.gen = 'fallback'; }
+  </script>
+</body>
+</html>

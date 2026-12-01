@@ -1,0 +1,23 @@
+/* Anthropomorphic — design tokens */
+@import url('https://fonts.googleapis.com/css2?family=Fredoka&family=Nunito&display=swap');
+:root{
+  --color-bg: #FFF8EC;
+  --color-surface: #FFFFFF;
+  --color-ink: #1E1E1E;
+  --color-muted: #715A3F;
+  --color-primary: #FED057;
+  --color-secondary: #F49AC1;
+  --color-accent: #2F6FED;
+  --color-line: #1E1E1E;
+  --font-display: 'Fredoka', serif;
+  --font-body: 'Nunito', system-ui, sans-serif;
+  --radius-sm: 10px;
+  --radius-md: 20px;
+  --radius-lg: 32px;
+  --border: 2px solid var(--color-line);  /* 2px solid ink */
+  --shadow: 4px 4px 0 var(--color-ink);  /* 4px 4px 0 ink (sticker) or soft 0 8px 20px rgba(0,0,0,.12) */
+}
+body{background:var(--color-bg);color:var(--color-ink);font-family:var(--font-body)}
+h1,h2,h3{font-family:var(--font-display)}
+/* signature snippet */
+.btn{border:2px solid var(--ink);border-radius:999px;transition:transform .2s cubic-bezier(.34,1.56,.64,1)}.btn:hover{transform:translateY(-2px) rotate(-1deg)}

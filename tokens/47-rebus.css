@@ -1,0 +1,23 @@
+/* Rebus — design tokens */
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Sans&family=Inter&display=swap');
+:root{
+  --color-bg: #F4EEEA;
+  --color-surface: #FFFFFF;
+  --color-ink: #1A1A1A;
+  --color-muted: #72838A;
+  --color-primary: #FF3B30;
+  --color-secondary: #B3B0A8;
+  --color-accent: #3A86FF;
+  --color-line: #DBD1C5;
+  --font-display: 'Instrument Sans', serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --radius-sm: 0px;
+  --radius-md: 6px;
+  --radius-lg: 12px;
+  --border: none;  /* none */
+  --shadow: none;  /* none */
+}
+body{background:var(--color-bg);color:var(--color-ink);font-family:var(--font-body)}
+h1,h2,h3{font-family:var(--font-display)}
+/* signature snippet */
+h1 img{height:.8em;vertical-align:-.08em;border-radius:.2em;object-fit:cover;width:1.4em}

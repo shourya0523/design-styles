@@ -1,0 +1,24 @@
+/* Pixel Art — design tokens */
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap');
+:root{
+  --color-bg: #0B0F2A;
+  --color-surface: #1D2B53;
+  --color-ink: #FFF1E8;
+  --color-muted: #83769C;
+  --color-primary: #29ADFF;
+  --color-secondary: #FF004D;
+  --color-accent: #FFEC27;
+  --color-line: #000000;
+  --font-display: 'Press Start 2P', serif;
+  --font-body: 'VT323', system-ui, sans-serif;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --border: 4px solid var(--color-line);  /* 4px solid black stepped (pixel corners via box-shadow) */
+  --shadow: 4px 4px 0 #000;  /* 4px 4px 0 #000 (hard, integer offsets) */
+}
+body{background:var(--color-bg);color:var(--color-ink);font-family:var(--font-body)}
+h1,h2,h3{font-family:var(--font-display)}
+/* signature snippet */
+img,canvas{image-rendering:pixelated}
+.px-box{box-shadow:0 -4px 0 0 #000,0 4px 0 0 #000,-4px 0 0 0 #000,4px 0 0 0 #000}

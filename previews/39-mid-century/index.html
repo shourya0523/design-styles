@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lumen · Mid-Century Modern preview</title>
+  <meta name="description" content="Lumen landing page rendered in the Mid-Century Modern design style.">
+  <link rel="stylesheet" href="../../tokens/39-mid-century.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;600;700&family=Work+Sans:wght@400;500;700&display=swap">
+
+  <!-- BASE LAYOUT: identical on every page. Override it in the STYLE block below rather than editing it. -->
+  <style id="base">
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    body { margin: 0; line-height: 1.6; font-size: 1.0625rem; overflow-x: hidden; }
+    img, svg { max-width: 100%; display: block; }
+    h1, h2, h3 { line-height: 1.1; margin: 0 0 .5em; overflow-wrap: break-word; }
+    p { margin: 0 0 1em; }
+    ul, ol { margin: 0; padding: 0; list-style: none; }
+    a { color: inherit; }
+
+    .skip { position: absolute; left: -9999px; }
+    .skip:focus { left: 1rem; top: 1rem; z-index: 10; padding: .5rem 1rem; background: var(--color-surface); color: var(--color-ink); }
+
+    .container { width: min(100% - 2.5rem, 72rem); margin-inline: auto; }
+    .section { padding-block: clamp(3.5rem, 8vw, 6.5rem); position: relative; }
+    .section__title { font-size: clamp(1.75rem, 4.5vw, 2.75rem); max-width: 22ch; }
+    .eyebrow { font-size: .875rem; letter-spacing: .08em; text-transform: uppercase; color: var(--color-muted); margin-bottom: .75rem; }
+
+    /* Buttons */
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: .5em;
+           min-height: 2.75rem; padding: .7em 1.4em; font: inherit; font-weight: 700; line-height: 1.2;
+           text-decoration: none; cursor: pointer; border: var(--border); border-radius: var(--radius-md);
+           background: var(--color-surface); color: var(--color-ink); }
+    .btn--primary { background: var(--color-primary); }
+    .btn--ghost { background: transparent; }
+    .btn:focus-visible, a:focus-visible { outline: 3px solid var(--color-ink); outline-offset: 3px; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: .75rem; }
+
+    /* Nav */
+    .nav { padding-block: 1rem; position: relative; z-index: 2; }
+    .nav__inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+    .nav__logo { font-family: var(--font-display); font-size: 1.5rem; text-decoration: none; }
+    .nav__links { display: flex; gap: 1.5rem; }
+    .nav__links a { text-decoration: none; }
+    @media (max-width: 640px) { .nav__links { display: none; } }
+
+    /* Hero */
+    .hero__inner { display: grid; gap: 2.5rem; align-items: center; }
+    @media (min-width: 860px) { .hero__inner { grid-template-columns: 1.1fr .9fr; } }
+    .hero__title { font-size: clamp(2.4rem, 7vw, 4.5rem); max-width: 14ch; }
+    .hero__sub { font-size: 1.2rem; max-width: 38ch; color: var(--color-muted); }
+    .hero__visual { position: relative; min-height: 18rem; display: grid; place-items: center; }
+    .note { width: min(100%, 22rem); padding: 1.25rem 1.5rem; background: var(--color-surface); color: var(--color-ink);
+            border: var(--border); border-radius: var(--radius-md); box-shadow: var(--shadow); }
+    .note__title { font-family: var(--font-display); font-size: 1.25rem; margin-bottom: .75rem; }
+    .note__lines li { padding-block: .35rem; border-bottom: var(--border); }
+    .note__lines li:last-child { border-bottom: 0; }
+    .note__tags { display: flex; gap: .5rem; margin-top: 1rem; flex-wrap: wrap; }
+    .tag { font-size: .85rem; padding: .2em .7em; border: var(--border); border-radius: var(--radius-lg); }
+
+    /* Features */
+    .features__grid { display: grid; gap: 1.5rem; margin-top: 2.5rem; }
+    @media (min-width: 760px) { .features__grid { grid-template-columns: repeat(3, 1fr); } }
+    .card { padding: 1.75rem; background: var(--color-surface); color: var(--color-ink);
+            border: var(--border); border-radius: var(--radius-md); }
+    .card__title { font-size: 1.35rem; }
+    .card__icon { width: 2.5rem; height: 2.5rem; margin-bottom: 1rem; }
+
+    /* Steps */
+    .steps__list { display: grid; gap: 1.5rem; margin-top: 2.5rem; counter-reset: step; }
+    @media (min-width: 760px) { .steps__list { grid-template-columns: repeat(3, 1fr); } }
+    .step { counter-increment: step; }
+    .step__num { font-family: var(--font-display); font-size: 2.5rem; line-height: 1; margin-bottom: .75rem; }
+    .step__title { font-size: 1.25rem; }
+
+    /* Stats */
+    .stats__list { display: grid; gap: 1.5rem; text-align: center; }
+    @media (min-width: 640px) { .stats__list { grid-template-columns: repeat(3, 1fr); } }
+    .stat__num { display: block; font-family: var(--font-display); font-size: clamp(2.5rem, 6vw, 3.75rem); line-height: 1.1; }
+    .stat__label { display: block; }
+
+    /* Pricing */
+    .pricing__grid { display: grid; gap: 1.5rem; margin-top: 2.5rem; max-width: 52rem; }
+    @media (min-width: 700px) { .pricing__grid { grid-template-columns: 1fr 1fr; } }
+    .plan { display: flex; flex-direction: column; gap: 1rem; padding: 2rem; background: var(--color-surface); color: var(--color-ink);
+            border: var(--border); border-radius: var(--radius-md); position: relative; }
+    .plan__badge { align-self: flex-start; font-size: .8rem; font-weight: 700; padding: .2em .8em;
+                   border: var(--border); border-radius: var(--radius-lg); background: var(--color-accent); color: var(--color-ink); }
+    .plan__name { font-size: 1.5rem; margin: 0; }
+    .plan__price { font-family: var(--font-display); font-size: 2.75rem; line-height: 1; margin: 0; }
+    .plan__price span { font-family: var(--font-body); font-size: 1rem; }
+    .plan__desc { margin: 0; color: var(--color-muted); }
+    .plan__features li { padding-block: .3rem; }
+    .plan__features li::before { content: "✓ "; font-weight: 700; }
+    .plan .btn { margin-top: auto; }
+
+    /* CTA */
+    .cta__inner { text-align: center; display: grid; justify-items: center; gap: .5rem; }
+    .cta__title { font-size: clamp(2rem, 5vw, 3.25rem); max-width: 18ch; }
+
+    /* Footer */
+    .footer { padding-block: 2.5rem; font-size: .95rem; }
+    .footer__inner { display: grid; gap: 1rem; }
+    .footer__top { display: flex; flex-wrap: wrap; gap: 1rem 2rem; justify-content: space-between; align-items: center; }
+    .footer__logo { font-family: var(--font-display); font-size: 1.25rem; }
+    .footer__links { display: flex; gap: 1.25rem; flex-wrap: wrap; }
+    .footer__note, .footer__credits { margin: 0; color: var(--color-muted); }
+    .footer__credits { font-size: .85rem; }
+  </style>
+
+  <!-- STYLE: everything specific to this design style goes here. -->
+  <style id="style">
+    /* Mid-Century Modern: flat screenprint blocks, kidney shapes, atomic starbursts, boomerangs. Textures: happyIntersection (hero), groovy (CTA), retro-intro overlay (stats). */
+    :root { --navy:#020938; --mustard:#F2B630; --orange:#F07732; --teal:#2E8B8B; --teal-deep:#1F6B6B; --brick:#6C3748; --kidney: 60% 40% 55% 45% / 50% 60% 40% 50%; }
+    h1,h2,h3,.nav__logo,.footer__logo,.step__num,.stat__num,.plan__price,.note__title { font-family: var(--font-display); font-weight: 700; letter-spacing: -.01em; }
+    .section__title { font-weight:700; }
+    .eyebrow { font-family: var(--font-display); font-weight:600; color: var(--color-ink); letter-spacing:.16em; font-size:.85rem; display:inline-flex; align-items:center; gap:.6rem; }
+    .eyebrow::before { content:""; width:.8rem; height:.8rem; border-radius:50%; background: var(--orange); }
+    .hero__sub { color: #34416b; }
+    .btn { border: 0; border-radius: var(--radius-lg); font-family: var(--font-display); font-weight:700; letter-spacing:.06em; text-transform: uppercase; font-size:.9rem; transition: transform .15s; }
+    .btn--primary { background: var(--orange); color: var(--navy); }
+    .btn--ghost { background: transparent; box-shadow: inset 0 0 0 2px var(--navy); }
+    .btn:hover { transform: translateY(-2px) rotate(-1deg); }
+    .btn:focus-visible, a:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
+    .nav { background: var(--color-bg); }
+    .nav__logo { text-decoration:none; font-size:1.7rem; display:inline-flex; gap:.45rem; align-items:center; }
+    .nav__logo::before { content:""; width:1.4rem; height:1.4rem; background: var(--mustard); border-radius: var(--kidney); box-shadow: .35rem .2rem 0 -.1rem var(--orange); }
+    .nav__links a { font-family: var(--font-display); font-weight:600; letter-spacing:.06em; text-transform:uppercase; font-size:.9rem; }
+    .nav__links a:hover { color: var(--orange); }
+
+    .hero { background-color: var(--color-bg); overflow:hidden; isolation:isolate; }
+    .hero::before { content:""; position:absolute; inset:0; z-index:-1; background:url('../../assets/textures/hero-patterns/39-mid-century/happyIntersection.svg'); opacity:.45; pointer-events:none; }
+    .hero::after { content:""; position:absolute; right:-6rem; bottom:-8rem; width:20rem; height:20rem; border-radius:50%; background: var(--mustard); opacity:.25; pointer-events:none; }
+    .hero__title { font-size: clamp(2.6rem,7.2vw,4.9rem); line-height:.98; text-transform: uppercase; letter-spacing:-.02em; }
+    .hero__title, .hero__sub, .eyebrow { position:relative; }
+    .hero__copy { background: var(--color-bg); padding: 1.5rem 1.5rem 1.5rem 0; border-radius: 0 var(--radius-md) var(--radius-md) 0; position:relative; z-index:1; margin-right:-1rem; }
+
+    .hero__visual { min-height: 27rem; }
+    .blob { position:absolute; }
+    .blob--k { width: 58%; height: 70%; left:0; top:4%; background: var(--teal); border-radius: var(--kidney); transform: rotate(-12deg); }
+    .blob--c { width: 9rem; height: 4.5rem; right:6%; top:0; background: var(--orange); border-radius: 9rem 9rem 0 0; transform: rotate(14deg); }
+    .blob--m { width: 3.2rem; height: 3.2rem; right:2%; bottom:24%; background: var(--navy); border-radius:50%; }
+    .blob--b { width: 8rem; height: 8rem; left:4%; bottom:0; background: var(--mustard); border-radius: 0 100% 0 100%; transform: rotate(-20deg); }
+    .atom { position:absolute; width:5rem; right:12%; bottom:2%; }
+    .atom--s { width:2.6rem; left:46%; top:2%; }
+    .note { position:relative; z-index:2; border:0; border-radius: var(--radius-md); background: var(--color-surface); box-shadow: .9rem .9rem 0 var(--navy); width:min(100%,21rem); transform: rotate(2deg); }
+    .note__title { font-size:1.5rem; text-transform:uppercase; letter-spacing:.02em; }
+    .note__lines li { border-bottom: 2px solid var(--navy); padding-block:.4rem; }
+    .tag { border:0; background: var(--mustard); font-weight:500; color: var(--navy); }
+    .tag + .tag { background: var(--orange); }
+
+    .card { border:0; border-radius: var(--radius-md); background: var(--color-surface); }
+    .card:nth-child(1) { border-radius: 12px 12px 12px 90px; }
+    .card:nth-child(2) { border-radius: 90px 12px 12px 12px; }
+    .card:nth-child(3) { border-radius: 12px 90px 12px 12px; }
+    .card__icon { width:3.4rem; height:3.4rem; display:grid; place-items:center; background: var(--orange); border-radius: var(--kidney); margin-bottom:1.1rem; }
+    .card:nth-child(2) .card__icon { background: var(--teal); }
+    .card:nth-child(3) .card__icon { background: var(--mustard); }
+    .card__icon svg { width:1.6rem; height:1.6rem; }
+    .card__title { font-size:1.5rem; text-transform: uppercase; letter-spacing:.01em; }
+    .card__body { margin:0; }
+
+    .steps { background: var(--navy); color: var(--color-bg); }
+    .steps .section__title { color: var(--mustard); }
+    .step__num { display:grid; place-items:center; width:4.4rem; height:4.4rem; font-size:1.8rem; color: var(--navy); background: var(--mustard); border-radius: var(--kidney); }
+    .step:nth-child(2) .step__num { background: var(--orange); border-radius: 45% 55% 40% 60% / 55% 45% 60% 40%; }
+    .step:nth-child(3) .step__num { background: #5fc0c0; }
+    .step__title { text-transform: uppercase; letter-spacing:.04em; color:#fff; }
+    .steps a:focus-visible { outline-color: var(--mustard); }
+
+    .stats { background-color: var(--orange); color: var(--navy); isolation:isolate; }
+    .stats::before { content:""; position:absolute; inset:0; z-index:-1; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .36 0 0 0 0 .43 0 0 0 0 .58 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); opacity:.14; mix-blend-mode:multiply; pointer-events:none; }
+    .grain { position:absolute; inset:0; pointer-events:none; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .36 0 0 0 0 .43 0 0 0 0 .58 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); opacity:.14; mix-blend-mode:multiply; }
+    /* atomic starbursts and kidneys scattered by css-doodle */
+    css-doodle.doodle { position:absolute; inset:0; display:block; z-index:0; pointer-events:none; opacity:.9; }
+    .hero > .container { position:relative; z-index:1; }
+    .sideboard { position:absolute; left:0; right:0; bottom:0; height:1.4rem; z-index:1; background:var(--navy) url('../../assets/textures/photo/oak_veneer_01.jpg') center/cover; background-blend-mode:soft-light; border-top:4px solid var(--mustard); }
+    .sideboard::after { content:""; position:absolute; inset:0; background:url('../../assets/textures/photo/oak_veneer_01.jpg') center/cover; opacity:.18; }
+    .hero { padding-bottom:calc(clamp(3.5rem,8vw,6.5rem) + 1.4rem); }
+    .stat__num { font-size: clamp(3rem,7vw,4.8rem); }
+    .stat__label { font-weight:500; }
+
+    .plan { border:0; border-radius: var(--radius-md); background: var(--color-surface); }
+    .plan--featured { background: var(--teal-deep); color: #fff; border-radius: 90px 12px 12px 12px; padding-top: 2.6rem; }
+    .plan--featured .plan__desc { color:#fff; }
+    .plan__badge { border:0; background: var(--mustard); border-radius: var(--radius-lg); text-transform:uppercase; letter-spacing:.08em; font-family: var(--font-display); color: var(--navy); }
+    .plan__desc { color: #34416b; }
+    .plan__features li::before { content:"✶ "; color: var(--orange); }
+    .plan--featured .plan__features li::before { color: var(--mustard); }
+    .plan--featured .btn--primary { background: var(--mustard); }
+    .plan--featured a:focus-visible { outline-color:#fff; }
+
+    .cta { background-color: var(--mustard); text-align:center; overflow:hidden; isolation:isolate; }
+    .cta__inner { position:relative; z-index:1; }
+    .cta__title { text-transform:uppercase; font-size: clamp(2.2rem,6vw,4rem); background: var(--mustard); padding:.3rem 1rem; border-radius: var(--radius-md); }
+    .cta__sub { background: var(--mustard); padding:.2rem .8rem; border-radius:var(--radius-md); font-weight:500; }
+    .cta .btn--primary { background: var(--navy); color: var(--mustard); }
+    .cta a:focus-visible { outline-color: var(--navy); }
+    .footer { background: var(--navy); color: var(--color-bg); }
+    .footer__note,.footer__credits { color: #C9D0E4; }
+    .footer__logo { color: var(--mustard); }
+    .footer a:focus-visible { outline-color: var(--mustard); }
+
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="container nav__inner">
+      <a class="nav__logo" href="#top" aria-label="Lumen home">Lumen</a>
+      <nav aria-label="Primary">
+        <ul class="nav__links">
+          <li><a href="#features">Features</a></li>
+          <li><a href="#how">How it works</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+        </ul>
+      </nav>
+      <a class="btn btn--primary nav__cta" href="#cta">Get Lumen</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero section" id="top" aria-labelledby="hero-title">
+      <div class="grain" aria-hidden="true"></div>
+      <css-doodle class="doodle" seed="lumen" aria-hidden="true">
+        :doodle { @grid: 7x4 / 100% 100%; }
+        scale: @r(.35, .8);
+        opacity: @pick(0, 0, 1, 1);
+        background: @pick(var(--color-primary), var(--color-secondary), var(--color-accent));
+        clip-path: @pick(polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%), ellipse(50% 30% at 50% 50%), polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%));
+        transform: rotate(@r(360deg));
+      </css-doodle>
+      <div class="container hero__inner">
+        <div class="hero__copy">
+          <p class="eyebrow">Notes, beautifully connected</p>
+          <h1 class="hero__title" id="hero-title">Your thoughts, finally in one place.</h1>
+          <p class="hero__sub">Lumen turns scattered notes into a calm, searchable second brain.</p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="#cta">Start writing free</a>
+            <a class="btn btn--ghost" href="#how">See how it works</a>
+          </div>
+        </div>
+        <div class="hero__visual" aria-hidden="true">
+          <div class="blob blob--k"></div><div class="blob blob--c"></div><div class="blob blob--m"></div><div class="blob blob--b"></div>
+          <svg class="atom" viewBox="0 0 100 100" aria-hidden="true"><g stroke="#F07732" stroke-width="5" stroke-linecap="round"><path d="M50 6v88M6 50h88M19 19l62 62M81 19 19 81"/></g><circle cx="50" cy="50" r="9" fill="#F2B630"/></svg>
+          <svg class="atom atom--s" viewBox="0 0 100 100" aria-hidden="true"><g stroke="#020938" stroke-width="5" stroke-linecap="round"><path d="M50 6v88M6 50h88M19 19l62 62M81 19 19 81"/></g><circle cx="50" cy="50" r="9" fill="#020938"/></svg>
+          <div class="note">
+            <p class="note__title">Ideas for Saturday</p>
+            <ul class="note__lines">
+              <li>Visit the flower market</li>
+              <li>Call Grandma about the recipe</li>
+              <li>Sketch the new shelf</li>
+            </ul>
+            <div class="note__tags"><span class="tag">#weekend</span><span class="tag">#home</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="sideboard" aria-hidden="true"></div>
+    </section>
+
+    <section class="features section" id="features" aria-labelledby="features-title">
+      <div class="container">
+        <h2 class="section__title" id="features-title">Everything a note needs. Nothing it doesn't.</h2>
+        <div class="features__grid">
+          <article class="card">
+            <div class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#020938" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.500" width="10" height="19" rx="2"/><path d="M11 18h2"/></svg></div>
+            <h3 class="card__title">Capture anywhere.</h3>
+            <p class="card__body">Jot it down on your phone, laptop, or watch. Lumen syncs in a heartbeat.</p>
+          </article>
+          <article class="card">
+            <div class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#020938" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.700 0l3-3a4 4 0 0 0-5.700-5.700l-1 1M14 10a4 4 0 0 0-5.700 0l-3 3a4 4 0 0 0 5.700 5.700l1-1"/></svg></div>
+            <h3 class="card__title">Link your thinking.</h3>
+            <p class="card__body">Type two brackets to connect any note to another and watch ideas find each other.</p>
+          </article>
+          <article class="card">
+            <div class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#020938" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.500" cy="10.500" r="6"/><path d="m15 15 5.500 5.500"/></svg></div>
+            <h3 class="card__title">Find it instantly.</h3>
+            <p class="card__body">Search every word, tag, and handwritten scan in under a second.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="steps section" id="how" aria-labelledby="how-title">
+      <div class="container">
+        <h2 class="section__title" id="how-title">How it works</h2>
+        <ol class="steps__list">
+          <li class="step">
+            <div class="step__num" aria-hidden="true">01</div>
+            <h3 class="step__title">Write.</h3>
+            <p>Open Lumen and start typing. No folders to set up first.</p>
+          </li>
+          <li class="step">
+            <div class="step__num" aria-hidden="true">02</div>
+            <h3 class="step__title">Connect.</h3>
+            <p>Link related notes as you go, or let Lumen suggest them.</p>
+          </li>
+          <li class="step">
+            <div class="step__num" aria-hidden="true">03</div>
+            <h3 class="step__title">Recall.</h3>
+            <p>Search, browse the map, or ask for a daily digest.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="stats section" aria-label="Lumen in numbers">
+      <div class="container">
+        <ul class="stats__list">
+          <li class="stat"><span class="stat__num">2M+</span><span class="stat__label">notes written each week</span></li>
+          <li class="stat"><span class="stat__num">0.3s</span><span class="stat__label">average search time</span></li>
+          <li class="stat"><span class="stat__num">99.9%</span><span class="stat__label">sync uptime</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="pricing section" id="pricing" aria-labelledby="pricing-title">
+      <div class="container">
+        <h2 class="section__title" id="pricing-title">Simple pricing</h2>
+        <div class="pricing__grid">
+          <article class="plan">
+            <h3 class="plan__name">Free</h3>
+            <p class="plan__price">$0 <span>/ month</span></p>
+            <p class="plan__desc">For personal notes.</p>
+            <ul class="plan__features">
+              <li>Unlimited notes</li>
+              <li>2 devices</li>
+              <li>Basic search</li>
+            </ul>
+            <a class="btn btn--ghost" href="#cta">Start free</a>
+          </article>
+          <article class="plan plan--featured">
+            <p class="plan__badge">Most popular</p>
+            <h3 class="plan__name">Pro</h3>
+            <p class="plan__price">$8 <span>/ month</span></p>
+            <p class="plan__desc">For serious thinkers.</p>
+            <ul class="plan__features">
+              <li>Everything in Free</li>
+              <li>Unlimited devices</li>
+              <li>Linked-note map</li>
+              <li>Handwriting search</li>
+            </ul>
+            <a class="btn btn--primary" href="#cta">Go Pro</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta section" id="cta" aria-labelledby="cta-title">
+      <css-doodle class="doodle" seed="lumen-cta" aria-hidden="true">
+        :doodle { @grid: 8x2 / 100% 100%; }
+        scale: @r(.35, .8);
+        opacity: @pick(0, 1, 1);
+        background: @pick(var(--navy), var(--color-primary), var(--color-secondary));
+        clip-path: @pick(polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%), ellipse(50% 30% at 50% 50%));
+        transform: rotate(@r(360deg));
+      </css-doodle>
+      <div class="container cta__inner">
+        <h2 class="cta__title" id="cta-title">Clear your head. Keep every idea.</h2>
+        <p class="cta__sub">Join Lumen today. It takes thirty seconds.</p>
+        <a class="btn btn--primary" href="#top">Get Lumen free</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__top">
+        <span class="footer__logo">Lumen</span>
+        <ul class="footer__links">
+          <li><a href="#">Privacy</a></li>
+          <li><a href="#">Terms</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+      <p class="footer__note">© 2026 Lumen. A fictional product made for a design-style preview.</p>
+      <p class="footer__credits">Starbursts and kidneys: css-doodle (MIT). Hero pattern: happyIntersection from Hero Patterns by Steve Schoger (CC BY 4.0). Sideboard: oak veneer from Poly Haven (CC0). Grain: procedural SVG noise.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="https://cdn.jsdelivr.net/npm/css-doodle@0.42.4/css-doodle.min.js"></script>
+  <script type="module">
+    try {
+      await Promise.race([customElements.whenDefined('css-doodle'), new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 8000))]);
+      await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+      document.documentElement.dataset.gen = 'ok';
+    } catch (e) { document.documentElement.dataset.gen = 'fallback'; }
+  </script>
+</body>
+</html>

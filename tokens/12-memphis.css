@@ -1,0 +1,23 @@
+/* Memphis — design tokens */
+@import url('https://fonts.googleapis.com/css2?family=Rubik+Mono+One&family=Rubik&display=swap');
+:root{
+  --color-bg: #FFF4E0;
+  --color-surface: #FFFFFF;
+  --color-ink: #111111;
+  --color-muted: #5A8270;
+  --color-primary: #FF5CA8;
+  --color-secondary: #00B5AD;
+  --color-accent: #FFD400;
+  --color-line: #111111;
+  --font-display: 'Rubik Mono One', serif;
+  --font-body: 'Rubik', system-ui, sans-serif;
+  --radius-sm: 0px;
+  --radius-md: 8px;
+  --radius-lg: 999px;
+  --border: 3px solid var(--color-line);  /* 3px solid black */
+  --shadow: 6px 6px 0 #111;  /* 6px 6px 0 #111 */
+}
+body{background:var(--color-bg);color:var(--color-ink);font-family:var(--font-body)}
+h1,h2,h3{font-family:var(--font-display)}
+/* signature snippet */
+.squiggle{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='12'%3E%3Cpath d='M0 6q5-6 10 0t10 0 10 0 10 0' fill='none' stroke='%23111' stroke-width='3'/%3E%3C/svg%3E")}

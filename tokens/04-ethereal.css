@@ -1,0 +1,24 @@
+/* Ethereal — design tokens */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant&family=Karla&display=swap');
+:root{
+  --color-bg: #E9EFEC;
+  --color-surface: #A5C5BE;
+  --color-ink: #1B2A29;
+  --color-muted: #4F7F88;
+  --color-primary: #30677E;
+  --color-secondary: #C9796A;
+  --color-accent: #E8D5C4;
+  --color-line: #C8D6D2;
+  --font-display: 'Cormorant', serif;
+  --font-body: 'Karla', system-ui, sans-serif;
+  --radius-sm: 4px;
+  --radius-md: 12px;
+  --radius-lg: 24px;
+  --border: none;  /* none, or 1px rgba(0,0,0,.08) */
+  --shadow: 0 30px 60px -20px rgba(27,42,41,.25);  /* 0 30px 60px -20px rgba(27,42,41,.25) (feathered) */
+}
+body{background:var(--color-bg);color:var(--color-ink);font-family:var(--font-body)}
+h1,h2,h3{font-family:var(--font-display)}
+/* signature snippet */
+.veil{backdrop-filter:blur(18px);background:rgba(255,255,255,.35)}
+img.dream{filter:blur(1px) saturate(.85) contrast(.92)}

@@ -1,0 +1,24 @@
+/* Mixed Media — design tokens */
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter&display=swap');
+:root{
+  --color-bg: #F2EEE6;
+  --color-surface: #FFFFFF;
+  --color-ink: #252621;
+  --color-muted: #6B7466;
+  --color-primary: #FF5B1F;
+  --color-secondary: #7A4CFF;
+  --color-accent: #805A59;
+  --color-line: #D8BBB3;
+  --font-display: 'Instrument Serif', serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --radius-sm: 0px;
+  --radius-md: 4px;
+  --radius-lg: 8px;
+  --border: none;  /* torn edges (mask), tape pieces */
+  --shadow: 0 6px 14px rgba(0,0,0,.18);  /* 0 6px 14px rgba(0,0,0,.18) on cutouts */
+}
+body{background:var(--color-bg);color:var(--color-ink);font-family:var(--font-body)}
+h1,h2,h3{font-family:var(--font-display)}
+/* signature snippet */
+.cutout{filter:drop-shadow(0 6px 10px rgba(0,0,0,.2));transform:rotate(-2deg)}
+.tape{width:80px;height:24px;background:#F5E7A1CC;transform:rotate(-6deg)}

@@ -1,0 +1,23 @@
+/* Filigree — design tokens */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative&family=Cormorant+Garamond:ital,wght@0,400;0,700;1,400&display=swap');
+:root{
+  --color-bg: #0F1013;
+  --color-surface: #231F20;
+  --color-ink: #F2EDE3;
+  --color-muted: #767160;
+  --color-primary: #C9A75C;
+  --color-secondary: #1F3E7A;
+  --color-accent: #D8D8D8;
+  --color-line: #4A453B;
+  --font-display: 'Cinzel Decorative', serif;
+  --font-body: 'Cormorant Garamond', system-ui, sans-serif;
+  --radius-sm: 0px;
+  --radius-md: 2px;
+  --radius-lg: 6px;
+  --border: 0.75px solid var(--color-line);  /* 0.75px hairlines; frames built from SVG ornament */
+  --shadow: none;  /* none — depth comes from line density */
+}
+body{background:var(--color-bg);color:var(--color-ink);font-family:var(--font-body)}
+h1,h2,h3{font-family:var(--font-display)}
+/* signature snippet */
+.foil{background:linear-gradient(120deg,#9C7A3C,#F5E3A1,#B48B3E,#FFF2C4,#9C7A3C);-webkit-background-clip:text;color:transparent}

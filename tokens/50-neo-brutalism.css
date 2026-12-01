@@ -1,0 +1,23 @@
+/* Neo-Brutalism — design tokens */
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk&display=swap');
+:root{
+  --color-bg: #FFF4E0;
+  --color-surface: #FFFFFF;
+  --color-ink: #000000;
+  --color-muted: #493B46;
+  --color-primary: #FF6B9D;
+  --color-secondary: #88AAEE;
+  --color-accent: #FFDC58;
+  --color-line: #000000;
+  --font-display: 'Archivo Black', serif;
+  --font-body: 'Space Grotesk', system-ui, sans-serif;
+  --radius-sm: 5px;
+  --radius-md: 8px;
+  --radius-lg: 999px;
+  --border: 3px solid var(--color-line);  /* 2–3px solid #000 */
+  --shadow: 4px 4px 0 #000;  /* 4px 4px 0 #000 (hover: translate 4px & remove) */
+}
+body{background:var(--color-bg);color:var(--color-ink);font-family:var(--font-body)}
+h1,h2,h3{font-family:var(--font-display)}
+/* signature snippet */
+.nb{border:3px solid #000;border-radius:8px;box-shadow:4px 4px 0 #000;transition:.1s}.nb:hover{transform:translate(4px,4px);box-shadow:none}

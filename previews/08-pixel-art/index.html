@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lumen · Pixel Art preview</title>
+  <meta name="description" content="Lumen landing page rendered in the Pixel Art design style.">
+    <link rel="stylesheet" href="../../tokens/08-pixel-art.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap">
+
+  <!-- BASE LAYOUT: identical on every page. Override it in the STYLE block below rather than editing it. -->
+  <style id="base">
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    body { margin: 0; line-height: 1.6; font-size: 1.0625rem; overflow-x: hidden; }
+    img, svg { max-width: 100%; display: block; }
+    h1, h2, h3 { line-height: 1.1; margin: 0 0 .5em; overflow-wrap: break-word; }
+    p { margin: 0 0 1em; }
+    ul, ol { margin: 0; padding: 0; list-style: none; }
+    a { color: inherit; }
+
+    .skip { position: absolute; left: -9999px; }
+    .skip:focus { left: 1rem; top: 1rem; z-index: 10; padding: .5rem 1rem; background: var(--color-surface); color: var(--color-ink); }
+
+    .container { width: min(100% - 2.5rem, 72rem); margin-inline: auto; }
+    .section { padding-block: clamp(3.5rem, 8vw, 6.5rem); position: relative; }
+    .section__title { font-size: clamp(1.75rem, 4.5vw, 2.75rem); max-width: 22ch; }
+    .eyebrow { font-size: .875rem; letter-spacing: .08em; text-transform: uppercase; color: var(--color-muted); margin-bottom: .75rem; }
+
+    /* Buttons */
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: .5em;
+           min-height: 2.75rem; padding: .7em 1.4em; font: inherit; font-weight: 700; line-height: 1.2;
+           text-decoration: none; cursor: pointer; border: var(--border); border-radius: var(--radius-md);
+           background: var(--color-surface); color: var(--color-ink); }
+    .btn--primary { background: var(--color-primary); }
+    .btn--ghost { background: transparent; }
+    .btn:focus-visible, a:focus-visible { outline: 3px solid var(--color-ink); outline-offset: 3px; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: .75rem; }
+
+    /* Nav */
+    .nav { padding-block: 1rem; position: relative; z-index: 2; }
+    .nav__inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+    .nav__logo { font-family: var(--font-display); font-size: 1.5rem; text-decoration: none; }
+    .nav__links { display: flex; gap: 1.5rem; }
+    .nav__links a { text-decoration: none; }
+    @media (max-width: 640px) { .nav__links { display: none; } }
+
+    /* Hero */
+    .hero__inner { display: grid; gap: 2.5rem; align-items: center; }
+    @media (min-width: 860px) { .hero__inner { grid-template-columns: 1.1fr .9fr; } }
+    .hero__title { font-size: clamp(2.4rem, 7vw, 4.5rem); max-width: 14ch; }
+    .hero__sub { font-size: 1.2rem; max-width: 38ch; color: var(--color-muted); }
+    .hero__visual { position: relative; min-height: 18rem; display: grid; place-items: center; }
+    .note { width: min(100%, 22rem); padding: 1.25rem 1.5rem; background: var(--color-surface); color: var(--color-ink);
+            border: var(--border); border-radius: var(--radius-md); box-shadow: var(--shadow); }
+    .note__title { font-family: var(--font-display); font-size: 1.25rem; margin-bottom: .75rem; }
+    .note__lines li { padding-block: .35rem; border-bottom: var(--border); }
+    .note__lines li:last-child { border-bottom: 0; }
+    .note__tags { display: flex; gap: .5rem; margin-top: 1rem; flex-wrap: wrap; }
+    .tag { font-size: .85rem; padding: .2em .7em; border: var(--border); border-radius: var(--radius-lg); }
+
+    /* Features */
+    .features__grid { display: grid; gap: 1.5rem; margin-top: 2.5rem; }
+    @media (min-width: 760px) { .features__grid { grid-template-columns: repeat(3, 1fr); } }
+    .card { padding: 1.75rem; background: var(--color-surface); color: var(--color-ink);
+            border: var(--border); border-radius: var(--radius-md); }
+    .card__title { font-size: 1.35rem; }
+    .card__icon { width: 2.5rem; height: 2.5rem; margin-bottom: 1rem; }
+
+    /* Steps */
+    .steps__list { display: grid; gap: 1.5rem; margin-top: 2.5rem; counter-reset: step; }
+    @media (min-width: 760px) { .steps__list { grid-template-columns: repeat(3, 1fr); } }
+    .step { counter-increment: step; }
+    .step__num { font-family: var(--font-display); font-size: 2.5rem; line-height: 1; margin-bottom: .75rem; }
+    .step__title { font-size: 1.25rem; }
+
+    /* Stats */
+    .stats__list { display: grid; gap: 1.5rem; text-align: center; }
+    @media (min-width: 640px) { .stats__list { grid-template-columns: repeat(3, 1fr); } }
+    .stat__num { display: block; font-family: var(--font-display); font-size: clamp(2.5rem, 6vw, 3.75rem); line-height: 1.1; }
+    .stat__label { display: block; }
+
+    /* Pricing */
+    .pricing__grid { display: grid; gap: 1.5rem; margin-top: 2.5rem; max-width: 52rem; }
+    @media (min-width: 700px) { .pricing__grid { grid-template-columns: 1fr 1fr; } }
+    .plan { display: flex; flex-direction: column; gap: 1rem; padding: 2rem; background: var(--color-surface); color: var(--color-ink);
+            border: var(--border); border-radius: var(--radius-md); position: relative; }
+    .plan__badge { align-self: flex-start; font-size: .8rem; font-weight: 700; padding: .2em .8em;
+                   border: var(--border); border-radius: var(--radius-lg); background: var(--color-accent); color: var(--color-ink); }
+    .plan__name { font-size: 1.5rem; margin: 0; }
+    .plan__price { font-family: var(--font-display); font-size: 2.75rem; line-height: 1; margin: 0; }
+    .plan__price span { font-family: var(--font-body); font-size: 1rem; }
+    .plan__desc { margin: 0; color: var(--color-muted); }
+    .plan__features li { padding-block: .3rem; }
+    .plan__features li::before { content: "✓ "; font-weight: 700; }
+    .plan .btn { margin-top: auto; }
+
+    /* CTA */
+    .cta__inner { text-align: center; display: grid; justify-items: center; gap: .5rem; }
+    .cta__title { font-size: clamp(2rem, 5vw, 3.25rem); max-width: 18ch; }
+
+    /* Footer */
+    .footer { padding-block: 2.5rem; font-size: .95rem; }
+    .footer__inner { display: grid; gap: 1rem; }
+    .footer__top { display: flex; flex-wrap: wrap; gap: 1rem 2rem; justify-content: space-between; align-items: center; }
+    .footer__logo { font-family: var(--font-display); font-size: 1.25rem; }
+    .footer__links { display: flex; gap: 1.25rem; flex-wrap: wrap; }
+    .footer__note, .footer__credits { margin: 0; color: var(--color-muted); }
+    .footer__credits { font-size: .85rem; }
+  </style>
+
+  <!-- STYLE: everything specific to this design style goes here. -->
+  <style id="style">
+    /* Pixel Art: PICO-8 palette, 4px stepped corners via box-shadow (spec signature .px-box),
+       hard 8px steps, Press Start 2P headings + VT323 body, scanlines. Generators: DiceBear pixel-art party, Paper Shaders Dithering band. Texture: own 8px checker tile. */
+    :root { --checker:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%230B0F2A'/%3E%3Crect width='8' height='8' fill='%231D2B53'/%3E%3Crect x='8' y='8' width='8' height='8' fill='%231D2B53'/%3E%3C/svg%3E"); }
+    :root { --ink-soft:#C9BFE0; --on-primary:#0B0F2A; --shadow-px:4px 8px 0 0 #000, 8px 4px 0 0 #000, 8px 8px 0 0 #000; }
+    img, canvas, svg { image-rendering: pixelated; }
+    body { font-size: 1.45rem; line-height: 1.35; letter-spacing: .01em; }
+    h1, h2, h3, .nav__logo, .footer__logo, .step__num, .stat__num, .plan__price { font-family: var(--font-display); font-weight: 400; line-height: 1.35; }
+    .eyebrow { font-family: var(--font-body); font-size: 1.3rem; letter-spacing: .1em; color: var(--color-accent); }
+    .section__title { font-size: clamp(1rem, 3.6vw, 1.6rem); max-width: 26ch; line-height: 1.5; }
+    .hero__title { font-size: clamp(1.2rem, 4.8vw, 2.3rem); line-height: 1.5; max-width: 16ch; text-shadow: 4px 4px 0 #000; overflow-wrap: anywhere; }
+    .hero__sub { font-size: 1.5rem; color: var(--ink-soft); }
+    .card__body, .step p, .plan__desc, .footer__note, .footer__credits { color: var(--ink-soft); }
+    .footer__credits { font-size: 1.15rem; }
+
+    /* Stepped-corner boxes: no border, four offset shadows + a stepped drop shadow */
+    .btn, .card, .plan, .note, .stat, .tag, .plan__badge, .cta__box, .step__num {
+      border: 0; border-radius: 0; margin: 4px;
+      box-shadow: 0 -4px 0 0 #000, 0 4px 0 0 #000, -4px 0 0 0 #000, 4px 0 0 0 #000, var(--shadow-px);
+    }
+    .btn { font-family: var(--font-display); font-size: .78rem; font-weight: 400; padding: 1em 1.3em; background: var(--color-surface); color: var(--color-ink); }
+    .btn--primary { background: var(--color-primary); color: var(--on-primary); }
+    .btn--ghost { background: var(--color-surface); }
+    .btn:hover { transform: translate(4px, 4px); box-shadow: 0 -4px 0 0 #000, 0 4px 0 0 #000, -4px 0 0 0 #000, 4px 0 0 0 #000; }
+    .btn:focus-visible, a:focus-visible { outline: 4px solid var(--color-accent); outline-offset: 4px; }
+    .nav__cta { font-size: .68rem; }
+
+    /* Nav: HUD bar */
+    .nav { background: var(--color-surface); box-shadow: 0 4px 0 0 #000; }
+    .nav__logo { font-size: 1rem; color: var(--color-accent); display: inline-flex; align-items: center; gap: .7rem; }
+    .nav__logo::before { content: ""; width: 12px; height: 12px; background: var(--color-primary); box-shadow: 0 0 0 4px #000; margin: 4px; }
+    .nav__links a { font-size: 1.4rem; }
+    .nav__links a:hover { color: var(--color-accent); }
+
+    /* Hero: pixelDots over navy, scanlines */
+    .hero { background-color: var(--color-bg); background-image: var(--checker); background-size: 32px 32px; overflow: hidden; }
+    .hero::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: repeating-linear-gradient(to bottom, rgba(0,0,0,.22) 0 2px, transparent 2px 4px); }
+    .hero__inner { position: relative; z-index: 1; }
+    .hero__visual { min-height: 28rem; padding: 2rem 0 7rem; }
+    .party { position: absolute; z-index: 2; left: 0; right: 0; bottom: 2.5rem; display: flex; justify-content: center; gap: 1.25rem; }
+    .party svg { width: 64px; height: 64px; image-rendering: pixelated; }
+    .party svg:nth-child(2) { margin-bottom: 8px; }
+    /* Dithering band behind the score boards; the navy stripes are the fallback */
+    .stats { position: relative; isolation: isolate; background: repeating-linear-gradient(90deg, var(--color-bg) 0 8px, var(--color-surface) 8px 16px); }
+    .fx { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+    .stats .fx canvas { image-rendering: pixelated; }
+    .sky { position: absolute; inset: 0; z-index: 0;
+      background: linear-gradient(to bottom, #1D2B53 0 25%, #2a2a6b 25% 45%, #3b3d8a 45% 62%, #53509e 62% 76%, #6e5aa8 76% 100%); box-shadow: 0 0 0 4px #000; }
+    .ground { position: absolute; left: 0; right: 0; bottom: 0; height: 2.5rem; z-index: 1; background-color: #008751;
+      background-image: var(--checker); background-size: 16px 16px; border-top: 8px solid #00E436; box-shadow: 0 0 0 4px #000; }
+    .note { position: relative; z-index: 2; padding: 0; background: var(--color-surface); box-shadow: 0 -4px 0 0 #000, 0 4px 0 0 #000, -4px 0 0 0 #000, 4px 0 0 0 #000, var(--shadow-px); width: min(calc(100% - 3rem), 22rem); }
+    .note__bar { display: flex; justify-content: space-between; align-items: center; padding: .55rem .9rem; background: var(--color-secondary); color: #fff; font-family: var(--font-display); font-size: .6rem; }
+    .note__hud { display: flex; gap: 4px; }
+    .mini { width: 16px; height: 14px; }
+    .note__body { padding: 1rem 1.2rem 1.3rem; }
+    .note__title { font-size: .72rem; color: var(--color-accent); }
+    .note__lines li { border-bottom: 4px dotted var(--color-muted); font-size: 1.4rem; }
+    .tag { margin: 4px; font-size: 1.2rem; padding: .1em .6em; background: var(--color-accent); color: #0B0F2A; box-shadow: 0 -2px 0 0 #000, 0 2px 0 0 #000, -2px 0 0 0 #000, 2px 0 0 0 #000; }
+    .tag + .tag { background: var(--color-primary); }
+    .sprite { position: absolute; z-index: 2; width: 48px; }
+    .sprite--star { top: 5%; left: 6%; width: 40px; }
+    .sprite--coin { bottom: 14%; left: 6%; width: 48px; }
+
+    /* Features: HUD panels */
+    .card { padding: 1.5rem; background: var(--color-surface); }
+    .card__icon { width: 3rem; height: 3rem; margin-bottom: 1rem; display: grid; place-items: center; background: var(--color-primary); color: #0B0F2A; box-shadow: 0 0 0 4px #000; }
+    .card:nth-child(2) .card__icon { background: var(--color-accent); }
+    .card:nth-child(3) .card__icon { background: var(--color-secondary); color: #fff; }
+    .card__icon svg { width: 1.6rem; height: 1.6rem; stroke-width: 3; }
+    .card__title { font-size: .85rem; line-height: 1.6; }
+    .card__body { margin: 0; }
+
+    /* Steps on tinyCheckers */
+    .steps { background-color: var(--color-surface); background-image: var(--checker); background-size: 32px 32px; box-shadow: 0 -4px 0 #000, 0 4px 0 #000; }
+    .step__num { display: inline-block; font-size: 1.2rem; padding: .6rem .9rem; background: var(--color-accent); color: #0B0F2A; }
+    .step:nth-child(2) .step__num { background: var(--color-primary); }
+    .step:nth-child(3) .step__num { background: var(--color-secondary); color: #fff; }
+    .step__title { font-size: .85rem; }
+    .steps .step p { background: var(--color-surface); padding: .4rem .6rem; display: inline-block; color: var(--color-ink); }
+    .steps .section__title { background: var(--color-surface); padding: .6rem .8rem; display: inline-block; }
+
+    /* Stats: score board */
+    .stat { background: #000; padding: 1.25rem .75rem; box-shadow: 0 -4px 0 0 var(--color-primary), 0 4px 0 0 var(--color-primary), -4px 0 0 0 var(--color-primary), 4px 0 0 0 var(--color-primary); }
+    .stat__num { color: var(--color-accent); font-size: clamp(1.3rem, 5vw, 2rem); margin-bottom: .5rem; }
+    .stat__label { color: var(--color-ink); }
+
+    /* Pricing */
+    .plan { background: var(--color-surface); }
+    .plan__name { font-size: 1rem; }
+    .plan__price { font-size: 1.6rem; color: var(--color-accent); }
+    .plan__price span { color: var(--color-ink); font-size: 1.4rem; }
+    .plan--featured { background: #2a3b7a; box-shadow: 0 -4px 0 0 var(--color-accent), 0 4px 0 0 var(--color-accent), -4px 0 0 0 var(--color-accent), 4px 0 0 0 var(--color-accent), 4px 8px 0 0 #000, 8px 4px 0 0 #000, 8px 8px 0 0 #000; }
+    .plan__badge { background: var(--color-accent); color: #0B0F2A; font-family: var(--font-display); font-size: .6rem; font-weight: 400; padding: .5em .8em; box-shadow: 0 -4px 0 0 #000, 0 4px 0 0 #000, -4px 0 0 0 #000, 4px 0 0 0 #000; }
+    .plan__features li::before { content: "\25A0  "; color: var(--color-primary); }
+    .plan__features li { color: var(--color-ink); }
+
+    /* CTA */
+    .cta { background-color: var(--color-bg); background-image: var(--checker); background-size: 32px 32px; }
+    .cta__box { background: var(--color-secondary); color: #fff; padding: clamp(1.75rem, 5vw, 3.5rem) 1.25rem; }
+    .cta__title { font-size: clamp(1rem, 3.6vw, 1.7rem); line-height: 1.5; text-shadow: 4px 4px 0 #000; }
+    .cta__sub { color: #fff; font-size: 1.5rem; }
+    .cta .btn--primary { background: var(--color-accent); color: #0B0F2A; }
+
+    /* Footer */
+    .footer { background: #000; border-top: 4px solid var(--color-primary); }
+    .footer__logo { color: var(--color-accent); font-size: 1rem; }
+    .footer__links a:hover { color: var(--color-accent); }
+    @media (prefers-reduced-motion: no-preference) {
+      .sprite--star { animation: blink 1.2s steps(2) infinite; }
+      @keyframes blink { 50% { opacity: .35; } }
+    }
+
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="container nav__inner">
+      <a class="nav__logo" href="#top" aria-label="Lumen home">Lumen</a>
+      <nav aria-label="Primary">
+        <ul class="nav__links">
+          <li><a href="#features">Features</a></li>
+          <li><a href="#how">How it works</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+        </ul>
+      </nav>
+      <a class="btn btn--primary nav__cta" href="#cta">Get Lumen</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero section" id="top" aria-labelledby="hero-title">
+      <div class="container hero__inner">
+        <div class="hero__copy">
+          <p class="eyebrow">Notes, beautifully connected</p>
+          <h1 class="hero__title" id="hero-title">Your thoughts, finally in one place.</h1>
+          <p class="hero__sub">Lumen turns scattered notes into a calm, searchable second brain.</p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="#cta">Start writing free</a>
+            <a class="btn btn--ghost" href="#how">See how it works</a>
+          </div>
+        </div>
+        <div class="hero__visual" aria-hidden="true">
+          <span class="sky" aria-hidden="true"></span>
+          <svg class="sprite sprite--star" viewBox="0 0 7 7" shape-rendering="crispEdges" aria-hidden="true"><rect x="3" y="0" width="1" height="1" fill="#FFEC27"/><rect x="3" y="1" width="1" height="1" fill="#FFEC27"/><rect x="1" y="2" width="1" height="1" fill="#FFEC27"/><rect x="2" y="2" width="1" height="1" fill="#FFEC27"/><rect x="3" y="2" width="1" height="1" fill="#FFEC27"/><rect x="4" y="2" width="1" height="1" fill="#FFEC27"/><rect x="5" y="2" width="1" height="1" fill="#FFEC27"/><rect x="0" y="3" width="1" height="1" fill="#FFEC27"/><rect x="1" y="3" width="1" height="1" fill="#FFEC27"/><rect x="2" y="3" width="1" height="1" fill="#FFEC27"/><rect x="3" y="3" width="1" height="1" fill="#FFEC27"/><rect x="4" y="3" width="1" height="1" fill="#FFEC27"/><rect x="5" y="3" width="1" height="1" fill="#FFEC27"/><rect x="6" y="3" width="1" height="1" fill="#FFEC27"/><rect x="1" y="4" width="1" height="1" fill="#FFEC27"/><rect x="2" y="4" width="1" height="1" fill="#FFEC27"/><rect x="3" y="4" width="1" height="1" fill="#FFEC27"/><rect x="4" y="4" width="1" height="1" fill="#FFEC27"/><rect x="5" y="4" width="1" height="1" fill="#FFEC27"/><rect x="1" y="5" width="1" height="1" fill="#FFEC27"/><rect x="2" y="5" width="1" height="1" fill="#FFEC27"/><rect x="4" y="5" width="1" height="1" fill="#FFEC27"/><rect x="5" y="5" width="1" height="1" fill="#FFEC27"/><rect x="0" y="6" width="1" height="1" fill="#FFEC27"/><rect x="1" y="6" width="1" height="1" fill="#FFEC27"/><rect x="5" y="6" width="1" height="1" fill="#FFEC27"/><rect x="6" y="6" width="1" height="1" fill="#FFEC27"/></svg>
+          <svg class="sprite sprite--coin" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><rect x="2" y="0" width="1" height="1" fill="#FFEC27"/><rect x="3" y="0" width="1" height="1" fill="#FFEC27"/><rect x="4" y="0" width="1" height="1" fill="#FFEC27"/><rect x="5" y="0" width="1" height="1" fill="#FFEC27"/><rect x="1" y="1" width="1" height="1" fill="#FFEC27"/><rect x="2" y="1" width="1" height="1" fill="#FFEC27"/><rect x="3" y="1" width="1" height="1" fill="#FFA300"/><rect x="4" y="1" width="1" height="1" fill="#FFA300"/><rect x="5" y="1" width="1" height="1" fill="#FFEC27"/><rect x="6" y="1" width="1" height="1" fill="#FFEC27"/><rect x="0" y="2" width="1" height="1" fill="#FFEC27"/><rect x="1" y="2" width="1" height="1" fill="#FFEC27"/><rect x="2" y="2" width="1" height="1" fill="#FFA300"/><rect x="3" y="2" width="1" height="1" fill="#FFA300"/><rect x="4" y="2" width="1" height="1" fill="#FFA300"/><rect x="5" y="2" width="1" height="1" fill="#FFA300"/><rect x="6" y="2" width="1" height="1" fill="#FFEC27"/><rect x="7" y="2" width="1" height="1" fill="#FFEC27"/><rect x="0" y="3" width="1" height="1" fill="#FFEC27"/><rect x="1" y="3" width="1" height="1" fill="#FFEC27"/><rect x="2" y="3" width="1" height="1" fill="#FFA300"/><rect x="3" y="3" width="1" height="1" fill="#FFA300"/><rect x="4" y="3" width="1" height="1" fill="#FFA300"/><rect x="5" y="3" width="1" height="1" fill="#FFA300"/><rect x="6" y="3" width="1" height="1" fill="#FFEC27"/><rect x="7" y="3" width="1" height="1" fill="#FFEC27"/><rect x="0" y="4" width="1" height="1" fill="#FFEC27"/><rect x="1" y="4" width="1" height="1" fill="#FFEC27"/><rect x="2" y="4" width="1" height="1" fill="#FFA300"/><rect x="3" y="4" width="1" height="1" fill="#FFA300"/><rect x="4" y="4" width="1" height="1" fill="#FFA300"/><rect x="5" y="4" width="1" height="1" fill="#FFA300"/><rect x="6" y="4" width="1" height="1" fill="#FFEC27"/><rect x="7" y="4" width="1" height="1" fill="#FFEC27"/><rect x="0" y="5" width="1" height="1" fill="#FFEC27"/><rect x="1" y="5" width="1" height="1" fill="#FFEC27"/><rect x="2" y="5" width="1" height="1" fill="#FFA300"/><rect x="3" y="5" width="1" height="1" fill="#FFA300"/><rect x="4" y="5" width="1" height="1" fill="#FFA300"/><rect x="5" y="5" width="1" height="1" fill="#FFA300"/><rect x="6" y="5" width="1" height="1" fill="#FFEC27"/><rect x="7" y="5" width="1" height="1" fill="#FFEC27"/><rect x="1" y="6" width="1" height="1" fill="#FFEC27"/><rect x="2" y="6" width="1" height="1" fill="#FFEC27"/><rect x="3" y="6" width="1" height="1" fill="#FFA300"/><rect x="4" y="6" width="1" height="1" fill="#FFA300"/><rect x="5" y="6" width="1" height="1" fill="#FFEC27"/><rect x="6" y="6" width="1" height="1" fill="#FFEC27"/><rect x="2" y="7" width="1" height="1" fill="#FFEC27"/><rect x="3" y="7" width="1" height="1" fill="#FFEC27"/><rect x="4" y="7" width="1" height="1" fill="#FFEC27"/><rect x="5" y="7" width="1" height="1" fill="#FFEC27"/></svg>
+          <div class="note px-box">
+            <div class="note__bar"><span>lumen.app</span><span class="note__hud"><svg class="mini" viewBox="0 0 8 7" shape-rendering="crispEdges" aria-hidden="true"><rect x="1" y="0" width="1" height="1" fill="#FF004D"/><rect x="2" y="0" width="1" height="1" fill="#FF004D"/><rect x="5" y="0" width="1" height="1" fill="#FF004D"/><rect x="6" y="0" width="1" height="1" fill="#FF004D"/><rect x="0" y="1" width="1" height="1" fill="#FF004D"/><rect x="1" y="1" width="1" height="1" fill="#FF004D"/><rect x="2" y="1" width="1" height="1" fill="#FF004D"/><rect x="3" y="1" width="1" height="1" fill="#FF004D"/><rect x="4" y="1" width="1" height="1" fill="#FF004D"/><rect x="5" y="1" width="1" height="1" fill="#FF004D"/><rect x="6" y="1" width="1" height="1" fill="#FF004D"/><rect x="7" y="1" width="1" height="1" fill="#FF004D"/><rect x="0" y="2" width="1" height="1" fill="#FF004D"/><rect x="1" y="2" width="1" height="1" fill="#FF004D"/><rect x="2" y="2" width="1" height="1" fill="#FF004D"/><rect x="3" y="2" width="1" height="1" fill="#FF004D"/><rect x="4" y="2" width="1" height="1" fill="#FF004D"/><rect x="5" y="2" width="1" height="1" fill="#FF004D"/><rect x="6" y="2" width="1" height="1" fill="#FF004D"/><rect x="7" y="2" width="1" height="1" fill="#FF004D"/><rect x="0" y="3" width="1" height="1" fill="#FF004D"/><rect x="1" y="3" width="1" height="1" fill="#FF004D"/><rect x="2" y="3" width="1" height="1" fill="#FF004D"/><rect x="3" y="3" width="1" height="1" fill="#FF004D"/><rect x="4" y="3" width="1" height="1" fill="#FF004D"/><rect x="5" y="3" width="1" height="1" fill="#FF004D"/><rect x="6" y="3" width="1" height="1" fill="#FF004D"/><rect x="7" y="3" width="1" height="1" fill="#FF004D"/><rect x="1" y="4" width="1" height="1" fill="#FF004D"/><rect x="2" y="4" width="1" height="1" fill="#FF004D"/><rect x="3" y="4" width="1" height="1" fill="#FF004D"/><rect x="4" y="4" width="1" height="1" fill="#FF004D"/><rect x="5" y="4" width="1" height="1" fill="#FF004D"/><rect x="6" y="4" width="1" height="1" fill="#FF004D"/><rect x="2" y="5" width="1" height="1" fill="#FF004D"/><rect x="3" y="5" width="1" height="1" fill="#FF004D"/><rect x="4" y="5" width="1" height="1" fill="#FF004D"/><rect x="5" y="5" width="1" height="1" fill="#FF004D"/><rect x="3" y="6" width="1" height="1" fill="#FF004D"/><rect x="4" y="6" width="1" height="1" fill="#FF004D"/></svg><svg class="mini" viewBox="0 0 8 7" shape-rendering="crispEdges" aria-hidden="true"><rect x="1" y="0" width="1" height="1" fill="#FF004D"/><rect x="2" y="0" width="1" height="1" fill="#FF004D"/><rect x="5" y="0" width="1" height="1" fill="#FF004D"/><rect x="6" y="0" width="1" height="1" fill="#FF004D"/><rect x="0" y="1" width="1" height="1" fill="#FF004D"/><rect x="1" y="1" width="1" height="1" fill="#FF004D"/><rect x="2" y="1" width="1" height="1" fill="#FF004D"/><rect x="3" y="1" width="1" height="1" fill="#FF004D"/><rect x="4" y="1" width="1" height="1" fill="#FF004D"/><rect x="5" y="1" width="1" height="1" fill="#FF004D"/><rect x="6" y="1" width="1" height="1" fill="#FF004D"/><rect x="7" y="1" width="1" height="1" fill="#FF004D"/><rect x="0" y="2" width="1" height="1" fill="#FF004D"/><rect x="1" y="2" width="1" height="1" fill="#FF004D"/><rect x="2" y="2" width="1" height="1" fill="#FF004D"/><rect x="3" y="2" width="1" height="1" fill="#FF004D"/><rect x="4" y="2" width="1" height="1" fill="#FF004D"/><rect x="5" y="2" width="1" height="1" fill="#FF004D"/><rect x="6" y="2" width="1" height="1" fill="#FF004D"/><rect x="7" y="2" width="1" height="1" fill="#FF004D"/><rect x="0" y="3" width="1" height="1" fill="#FF004D"/><rect x="1" y="3" width="1" height="1" fill="#FF004D"/><rect x="2" y="3" width="1" height="1" fill="#FF004D"/><rect x="3" y="3" width="1" height="1" fill="#FF004D"/><rect x="4" y="3" width="1" height="1" fill="#FF004D"/><rect x="5" y="3" width="1" height="1" fill="#FF004D"/><rect x="6" y="3" width="1" height="1" fill="#FF004D"/><rect x="7" y="3" width="1" height="1" fill="#FF004D"/><rect x="1" y="4" width="1" height="1" fill="#FF004D"/><rect x="2" y="4" width="1" height="1" fill="#FF004D"/><rect x="3" y="4" width="1" height="1" fill="#FF004D"/><rect x="4" y="4" width="1" height="1" fill="#FF004D"/><rect x="5" y="4" width="1" height="1" fill="#FF004D"/><rect x="6" y="4" width="1" height="1" fill="#FF004D"/><rect x="2" y="5" width="1" height="1" fill="#FF004D"/><rect x="3" y="5" width="1" height="1" fill="#FF004D"/><rect x="4" y="5" width="1" height="1" fill="#FF004D"/><rect x="5" y="5" width="1" height="1" fill="#FF004D"/><rect x="3" y="6" width="1" height="1" fill="#FF004D"/><rect x="4" y="6" width="1" height="1" fill="#FF004D"/></svg><svg class="mini" viewBox="0 0 8 7" shape-rendering="crispEdges" aria-hidden="true"><rect x="1" y="0" width="1" height="1" fill="#FF004D"/><rect x="2" y="0" width="1" height="1" fill="#FF004D"/><rect x="5" y="0" width="1" height="1" fill="#FF004D"/><rect x="6" y="0" width="1" height="1" fill="#FF004D"/><rect x="0" y="1" width="1" height="1" fill="#FF004D"/><rect x="1" y="1" width="1" height="1" fill="#FF004D"/><rect x="2" y="1" width="1" height="1" fill="#FF004D"/><rect x="3" y="1" width="1" height="1" fill="#FF004D"/><rect x="4" y="1" width="1" height="1" fill="#FF004D"/><rect x="5" y="1" width="1" height="1" fill="#FF004D"/><rect x="6" y="1" width="1" height="1" fill="#FF004D"/><rect x="7" y="1" width="1" height="1" fill="#FF004D"/><rect x="0" y="2" width="1" height="1" fill="#FF004D"/><rect x="1" y="2" width="1" height="1" fill="#FF004D"/><rect x="2" y="2" width="1" height="1" fill="#FF004D"/><rect x="3" y="2" width="1" height="1" fill="#FF004D"/><rect x="4" y="2" width="1" height="1" fill="#FF004D"/><rect x="5" y="2" width="1" height="1" fill="#FF004D"/><rect x="6" y="2" width="1" height="1" fill="#FF004D"/><rect x="7" y="2" width="1" height="1" fill="#FF004D"/><rect x="0" y="3" width="1" height="1" fill="#FF004D"/><rect x="1" y="3" width="1" height="1" fill="#FF004D"/><rect x="2" y="3" width="1" height="1" fill="#FF004D"/><rect x="3" y="3" width="1" height="1" fill="#FF004D"/><rect x="4" y="3" width="1" height="1" fill="#FF004D"/><rect x="5" y="3" width="1" height="1" fill="#FF004D"/><rect x="6" y="3" width="1" height="1" fill="#FF004D"/><rect x="7" y="3" width="1" height="1" fill="#FF004D"/><rect x="1" y="4" width="1" height="1" fill="#FF004D"/><rect x="2" y="4" width="1" height="1" fill="#FF004D"/><rect x="3" y="4" width="1" height="1" fill="#FF004D"/><rect x="4" y="4" width="1" height="1" fill="#FF004D"/><rect x="5" y="4" width="1" height="1" fill="#FF004D"/><rect x="6" y="4" width="1" height="1" fill="#FF004D"/><rect x="2" y="5" width="1" height="1" fill="#FF004D"/><rect x="3" y="5" width="1" height="1" fill="#FF004D"/><rect x="4" y="5" width="1" height="1" fill="#FF004D"/><rect x="5" y="5" width="1" height="1" fill="#FF004D"/><rect x="3" y="6" width="1" height="1" fill="#FF004D"/><rect x="4" y="6" width="1" height="1" fill="#FF004D"/></svg></span></div>
+            <div class="note__body">
+              <p class="note__title">Ideas for Saturday</p>
+              <ul class="note__lines">
+                <li>Visit the flower market</li>
+                <li>Call Grandma about the recipe</li>
+                <li>Sketch the new shelf</li>
+              </ul>
+              <div class="note__tags"><span class="tag">#weekend</span><span class="tag">#home</span></div>
+            </div>
+          </div>
+          <div class="party" aria-hidden="true"></div>
+          <span class="ground"></span>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="features section" id="features" aria-labelledby="features-title">
+      <div class="container">
+        <h2 class="section__title" id="features-title">Everything a note needs. Nothing it doesn't.</h2>
+        <div class="features__grid">
+          <article class="card">
+            <div class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg></div>
+            <h3 class="card__title">Capture anywhere.</h3>
+            <p class="card__body">Jot it down on your phone, laptop, or watch. Lumen syncs in a heartbeat.</p>
+          </article>
+          <article class="card">
+            <div class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></div>
+            <h3 class="card__title">Link your thinking.</h3>
+            <p class="card__body">Type two brackets to connect any note to another and watch ideas find each other.</p>
+          </article>
+          <article class="card">
+            <div class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></div>
+            <h3 class="card__title">Find it instantly.</h3>
+            <p class="card__body">Search every word, tag, and handwritten scan in under a second.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="steps section" id="how" aria-labelledby="how-title">
+      <div class="container">
+        <h2 class="section__title" id="how-title">How it works</h2>
+        <ol class="steps__list">
+          <li class="step">
+            <div class="step__num" aria-hidden="true">01</div>
+            <h3 class="step__title">Write.</h3>
+            <p>Open Lumen and start typing. No folders to set up first.</p>
+          </li>
+          <li class="step">
+            <div class="step__num" aria-hidden="true">02</div>
+            <h3 class="step__title">Connect.</h3>
+            <p>Link related notes as you go, or let Lumen suggest them.</p>
+          </li>
+          <li class="step">
+            <div class="step__num" aria-hidden="true">03</div>
+            <h3 class="step__title">Recall.</h3>
+            <p>Search, browse the map, or ask for a daily digest.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="stats section" aria-label="Lumen in numbers">
+      <div class="fx fx-dither" aria-hidden="true"></div>
+      <div class="container">
+        <ul class="stats__list">
+          <li class="stat"><span class="stat__num">2M+</span><span class="stat__label">notes written each week</span></li>
+          <li class="stat"><span class="stat__num">0.3s</span><span class="stat__label">average search time</span></li>
+          <li class="stat"><span class="stat__num">99.9%</span><span class="stat__label">sync uptime</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="pricing section" id="pricing" aria-labelledby="pricing-title">
+      <div class="container">
+        <h2 class="section__title" id="pricing-title">Simple pricing</h2>
+        <div class="pricing__grid">
+          <article class="plan">
+            <h3 class="plan__name">Free</h3>
+            <p class="plan__price">$0 <span>/ month</span></p>
+            <p class="plan__desc">For personal notes.</p>
+            <ul class="plan__features">
+              <li>Unlimited notes</li>
+              <li>2 devices</li>
+              <li>Basic search</li>
+            </ul>
+            <a class="btn btn--ghost" href="#cta">Start free</a>
+          </article>
+          <article class="plan plan--featured">
+            <p class="plan__badge">Most popular</p>
+            <h3 class="plan__name">Pro</h3>
+            <p class="plan__price">$8 <span>/ month</span></p>
+            <p class="plan__desc">For serious thinkers.</p>
+            <ul class="plan__features">
+              <li>Everything in Free</li>
+              <li>Unlimited devices</li>
+              <li>Linked-note map</li>
+              <li>Handwriting search</li>
+            </ul>
+            <a class="btn btn--primary" href="#cta">Go Pro</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta section" id="cta" aria-labelledby="cta-title">
+      <div class="container">
+        <div class="cta__box cta__inner">
+        <h2 class="cta__title" id="cta-title">Clear your head. Keep every idea.</h2>
+        <p class="cta__sub">Join Lumen today. It takes thirty seconds.</p>
+        <a class="btn btn--primary" href="#top">Get Lumen free</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__top">
+        <span class="footer__logo">Lumen</span>
+        <ul class="footer__links">
+          <li><a href="#">Privacy</a></li>
+          <li><a href="#">Terms</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+      <p class="footer__note">© 2026 Lumen. A fictional product made for a design-style preview.</p>
+      <p class="footer__credits">Party: DiceBear pixel-art (code MIT, artwork CC0). Dither band: Paper Shaders Dithering (Apache-2.0) with React (MIT). Checker tile drawn as inline SVG. Fonts: Press Start 2P and VT323 (OFL).</p>
+    </div>
+  </footer>
+  <script type="module">
+    // DiceBear pixel-art party + Paper Shaders Dithering band. Static sprites and navy stripes stay as the fallback.
+    const t = (n) => getComputedStyle(document.documentElement).getPropertyValue('--color-' + n).trim();
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    try {
+      const { createAvatar } = await import('https://cdn.jsdelivr.net/npm/@dicebear/core@9.4.2/+esm');
+      const px = await import('https://cdn.jsdelivr.net/npm/@dicebear/pixel-art@9.4.2/+esm');
+      const hex = (n) => t(n).replace('#', '');
+      document.querySelector('.party').innerHTML = ['Lumen', 'Note', 'Sync'].map((seed, i) =>
+        createAvatar(px, { seed, size: 96, backgroundColor: [hex(['primary', 'accent', 'secondary'][i])] }).toString()).join('');
+      const [{ createElement: h }, { createRoot }, P] = await Promise.all([
+        import('https://esm.sh/react@19.2.0'),
+        import('https://esm.sh/react-dom@19.2.0/client'),
+        import('https://esm.sh/@paper-design/shaders-react@0.0.82?deps=react@19.2.0,react-dom@19.2.0'),
+      ]);
+      document.querySelectorAll('.fx-dither').forEach((el) => {
+        createRoot(el).render(h(P.Dithering, { colorBack: t('bg'), colorFront: t('primary'), shape: 'wave', type: '4x4', size: 3, speed: still ? 0 : 0.3, style: { position: 'absolute', inset: 0 } }));
+        el.classList.add('fx--on');
+      });
+      document.documentElement.dataset.gen = 'ok';
+    } catch (e) { document.documentElement.dataset.gen = 'fallback'; }
+  </script>
+</body>
+</html>

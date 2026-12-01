@@ -1,0 +1,24 @@
+/* Tenebrism — design tokens */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,700;1,400&family=Inter&display=swap');
+:root{
+  --color-bg: #000000;
+  --color-surface: #0B0D0D;
+  --color-ink: #F2EDE6;
+  --color-muted: #91867E;
+  --color-primary: #C8A26B;
+  --color-secondary: #5A1A12;
+  --color-accent: #E5D3B3;
+  --color-line: #1C1616;
+  --font-display: 'Cormorant Garamond', serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 2px;
+  --border: none;  /* none */
+  --shadow: none;  /* none — light defines form */
+}
+body{background:var(--color-bg);color:var(--color-ink);font-family:var(--font-body)}
+h1,h2,h3{font-family:var(--font-display)}
+/* signature snippet */
+.spot{background:radial-gradient(40% 50% at 35% 40%,#2A2420 0%,#000 70%)}
+img.tene{filter:contrast(1.35) brightness(.85)}

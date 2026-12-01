@@ -1,0 +1,23 @@
+/* Mystical Western — design tokens */
+@import url('https://fonts.googleapis.com/css2?family=Rye&family=Cormorant+Garamond:ital,wght@0,400;0,700;1,400&display=swap');
+:root{
+  --color-bg: #1B2422;
+  --color-surface: #263230;
+  --color-ink: #F2DDC0;
+  --color-muted: #9EA791;
+  --color-primary: #B88453;
+  --color-secondary: #2F5D5A;
+  --color-accent: #E07A3F;
+  --color-line: #846446;
+  --font-display: 'Rye', serif;
+  --font-body: 'Cormorant Garamond', system-ui, sans-serif;
+  --radius-sm: 0px;
+  --radius-md: 6px;
+  --radius-lg: 12px;
+  --border: 2px solid var(--color-line);  /* 2px rust or gold borders; tarot card frames */
+  --shadow: 0 10px 30px rgba(0,0,0,.35);  /* 0 10px 30px rgba(0,0,0,.35) */
+}
+body{background:var(--color-bg);color:var(--color-ink);font-family:var(--font-body)}
+h1,h2,h3{font-family:var(--font-display)}
+/* signature snippet */
+.stars{background:radial-gradient(1px 1px at 20% 30%,#F2DDC0,transparent),radial-gradient(1px 1px at 70% 60%,#F2DDC0,transparent),radial-gradient(1.5px 1.5px at 40% 80%,#F2DDC0,transparent) #1B2422;background-size:120px 120px}

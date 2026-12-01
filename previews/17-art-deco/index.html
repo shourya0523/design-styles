@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lumen · Art Deco preview</title>
+  <meta name="description" content="Lumen landing page rendered in the Art Deco design style.">
+    <link rel="stylesheet" href="../../tokens/17-art-deco.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;600&display=swap">
+
+  <!-- BASE LAYOUT: identical on every page. Override it in the STYLE block below rather than editing it. -->
+  <style id="base">
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    body { margin: 0; line-height: 1.6; font-size: 1.0625rem; overflow-x: hidden; }
+    img, svg { max-width: 100%; display: block; }
+    h1, h2, h3 { line-height: 1.1; margin: 0 0 .5em; overflow-wrap: break-word; }
+    p { margin: 0 0 1em; }
+    ul, ol { margin: 0; padding: 0; list-style: none; }
+    a { color: inherit; }
+
+    .skip { position: absolute; left: -9999px; }
+    .skip:focus { left: 1rem; top: 1rem; z-index: 10; padding: .5rem 1rem; background: var(--color-surface); color: var(--color-ink); }
+
+    .container { width: min(100% - 2.5rem, 72rem); margin-inline: auto; }
+    .section { padding-block: clamp(3.5rem, 8vw, 6.5rem); position: relative; }
+    .section__title { font-size: clamp(1.75rem, 4.5vw, 2.75rem); max-width: 22ch; }
+    .eyebrow { font-size: .875rem; letter-spacing: .08em; text-transform: uppercase; color: var(--color-muted); margin-bottom: .75rem; }
+
+    /* Buttons */
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: .5em;
+           min-height: 2.75rem; padding: .7em 1.4em; font: inherit; font-weight: 700; line-height: 1.2;
+           text-decoration: none; cursor: pointer; border: var(--border); border-radius: var(--radius-md);
+           background: var(--color-surface); color: var(--color-ink); }
+    .btn--primary { background: var(--color-primary); }
+    .btn--ghost { background: transparent; }
+    .btn:focus-visible, a:focus-visible { outline: 3px solid var(--color-ink); outline-offset: 3px; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: .75rem; }
+
+    /* Nav */
+    .nav { padding-block: 1rem; position: relative; z-index: 2; }
+    .nav__inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+    .nav__logo { font-family: var(--font-display); font-size: 1.5rem; text-decoration: none; }
+    .nav__links { display: flex; gap: 1.5rem; }
+    .nav__links a { text-decoration: none; }
+    @media (max-width: 640px) { .nav__links { display: none; } }
+
+    /* Hero */
+    .hero__inner { display: grid; gap: 2.5rem; align-items: center; }
+    @media (min-width: 860px) { .hero__inner { grid-template-columns: 1.1fr .9fr; } }
+    .hero__title { font-size: clamp(2.4rem, 7vw, 4.5rem); max-width: 14ch; }
+    .hero__sub { font-size: 1.2rem; max-width: 38ch; color: var(--color-muted); }
+    .hero__visual { position: relative; min-height: 18rem; display: grid; place-items: center; }
+    .note { width: min(100%, 22rem); padding: 1.25rem 1.5rem; background: var(--color-surface); color: var(--color-ink);
+            border: var(--border); border-radius: var(--radius-md); box-shadow: var(--shadow); }
+    .note__title { font-family: var(--font-display); font-size: 1.25rem; margin-bottom: .75rem; }
+    .note__lines li { padding-block: .35rem; border-bottom: var(--border); }
+    .note__lines li:last-child { border-bottom: 0; }
+    .note__tags { display: flex; gap: .5rem; margin-top: 1rem; flex-wrap: wrap; }
+    .tag { font-size: .85rem; padding: .2em .7em; border: var(--border); border-radius: var(--radius-lg); }
+
+    /* Features */
+    .features__grid { display: grid; gap: 1.5rem; margin-top: 2.5rem; }
+    @media (min-width: 760px) { .features__grid { grid-template-columns: repeat(3, 1fr); } }
+    .card { padding: 1.75rem; background: var(--color-surface); color: var(--color-ink);
+            border: var(--border); border-radius: var(--radius-md); }
+    .card__title { font-size: 1.35rem; }
+    .card__icon { width: 2.5rem; height: 2.5rem; margin-bottom: 1rem; }
+
+    /* Steps */
+    .steps__list { display: grid; gap: 1.5rem; margin-top: 2.5rem; counter-reset: step; }
+    @media (min-width: 760px) { .steps__list { grid-template-columns: repeat(3, 1fr); } }
+    .step { counter-increment: step; }
+    .step__num { font-family: var(--font-display); font-size: 2.5rem; line-height: 1; margin-bottom: .75rem; }
+    .step__title { font-size: 1.25rem; }
+
+    /* Stats */
+    .stats__list { display: grid; gap: 1.5rem; text-align: center; }
+    @media (min-width: 640px) { .stats__list { grid-template-columns: repeat(3, 1fr); } }
+    .stat__num { display: block; font-family: var(--font-display); font-size: clamp(2.5rem, 6vw, 3.75rem); line-height: 1.1; }
+    .stat__label { display: block; }
+
+    /* Pricing */
+    .pricing__grid { display: grid; gap: 1.5rem; margin-top: 2.5rem; max-width: 52rem; }
+    @media (min-width: 700px) { .pricing__grid { grid-template-columns: 1fr 1fr; } }
+    .plan { display: flex; flex-direction: column; gap: 1rem; padding: 2rem; background: var(--color-surface); color: var(--color-ink);
+            border: var(--border); border-radius: var(--radius-md); position: relative; }
+    .plan__badge { align-self: flex-start; font-size: .8rem; font-weight: 700; padding: .2em .8em;
+                   border: var(--border); border-radius: var(--radius-lg); background: var(--color-accent); color: var(--color-ink); }
+    .plan__name { font-size: 1.5rem; margin: 0; }
+    .plan__price { font-family: var(--font-display); font-size: 2.75rem; line-height: 1; margin: 0; }
+    .plan__price span { font-family: var(--font-body); font-size: 1rem; }
+    .plan__desc { margin: 0; color: var(--color-muted); }
+    .plan__features li { padding-block: .3rem; }
+    .plan__features li::before { content: "✓ "; font-weight: 700; }
+    .plan .btn { margin-top: auto; }
+
+    /* CTA */
+    .cta__inner { text-align: center; display: grid; justify-items: center; gap: .5rem; }
+    .cta__title { font-size: clamp(2rem, 5vw, 3.25rem); max-width: 18ch; }
+
+    /* Footer */
+    .footer { padding-block: 2.5rem; font-size: .95rem; }
+    .footer__inner { display: grid; gap: 1rem; }
+    .footer__top { display: flex; flex-wrap: wrap; gap: 1rem 2rem; justify-content: space-between; align-items: center; }
+    .footer__logo { font-family: var(--font-display); font-size: 1.25rem; }
+    .footer__links { display: flex; gap: 1.25rem; flex-wrap: wrap; }
+    .footer__note, .footer__credits { margin: 0; color: var(--color-muted); }
+    .footer__credits { font-size: .85rem; }
+  </style>
+
+  <!-- STYLE: everything specific to this design style goes here. -->
+  <style id="style">
+    /* Art Deco: navy lacquer, gold lines, stepped-corner frames (clip-path), sunburst headers, strict symmetry.
+       Textures: glamorous (hero), overlappingDiamonds (stats), conic sunburst from spec. */
+    :root { --step: polygon(12px 0,calc(100% - 12px) 0,calc(100% - 12px) 12px,100% 12px,100% calc(100% - 12px),calc(100% - 12px) calc(100% - 12px),calc(100% - 12px) 100%,12px 100%,12px calc(100% - 12px),0 calc(100% - 12px),0 12px,12px 12px);
+            --gold-line: 1.5px solid var(--color-primary); --ink-dark:#0C1724; }
+    body { font-weight: 400; letter-spacing: .02em; }
+    h1,h2,h3 { font-weight: 400; text-align: center; letter-spacing: .08em; text-transform: uppercase; }
+    .eyebrow { text-align: center; color: var(--color-accent); letter-spacing: .3em; font-weight: 600; font-size: .8rem; }
+    .hero__sub, .plan__desc, .footer__note, .footer__credits { color: var(--color-muted); }
+
+    .btn { font-family: var(--font-body); font-weight: 600; letter-spacing: .18em; text-transform: uppercase; font-size: .85rem; border: var(--gold-line); border-radius: 0;
+           background: transparent; color: var(--color-accent); outline: 1px solid var(--color-primary); outline-offset: 3px; transition: background-color .15s, color .15s; }
+    .btn--primary { background: var(--color-primary); color: var(--ink-dark); }
+    .btn:hover { background: var(--color-accent); color: var(--ink-dark); }
+    .btn:focus-visible, a:focus-visible { outline: 3px solid var(--color-ink); outline-offset: 4px; }
+
+    .nav { background: var(--color-bg); border-bottom: var(--gold-line); }
+    .nav__logo { color: var(--color-primary); font-size: 2rem; letter-spacing: .25em; text-transform: uppercase; }
+    .nav__links { letter-spacing: .15em; text-transform: uppercase; font-size: .85rem; }
+
+    /* Hero: sunburst rising from the bottom centre over glamorous pattern */
+    .hero { background-color: var(--color-bg); background-image: repeating-conic-gradient(from 0deg at 50% 100%,#C9A24A22 0 4deg,transparent 4deg 8deg);
+            border-bottom: var(--gold-line); overflow: hidden; }
+    .hero:has(.fx--on) { background-image: none; }
+    .fx { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+    .fx canvas { width: 100% !important; height: 100% !important; }
+    .hero__inner { position: relative; z-index: 1; }
+    .hero::after { content: ""; position: absolute; inset: auto 0 0 0; height: 6px; background: repeating-linear-gradient(90deg,var(--color-primary) 0 24px,transparent 24px 32px); }
+    .hero__inner { grid-template-columns: 1fr !important; justify-items: center; text-align: center; }
+    .hero__copy { display: grid; justify-items: center; }
+    .hero__title { max-width: 16ch; font-size: clamp(2.3rem, 7vw, 4.6rem); color: var(--color-accent); text-wrap: balance; }
+    .hero__sub { margin-inline: auto; color: var(--color-ink); }
+    .btn-row { justify-content: center; }
+    .hero__visual { min-height: 0; padding-top: 5.5rem; padding-bottom: 1rem; }
+    .fan { position: absolute; top: -1rem; left: 50%; width: 15rem; transform: translateX(-50%); }
+
+    /* Stepped frames: gold layer + inset lacquer layer, same clip-path */
+    .note, .card, .plan, .stat { position: relative; isolation: isolate; background: var(--color-primary); border: 0; border-radius: 0; clip-path: var(--step); box-shadow: none; }
+    .note::before, .card::before, .plan::before, .stat::before { content: ""; position: absolute; inset: 1.5px; z-index: -1; background: var(--color-surface); clip-path: var(--step); }
+    .note { padding: 0; }
+    .note__bar { display: flex; justify-content: space-between; align-items: center; padding: .6rem 1.6rem; border-bottom: var(--gold-line); color: var(--color-primary); letter-spacing: .3em; font-size: .85rem; }
+    .note__dots { display: flex; gap: .3rem; } .note__dots i { width: .5rem; height: .5rem; transform: rotate(45deg); background: var(--color-primary); }
+    .note__body { padding: 1rem 1.6rem 1.5rem; }
+    .note__title { text-align: center; font-size: 1.5rem; letter-spacing: .1em; color: var(--color-accent); text-transform: uppercase; }
+    .note__lines li { border-bottom: 1px solid #C9A24A66; }
+    .note__tags { justify-content: center; }
+    .tag { border: var(--gold-line); border-radius: 0; color: var(--color-accent); letter-spacing: .1em; }
+
+    .section__title { margin-inline: auto; text-align: center; max-width: 24ch; font-size: clamp(1.6rem, 4vw, 2.6rem); color: var(--color-accent); }
+    .section__title::after { content: ""; display: block; width: 9rem; height: 9px; margin: .8rem auto 0; border-block: 1px solid var(--color-primary);
+       background: linear-gradient(var(--color-primary),var(--color-primary)) center / 100% 1px no-repeat; }
+    .features__grid, .steps__list, .pricing__grid { margin-inline: auto; }
+    .card { padding: 2.2rem 1.8rem; text-align: center; }
+    .card__icon { display: none; }
+    .card__title { color: var(--color-accent); font-size: 1.45rem; letter-spacing: .1em; }
+    .card__title::before { content: ""; display: block; width: 1.1rem; height: 1.1rem; margin: 0 auto .8rem; transform: rotate(45deg); border: var(--gold-line); }
+    .card__body { margin: 0; }
+
+    .steps { border-block: var(--gold-line); background: var(--color-surface); }
+    .step { text-align: center; }
+    .step__num { color: var(--color-primary); font-size: 3rem; }
+    .step__title { color: var(--color-accent); letter-spacing: .12em; }
+
+    .stats { background-color: var(--color-bg); background-image: url('../../assets/textures/hero-patterns/17-art-deco/overlappingDiamonds.svg'); border-bottom: var(--gold-line); padding-block: 3rem; }
+    .stat { padding: 1.5rem 1rem; }
+    .stat__num { color: var(--color-primary); }
+    .stat__label { text-transform: uppercase; letter-spacing: .15em; font-size: .8rem; }
+
+    .pricing__grid { justify-content: center; }
+    .plan { padding: 2.2rem 2rem; text-align: center; align-items: center; }
+    .plan--featured::before { background: #1b3a45; }
+    .plan__badge { background: var(--color-primary); color: var(--ink-dark); border: 0; border-radius: 0; letter-spacing: .2em; text-transform: uppercase; align-self: center; }
+    .plan__name { color: var(--color-accent); text-transform: uppercase; letter-spacing: .15em; }
+    .plan__price { color: var(--color-primary); }
+    .plan__features li::before { content: "\25C6  "; color: var(--color-primary); font-size: .7em; }
+    .plan__features li { border-bottom: 1px solid #C9A24A33; }
+    .plan .btn { width: 100%; }
+
+    .cta { background: repeating-conic-gradient(from 0deg at 50% 100%,#C9A24A22 0 4deg,transparent 4deg 8deg) var(--color-secondary); border-block: var(--gold-line); }
+    .cta { position: relative; overflow: hidden; }
+    .cta::before { content: ""; position: absolute; inset: 0; background: url('../../assets/textures/photo/marble_01.jpg') center/cover; opacity: .1; mix-blend-mode: soft-light; pointer-events: none; }
+    .cta__inner { position: relative; }
+    .cta__title { color: var(--color-ink); text-transform: uppercase; }
+    .cta__sub { color: var(--color-ink); }
+    .cta .btn--primary { background: var(--color-primary); }
+
+    .footer { background: var(--color-bg); border-top: var(--gold-line); text-align: center; }
+    .footer__top { flex-direction: column; justify-content: center; }
+    .footer__logo { color: var(--color-primary); letter-spacing: .3em; text-transform: uppercase; font-size: 1.6rem; }
+    .footer__links { justify-content: center; letter-spacing: .1em; text-transform: uppercase; font-size: .85rem; }
+    .hero__copy { background: color-mix(in srgb, var(--color-bg) 90%, transparent); padding: 1.5rem clamp(1rem,4vw,3rem) 2rem; border: 1px solid #C9A24A66; }
+
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="container nav__inner">
+      <a class="nav__logo" href="#top" aria-label="Lumen home">Lumen</a>
+      <nav aria-label="Primary">
+        <ul class="nav__links">
+          <li><a href="#features">Features</a></li>
+          <li><a href="#how">How it works</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+        </ul>
+      </nav>
+      <a class="btn btn--primary nav__cta" href="#cta">Get Lumen</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero section" id="top" aria-labelledby="hero-title">
+      <div class="fx fx-rays" aria-hidden="true"></div>
+      <div class="container hero__inner">
+        <div class="hero__copy">
+          <p class="eyebrow">Notes, beautifully connected</p>
+          <h1 class="hero__title" id="hero-title">Your thoughts, finally in one place.</h1>
+          <p class="hero__sub">Lumen turns scattered notes into a calm, searchable second brain.</p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="#cta">Start writing free</a>
+            <a class="btn btn--ghost" href="#how">See how it works</a>
+          </div>
+        </div>
+        <div class="hero__visual" aria-hidden="true">
+          <svg class="fan" viewBox="0 0 200 100" aria-hidden="true"><g fill="none" stroke="#C9A24A" stroke-width="1.5"><path d="M100 100L10 100A90 90 0 0 1 190 100z"/><path d="M100 100L100 10M100 100L36 36M100 100L164 36M100 100L18 70M100 100L182 70"/><path d="M100 100m-60 0a60 60 0 0 1 120 0M100 100m-30 0a30 30 0 0 1 60 0"/></g></svg>
+          <div class="note">
+            <div class="note__bar"><span class="note__label">LUMEN</span><span class="note__dots"><i></i><i></i><i></i></span></div>
+            <div class="note__body">
+              <p class="note__title">Ideas for Saturday</p>
+              <ul class="note__lines">
+                <li>Visit the flower market</li>
+                <li>Call Grandma about the recipe</li>
+                <li>Sketch the new shelf</li>
+              </ul>
+              <div class="note__tags"><span class="tag">#weekend</span><span class="tag">#home</span></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="features section" id="features" aria-labelledby="features-title">
+      <div class="container">
+        <h2 class="section__title" id="features-title">Everything a note needs. Nothing it doesn't.</h2>
+        <div class="features__grid">
+          <article class="card">
+            <h3 class="card__title">Capture anywhere.</h3>
+            <p class="card__body">Jot it down on your phone, laptop, or watch. Lumen syncs in a heartbeat.</p>
+          </article>
+          <article class="card">
+            <h3 class="card__title">Link your thinking.</h3>
+            <p class="card__body">Type two brackets to connect any note to another and watch ideas find each other.</p>
+          </article>
+          <article class="card">
+            <h3 class="card__title">Find it instantly.</h3>
+            <p class="card__body">Search every word, tag, and handwritten scan in under a second.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="steps section" id="how" aria-labelledby="how-title">
+      <div class="container">
+        <h2 class="section__title" id="how-title">How it works</h2>
+        <ol class="steps__list">
+          <li class="step">
+            <div class="step__num" aria-hidden="true">01</div>
+            <h3 class="step__title">Write.</h3>
+            <p>Open Lumen and start typing. No folders to set up first.</p>
+          </li>
+          <li class="step">
+            <div class="step__num" aria-hidden="true">02</div>
+            <h3 class="step__title">Connect.</h3>
+            <p>Link related notes as you go, or let Lumen suggest them.</p>
+          </li>
+          <li class="step">
+            <div class="step__num" aria-hidden="true">03</div>
+            <h3 class="step__title">Recall.</h3>
+            <p>Search, browse the map, or ask for a daily digest.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="stats section" aria-label="Lumen in numbers">
+      <div class="container">
+        <ul class="stats__list">
+          <li class="stat"><span class="stat__num">2M+</span><span class="stat__label">notes written each week</span></li>
+          <li class="stat"><span class="stat__num">0.3s</span><span class="stat__label">average search time</span></li>
+          <li class="stat"><span class="stat__num">99.9%</span><span class="stat__label">sync uptime</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="pricing section" id="pricing" aria-labelledby="pricing-title">
+      <div class="container">
+        <h2 class="section__title" id="pricing-title">Simple pricing</h2>
+        <div class="pricing__grid">
+          <article class="plan">
+            <h3 class="plan__name">Free</h3>
+            <p class="plan__price">$0 <span>/ month</span></p>
+            <p class="plan__desc">For personal notes.</p>
+            <ul class="plan__features">
+              <li>Unlimited notes</li>
+              <li>2 devices</li>
+              <li>Basic search</li>
+            </ul>
+            <a class="btn btn--ghost" href="#cta">Start free</a>
+          </article>
+          <article class="plan plan--featured">
+            <p class="plan__badge">Most popular</p>
+            <h3 class="plan__name">Pro</h3>
+            <p class="plan__price">$8 <span>/ month</span></p>
+            <p class="plan__desc">For serious thinkers.</p>
+            <ul class="plan__features">
+              <li>Everything in Free</li>
+              <li>Unlimited devices</li>
+              <li>Linked-note map</li>
+              <li>Handwriting search</li>
+            </ul>
+            <a class="btn btn--primary" href="#cta">Go Pro</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta section" id="cta" aria-labelledby="cta-title">
+      <div class="container cta__inner">
+        <h2 class="cta__title" id="cta-title">Clear your head. Keep every idea.</h2>
+        <p class="cta__sub">Join Lumen today. It takes thirty seconds.</p>
+        <a class="btn btn--primary" href="#top">Get Lumen free</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__top">
+        <span class="footer__logo">Lumen</span>
+        <ul class="footer__links">
+          <li><a href="#">Privacy</a></li>
+          <li><a href="#">Terms</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+      <p class="footer__note">© 2026 Lumen. A fictional product made for a design-style preview.</p>
+      <p class="footer__credits">Sunburst by Paper Shaders GodRays (Apache-2.0, with React, MIT). overlappingDiamonds from Hero Patterns by Steve Schoger (CC BY 4.0). Marble from Poly Haven (CC0).</p>
+    </div>
+  </footer>
+  <script type="module">
+    // Paper Shaders GodRays: gold sunburst rising behind the hero. The CSS conic sunburst stays as the fallback.
+    const t = (n) => getComputedStyle(document.documentElement).getPropertyValue('--color-' + n).trim();
+    try {
+      const [{ createElement: h }, { createRoot }, P] = await Promise.all([
+        import('https://esm.sh/react@19.2.0'),
+        import('https://esm.sh/react-dom@19.2.0/client'),
+        import('https://esm.sh/@paper-design/shaders-react@0.0.82?deps=react@19.2.0,react-dom@19.2.0'),
+      ]);
+      document.querySelectorAll('.fx-rays').forEach((el) => {
+        createRoot(el).render(h(P.GodRays, { speed: 0, style: { position: 'absolute', inset: 0 },
+          colorBack: t('bg'), colors: [t('primary'), t('accent')], colorBloom: t('accent'), offsetY: 0.8, density: 0.25 }));
+        el.classList.add('fx--on');
+      });
+      document.documentElement.dataset.gen = 'ok';
+    } catch (e) { document.documentElement.dataset.gen = 'fallback'; }
+  </script>
+</body>
+</html>

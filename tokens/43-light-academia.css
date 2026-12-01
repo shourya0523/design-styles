@@ -1,0 +1,23 @@
+/* Light Academia — design tokens */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,700;1,400&family=EB+Garamond:ital,wght@0,400;0,700;1,400&display=swap');
+:root{
+  --color-bg: #FAF6ED;
+  --color-surface: #FFFFFF;
+  --color-ink: #503A2D;
+  --color-muted: #8F7E6D;
+  --color-primary: #B08D57;
+  --color-secondary: #9DB0C2;
+  --color-accent: #C98E7A;
+  --color-line: #E0DAD0;
+  --font-display: 'Cormorant Garamond', serif;
+  --font-body: 'EB Garamond', system-ui, sans-serif;
+  --radius-sm: 0px;
+  --radius-md: 4px;
+  --radius-lg: 999px;
+  --border: 1px solid var(--color-line);  /* 1px solid #E0DAD0; arch frames */
+  --shadow: 0 2px 8px rgba(80,58,45,.08);  /* 0 2px 8px rgba(80,58,45,.08) */
+}
+body{background:var(--color-bg);color:var(--color-ink);font-family:var(--font-body)}
+h1,h2,h3{font-family:var(--font-display)}
+/* signature snippet */
+.fresco{border-radius:999px 999px 0 0;overflow:hidden;border:1px solid #E0DAD0}

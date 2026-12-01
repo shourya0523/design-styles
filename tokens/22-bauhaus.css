@@ -1,0 +1,23 @@
+/* Bauhaus — design tokens */
+@import url('https://fonts.googleapis.com/css2?family=Jost&display=swap');
+:root{
+  --color-bg: #F0E8DB;
+  --color-surface: #FCF2E7;
+  --color-ink: #12212F;
+  --color-muted: #6B6B6B;
+  --color-primary: #D4372C;
+  --color-secondary: #2E5EAA;
+  --color-accent: #F2B52A;
+  --color-line: #12212F;
+  --font-display: 'Jost', serif;
+  --font-body: 'Jost', system-ui, sans-serif;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 999px;
+  --border: none;  /* none; color blocks define edges */
+  --shadow: none;  /* none */
+}
+body{background:var(--color-bg);color:var(--color-ink);font-family:var(--font-body)}
+h1,h2,h3{font-family:var(--font-display)}
+/* signature snippet */
+.shapes{background:radial-gradient(circle at 70% 30%,#D4372C 0 18%,transparent 18.5%),linear-gradient(135deg,transparent 60%,#2E5EAA 60%),#F0E8DB}

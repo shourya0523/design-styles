@@ -1,0 +1,24 @@
+/* Brutalism — design tokens */
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono&display=swap');
+:root{
+  --color-bg: #ECE9E6;
+  --color-surface: #FFFFFF;
+  --color-ink: #000000;
+  --color-muted: #6B6A85;
+  --color-primary: #F2708A;
+  --color-secondary: #C8102E;
+  --color-accent: #0000EE;
+  --color-line: #000000;
+  --font-display: 'Archivo Black', serif;
+  --font-body: 'IBM Plex Mono', system-ui, sans-serif;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --border: 2px solid var(--color-line);  /* 2px solid black; visible table borders */
+  --shadow: none;  /* none */
+}
+body{background:var(--color-bg);color:var(--color-ink);font-family:var(--font-body)}
+h1,h2,h3{font-family:var(--font-display)}
+/* signature snippet */
+*{border-radius:0!important}a{color:#0000EE;text-decoration:underline}
+h1{font:900 clamp(64px,16vw,220px)/.8 'Archivo Black';margin:0;overflow:hidden}

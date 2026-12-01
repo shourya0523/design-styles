@@ -1,0 +1,24 @@
+/* Steampunk — design tokens */
+@import url('https://fonts.googleapis.com/css2?family=Rye&family=IM+Fell+English&display=swap');
+:root{
+  --color-bg: #EAE2C5;
+  --color-surface: #D0C9A9;
+  --color-ink: #1E1612;
+  --color-muted: #695345;
+  --color-primary: #B87333;
+  --color-secondary: #513836;
+  --color-accent: #C9A24A;
+  --color-line: #8B7862;
+  --font-display: 'Rye', serif;
+  --font-body: 'IM Fell English', system-ui, sans-serif;
+  --radius-sm: 0px;
+  --radius-md: 4px;
+  --radius-lg: 8px;
+  --border: none;  /* riveted metal borders (dots along edges) */
+  --shadow: inset 0 0 0 2px #513836, 0 4px 10px rgba(0,0,0,.4);  /* inset 0 0 0 2px #513836, 0 4px 10px rgba(0,0,0,.4) */
+}
+body{background:var(--color-bg);color:var(--color-ink);font-family:var(--font-body)}
+h1,h2,h3{font-family:var(--font-display)}
+/* signature snippet */
+.brass{background:linear-gradient(180deg,#E0B26A,#B87333 50%,#7A4A22)}
+.rivets{background-image:radial-gradient(circle,#7A4A22 2px,transparent 2.5px);background-size:16px 16px;background-repeat:repeat-x}

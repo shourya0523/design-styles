@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lumen · Farmhouse / Cottagecore preview</title>
+  <meta name="description" content="Lumen landing page rendered in the Farmhouse / Cottagecore design style.">
+    <link rel="stylesheet" href="../../tokens/15-farmhouse-cottagecore.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Lora:ital,wght@0,400;0,500;0,700;1,400&display=swap">
+
+  <!-- BASE LAYOUT: identical on every page. Override it in the STYLE block below rather than editing it. -->
+  <style id="base">
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    body { margin: 0; line-height: 1.6; font-size: 1.0625rem; overflow-x: hidden; }
+    img, svg { max-width: 100%; display: block; }
+    h1, h2, h3 { line-height: 1.1; margin: 0 0 .5em; overflow-wrap: break-word; }
+    p { margin: 0 0 1em; }
+    ul, ol { margin: 0; padding: 0; list-style: none; }
+    a { color: inherit; }
+
+    .skip { position: absolute; left: -9999px; }
+    .skip:focus { left: 1rem; top: 1rem; z-index: 10; padding: .5rem 1rem; background: var(--color-surface); color: var(--color-ink); }
+
+    .container { width: min(100% - 2.5rem, 72rem); margin-inline: auto; }
+    .section { padding-block: clamp(3.5rem, 8vw, 6.5rem); position: relative; }
+    .section__title { font-size: clamp(1.75rem, 4.5vw, 2.75rem); max-width: 22ch; }
+    .eyebrow { font-size: .875rem; letter-spacing: .08em; text-transform: uppercase; color: var(--color-muted); margin-bottom: .75rem; }
+
+    /* Buttons */
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: .5em;
+           min-height: 2.75rem; padding: .7em 1.4em; font: inherit; font-weight: 700; line-height: 1.2;
+           text-decoration: none; cursor: pointer; border: var(--border); border-radius: var(--radius-md);
+           background: var(--color-surface); color: var(--color-ink); }
+    .btn--primary { background: var(--color-primary); }
+    .btn--ghost { background: transparent; }
+    .btn:focus-visible, a:focus-visible { outline: 3px solid var(--color-ink); outline-offset: 3px; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: .75rem; }
+
+    /* Nav */
+    .nav { padding-block: 1rem; position: relative; z-index: 2; }
+    .nav__inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+    .nav__logo { font-family: var(--font-display); font-size: 1.5rem; text-decoration: none; }
+    .nav__links { display: flex; gap: 1.5rem; }
+    .nav__links a { text-decoration: none; }
+    @media (max-width: 640px) { .nav__links { display: none; } }
+
+    /* Hero */
+    .hero__inner { display: grid; gap: 2.5rem; align-items: center; }
+    @media (min-width: 860px) { .hero__inner { grid-template-columns: 1.1fr .9fr; } }
+    .hero__title { font-size: clamp(2.4rem, 7vw, 4.5rem); max-width: 14ch; }
+    .hero__sub { font-size: 1.2rem; max-width: 38ch; color: var(--color-muted); }
+    .hero__visual { position: relative; min-height: 18rem; display: grid; place-items: center; }
+    .note { width: min(100%, 22rem); padding: 1.25rem 1.5rem; background: var(--color-surface); color: var(--color-ink);
+            border: var(--border); border-radius: var(--radius-md); box-shadow: var(--shadow); }
+    .note__title { font-family: var(--font-display); font-size: 1.25rem; margin-bottom: .75rem; }
+    .note__lines li { padding-block: .35rem; border-bottom: var(--border); }
+    .note__lines li:last-child { border-bottom: 0; }
+    .note__tags { display: flex; gap: .5rem; margin-top: 1rem; flex-wrap: wrap; }
+    .tag { font-size: .85rem; padding: .2em .7em; border: var(--border); border-radius: var(--radius-lg); }
+
+    /* Features */
+    .features__grid { display: grid; gap: 1.5rem; margin-top: 2.5rem; }
+    @media (min-width: 760px) { .features__grid { grid-template-columns: repeat(3, 1fr); } }
+    .card { padding: 1.75rem; background: var(--color-surface); color: var(--color-ink);
+            border: var(--border); border-radius: var(--radius-md); }
+    .card__title { font-size: 1.35rem; }
+    .card__icon { width: 2.5rem; height: 2.5rem; margin-bottom: 1rem; }
+
+    /* Steps */
+    .steps__list { display: grid; gap: 1.5rem; margin-top: 2.5rem; counter-reset: step; }
+    @media (min-width: 760px) { .steps__list { grid-template-columns: repeat(3, 1fr); } }
+    .step { counter-increment: step; }
+    .step__num { font-family: var(--font-display); font-size: 2.5rem; line-height: 1; margin-bottom: .75rem; }
+    .step__title { font-size: 1.25rem; }
+
+    /* Stats */
+    .stats__list { display: grid; gap: 1.5rem; text-align: center; }
+    @media (min-width: 640px) { .stats__list { grid-template-columns: repeat(3, 1fr); } }
+    .stat__num { display: block; font-family: var(--font-display); font-size: clamp(2.5rem, 6vw, 3.75rem); line-height: 1.1; }
+    .stat__label { display: block; }
+
+    /* Pricing */
+    .pricing__grid { display: grid; gap: 1.5rem; margin-top: 2.5rem; max-width: 52rem; }
+    @media (min-width: 700px) { .pricing__grid { grid-template-columns: 1fr 1fr; } }
+    .plan { display: flex; flex-direction: column; gap: 1rem; padding: 2rem; background: var(--color-surface); color: var(--color-ink);
+            border: var(--border); border-radius: var(--radius-md); position: relative; }
+    .plan__badge { align-self: flex-start; font-size: .8rem; font-weight: 700; padding: .2em .8em;
+                   border: var(--border); border-radius: var(--radius-lg); background: var(--color-accent); color: var(--color-ink); }
+    .plan__name { font-size: 1.5rem; margin: 0; }
+    .plan__price { font-family: var(--font-display); font-size: 2.75rem; line-height: 1; margin: 0; }
+    .plan__price span { font-family: var(--font-body); font-size: 1rem; }
+    .plan__desc { margin: 0; color: var(--color-muted); }
+    .plan__features li { padding-block: .3rem; }
+    .plan__features li::before { content: "✓ "; font-weight: 700; }
+    .plan .btn { margin-top: auto; }
+
+    /* CTA */
+    .cta__inner { text-align: center; display: grid; justify-items: center; gap: .5rem; }
+    .cta__title { font-size: clamp(2rem, 5vw, 3.25rem); max-width: 18ch; }
+
+    /* Footer */
+    .footer { padding-block: 2.5rem; font-size: .95rem; }
+    .footer__inner { display: grid; gap: 1rem; }
+    .footer__top { display: flex; flex-wrap: wrap; gap: 1rem 2rem; justify-content: space-between; align-items: center; }
+    .footer__logo { font-family: var(--font-display); font-size: 1.25rem; }
+    .footer__links { display: flex; gap: 1.25rem; flex-wrap: wrap; }
+    .footer__note, .footer__credits { margin: 0; color: var(--color-muted); }
+    .footer__credits { font-size: .85rem; }
+  </style>
+
+  <!-- STYLE: everything specific to this design style goes here. -->
+  <style id="style">
+    /* Farmhouse / Cottagecore: gingham bands, recipe-card cards, storybook serif on aged paper.
+       Textures: Paper Shaders PaperTexture (recipe-card paper on the note and plans), own gingham (token colours), wood_planks_grey table (stats). */
+    :root { --green-deep:#4F5E4C; --ink-soft:#6B5237; --rust-deep:#9A4E26;
+            --gingham-fill: linear-gradient(90deg,color-mix(in srgb,var(--color-secondary) 40%,transparent) 50%,transparent 0),linear-gradient(color-mix(in srgb,var(--color-secondary) 40%,transparent) 50%,transparent 0); }
+    .fx { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; border-radius: inherit; }
+    .note__body, .plan { position: relative; isolation: isolate; }
+    .note__body > :not(.fx), .plan > :not(.fx) { position: relative; z-index: 1; }
+    body { background: var(--color-bg); color: var(--color-ink); }
+    h1,h2,h3 { font-weight: 400; letter-spacing: .005em; }
+    .eyebrow, .hero__sub, .plan__desc, .footer__note, .footer__credits { color: var(--ink-soft); }
+    .eyebrow { font-family: var(--font-display); font-style: italic; text-transform: none; letter-spacing: .02em; font-size: 1.15rem; }
+
+    .gingham { background: var(--gingham-fill); background-size: 20px 20px; background-color: var(--color-surface); }
+
+    .btn { font-family: var(--font-body); font-weight: 700; border: 1.5px solid var(--color-muted); box-shadow: var(--shadow); border-radius: var(--radius-md); transition: background-color .15s; }
+    .btn--primary { background: var(--green-deep); color: var(--color-surface); border-color: var(--green-deep); }
+    .btn--primary:hover { background: #3f4c3d; }
+    .btn--ghost { background: var(--color-surface); }
+    .btn--ghost:hover { background: var(--color-accent); }
+    .btn:focus-visible, a:focus-visible { outline: 3px solid var(--rust-deep); outline-offset: 3px; }
+
+    /* Nav: gingham ribbon along the top edge */
+    .nav { background: var(--color-surface); border-bottom: var(--border); position: relative; padding-top: 1.5rem; }
+    .nav::before { content: ""; position: absolute; inset: 0 0 auto 0; height: .9rem; background: var(--gingham-fill) var(--color-surface); background-size: 20px 20px; border-bottom: var(--border); }
+    .nav__logo { font-size: 1.9rem; color: var(--color-ink); }
+    .nav__links a:hover { text-decoration: underline wavy var(--color-secondary); text-underline-offset: 6px; }
+
+    /* Hero */
+    .hero { background-color: var(--color-bg); overflow: hidden; }
+    .hero__title { font-size: clamp(2.5rem, 7vw, 4.6rem); color: var(--color-ink); text-wrap: balance; }
+    .hero__title::after { content: ""; display: block; width: 8rem; height: .9rem; margin-top: .6rem;
+       background: radial-gradient(circle at .45rem .45rem, var(--color-secondary) .28rem, transparent .3rem) 0 0 / 1.6rem .9rem repeat-x; }
+    .hero__sub { font-style: italic; }
+
+    .hero__visual { min-height: 24rem; }
+    .flora { position: absolute; width: 5.5rem; bottom: 1rem; z-index: 0; }
+    .flora--a { left: 0; } .flora--b { right: 0; }
+    .note { position: relative; z-index: 1; padding: 0; border: 1.5px solid var(--color-muted); border-radius: var(--radius-md);
+            box-shadow: 0 2px 0 rgba(58,62,47,.15), 0 0 0 6px var(--color-surface), 0 0 0 7.5px var(--color-muted); transform: rotate(-1.5deg); overflow: hidden; }
+    .note__bar { height: 2.3rem; display: flex; align-items: center; justify-content: center; border-bottom: 1.5px solid var(--color-muted); }
+    .note__label { font-family: var(--font-display); font-style: italic; background: var(--color-surface); padding: .1rem .8rem; color: var(--ink-soft); font-size: .95rem; }
+    .note__body { padding: 1.1rem 1.4rem 1.3rem; background: var(--color-surface); }
+    .note__title { font-size: 1.5rem; color: var(--rust-deep); }
+    .note__lines li { border-bottom: 1.5px dashed var(--color-line); }
+    .tag { font-family: var(--font-display); font-style: italic; background: var(--color-accent); border-color: var(--color-muted); }
+
+    /* Features: recipe cards with a stitched inner border */
+    .features { background: var(--color-surface); border-block: var(--border); }
+    .card { position: relative; border: 1.5px solid var(--color-muted); box-shadow: var(--shadow); background: var(--color-bg); padding: 2rem 1.75rem; }
+    .card::before { content: ""; position: absolute; inset: 6px; border: 1.5px dashed var(--color-line); border-radius: 4px; pointer-events: none; }
+    .card__title { color: var(--rust-deep); font-size: 1.5rem; }
+    .card__title::before { content: "❀ "; color: var(--color-secondary); }
+    .card__body { margin: 0; }
+    .card:nth-child(2) { transform: rotate(.6deg); } .card:nth-child(1) { transform: rotate(-.5deg); }
+
+    /* Steps */
+    .step__num { color: var(--color-secondary); font-style: italic; }
+    .step { border-top: 3px double var(--color-line); padding-top: 1rem; }
+    .step__title { color: var(--green-deep); font-size: 1.5rem; }
+
+    /* Stats: wood-floor parquet band */
+    .stats { background-color: var(--color-accent); isolation: isolate; border-block: var(--border); padding-block: 3rem; }
+    .stats::before { content: ""; position: absolute; inset: 0; z-index: -1; background: url('../../assets/textures/photo/wood_planks_grey.jpg') center / 38rem auto; opacity: .15; mix-blend-mode: multiply; pointer-events: none; }
+    .stat { background: var(--color-surface); border: 1.5px solid var(--color-muted); border-radius: var(--radius-lg); padding: 1.25rem 1rem; box-shadow: var(--shadow); }
+    .stat__num { color: var(--rust-deep); }
+
+    /* Pricing */
+    .plan { border: 1.5px solid var(--color-muted); box-shadow: var(--shadow); }
+    .plan--featured { background: var(--color-bg); outline: 1.5px dashed var(--color-line); outline-offset: -8px; }
+    .plan__badge { background: var(--color-accent); border-color: var(--color-muted); font-family: var(--font-display); font-style: italic; font-weight: 400; font-size: .95rem; }
+    .plan__price { color: var(--rust-deep); }
+    .plan__features li::before { content: "❦ "; color: var(--color-secondary); font-weight: 400; }
+
+    /* CTA: gingham tablecloth */
+    .cta { position: relative; background: var(--gingham-fill) var(--color-bg); background-size: 24px 24px; border-top: var(--border); }
+    .cta__inner { background: var(--color-surface); border: 1.5px solid var(--color-muted); border-radius: var(--radius-lg); padding: clamp(2rem, 5vw, 3.5rem) 1.5rem;
+                  box-shadow: 0 0 0 6px var(--color-bg), 0 0 0 7.5px var(--color-muted); position: relative; overflow: hidden; }
+    .cta__inner > * { position: relative; }
+    .cta__sub { color: var(--ink-soft); }
+
+    .footer { background: var(--color-surface); border-top: var(--border); }
+    .footer__logo { font-size: 1.5rem; }
+
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="container nav__inner">
+      <a class="nav__logo" href="#top" aria-label="Lumen home">Lumen</a>
+      <nav aria-label="Primary">
+        <ul class="nav__links">
+          <li><a href="#features">Features</a></li>
+          <li><a href="#how">How it works</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+        </ul>
+      </nav>
+      <a class="btn btn--primary nav__cta" href="#cta">Get Lumen</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero section" id="top" aria-labelledby="hero-title">
+      <div class="container hero__inner">
+        <div class="hero__copy">
+          <p class="eyebrow">Notes, beautifully connected</p>
+          <h1 class="hero__title" id="hero-title">Your thoughts, finally in one place.</h1>
+          <p class="hero__sub">Lumen turns scattered notes into a calm, searchable second brain.</p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="#cta">Start writing free</a>
+            <a class="btn btn--ghost" href="#how">See how it works</a>
+          </div>
+        </div>
+        <div class="hero__visual" aria-hidden="true">
+          <svg class="flora flora--a" viewBox="0 0 120 160" aria-hidden="true"><path d="M60 158C58 120 66 90 52 40" fill="none" stroke="#7C897A" stroke-width="3"/><path d="M56 110c-22-4-30-18-30-30 18 2 28 12 30 30zM62 84c20-6 28-20 28-32-18 4-26 16-28 32z" fill="#7C897A"/><circle cx="52" cy="34" r="9" fill="#C9784A"/><circle cx="40" cy="44" r="8" fill="#E0BE89"/><circle cx="64" cy="44" r="8" fill="#E0BE89"/><circle cx="52" cy="50" r="8" fill="#C9784A"/><circle cx="52" cy="42" r="4" fill="#FFF9EC"/></svg>
+          <svg class="flora flora--b" viewBox="0 0 120 160" aria-hidden="true"><path d="M60 158C62 120 54 90 70 40" fill="none" stroke="#7C897A" stroke-width="3"/><path d="M64 112c22-4 30-18 30-30-18 2-28 12-30 30zM58 86c-20-6-28-20-28-32 18 4 26 16 28 32z" fill="#7C897A"/><circle cx="70" cy="34" r="9" fill="#E0BE89"/><circle cx="58" cy="44" r="8" fill="#C9784A"/><circle cx="82" cy="44" r="8" fill="#C9784A"/><circle cx="70" cy="50" r="8" fill="#E0BE89"/><circle cx="70" cy="42" r="4" fill="#FFF9EC"/></svg>
+          <div class="note">
+            <div class="note__bar gingham"><span class="note__label">recipe card no. 7</span></div>
+            <div class="note__body">
+              <div class="fx fx-card"></div>
+              <p class="note__title">Ideas for Saturday</p>
+              <ul class="note__lines">
+                <li>Visit the flower market</li>
+                <li>Call Grandma about the recipe</li>
+                <li>Sketch the new shelf</li>
+              </ul>
+              <div class="note__tags"><span class="tag">#weekend</span><span class="tag">#home</span></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="features section" id="features" aria-labelledby="features-title">
+      <div class="container">
+        <h2 class="section__title" id="features-title">Everything a note needs. Nothing it doesn't.</h2>
+        <div class="features__grid">
+          <article class="card">
+            <h3 class="card__title">Capture anywhere.</h3>
+            <p class="card__body">Jot it down on your phone, laptop, or watch. Lumen syncs in a heartbeat.</p>
+          </article>
+          <article class="card">
+            <h3 class="card__title">Link your thinking.</h3>
+            <p class="card__body">Type two brackets to connect any note to another and watch ideas find each other.</p>
+          </article>
+          <article class="card">
+            <h3 class="card__title">Find it instantly.</h3>
+            <p class="card__body">Search every word, tag, and handwritten scan in under a second.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="steps section" id="how" aria-labelledby="how-title">
+      <div class="container">
+        <h2 class="section__title" id="how-title">How it works</h2>
+        <ol class="steps__list">
+          <li class="step">
+            <div class="step__num" aria-hidden="true">01</div>
+            <h3 class="step__title">Write.</h3>
+            <p>Open Lumen and start typing. No folders to set up first.</p>
+          </li>
+          <li class="step">
+            <div class="step__num" aria-hidden="true">02</div>
+            <h3 class="step__title">Connect.</h3>
+            <p>Link related notes as you go, or let Lumen suggest them.</p>
+          </li>
+          <li class="step">
+            <div class="step__num" aria-hidden="true">03</div>
+            <h3 class="step__title">Recall.</h3>
+            <p>Search, browse the map, or ask for a daily digest.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="stats section" aria-label="Lumen in numbers">
+      <div class="container">
+        <ul class="stats__list">
+          <li class="stat"><span class="stat__num">2M+</span><span class="stat__label">notes written each week</span></li>
+          <li class="stat"><span class="stat__num">0.3s</span><span class="stat__label">average search time</span></li>
+          <li class="stat"><span class="stat__num">99.9%</span><span class="stat__label">sync uptime</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="pricing section" id="pricing" aria-labelledby="pricing-title">
+      <div class="container">
+        <h2 class="section__title" id="pricing-title">Simple pricing</h2>
+        <div class="pricing__grid">
+          <article class="plan">
+            <div class="fx fx-card" aria-hidden="true"></div>
+            <h3 class="plan__name">Free</h3>
+            <p class="plan__price">$0 <span>/ month</span></p>
+            <p class="plan__desc">For personal notes.</p>
+            <ul class="plan__features">
+              <li>Unlimited notes</li>
+              <li>2 devices</li>
+              <li>Basic search</li>
+            </ul>
+            <a class="btn btn--ghost" href="#cta">Start free</a>
+          </article>
+          <article class="plan plan--featured">
+            <div class="fx fx-card" aria-hidden="true"></div>
+            <p class="plan__badge">Most popular</p>
+            <h3 class="plan__name">Pro</h3>
+            <p class="plan__price">$8 <span>/ month</span></p>
+            <p class="plan__desc">For serious thinkers.</p>
+            <ul class="plan__features">
+              <li>Everything in Free</li>
+              <li>Unlimited devices</li>
+              <li>Linked-note map</li>
+              <li>Handwriting search</li>
+            </ul>
+            <a class="btn btn--primary" href="#cta">Go Pro</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta section" id="cta" aria-labelledby="cta-title">
+      <div class="container cta__inner">
+        <h2 class="cta__title" id="cta-title">Clear your head. Keep every idea.</h2>
+        <p class="cta__sub">Join Lumen today. It takes thirty seconds.</p>
+        <a class="btn btn--primary" href="#top">Get Lumen free</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__top">
+        <span class="footer__logo">Lumen</span>
+        <ul class="footer__links">
+          <li><a href="#">Privacy</a></li>
+          <li><a href="#">Terms</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+      <p class="footer__note">© 2026 Lumen. A fictional product made for a design-style preview.</p>
+      <p class="footer__credits">Recipe-card paper: Paper Shaders PaperTexture (Apache-2.0) with React (MIT). Table: wood planks from Poly Haven (CC0). Gingham: drawn in CSS from the palette.</p>
+    </div>
+  </footer>
+  <script type="module">
+    const t = (n) => getComputedStyle(document.documentElement).getPropertyValue('--color-' + n).trim();
+    try {
+      const [{ createElement: h }, { createRoot }, P] = await Promise.all([
+        import('https://esm.sh/react@19.2.0'),
+        import('https://esm.sh/react-dom@19.2.0/client'),
+        import('https://esm.sh/@paper-design/shaders-react@0.0.82?deps=react@19.2.0,react-dom@19.2.0'),
+      ]);
+      document.querySelectorAll('.fx-card').forEach((el, i) => {
+        createRoot(el).render(h(P.PaperTexture, { speed: 0, style: { position: 'absolute', inset: 0 },
+          colorBack: t('bg'), colorPaper: t('surface'), colorShadow: t('bg'), fiber: 0.6, drops: 0.2, folds: 0.25, seed: 2 + i }));
+        el.classList.add('fx--on');
+      });
+      document.documentElement.dataset.gen = 'ok';
+    } catch (e) { document.documentElement.dataset.gen = 'fallback'; }
+  </script>
+</body>
+</html>

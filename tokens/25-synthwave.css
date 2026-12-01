@@ -1,0 +1,24 @@
+/* Synthwave — design tokens */
+@import url('https://fonts.googleapis.com/css2?family=Monoton&family=Audiowide&display=swap');
+:root{
+  --color-bg: #0A041A;
+  --color-surface: #1D1A3B;
+  --color-ink: #F8E9FF;
+  --color-muted: #AB8F88;
+  --color-primary: #FF2E97;
+  --color-secondary: #00E5FF;
+  --color-accent: #FFB800;
+  --color-line: #663355;
+  --font-display: 'Monoton', serif;
+  --font-body: 'Audiowide', system-ui, sans-serif;
+  --radius-sm: 0px;
+  --radius-md: 6px;
+  --radius-lg: 12px;
+  --border: 2px solid var(--color-line);  /* 2px neon magenta/cyan */
+  --shadow: 0 0 20px #FF2E97AA;  /* 0 0 20px #FF2E97AA */
+}
+body{background:var(--color-bg);color:var(--color-ink);font-family:var(--font-body)}
+h1,h2,h3{font-family:var(--font-display)}
+/* signature snippet */
+.sun{background:linear-gradient(#FFB800,#FF2E97);-webkit-mask:repeating-linear-gradient(transparent 0 55%,#000 55% 100%) 0 0/100% 14px;border-radius:50%}
+.grid{background:linear-gradient(#FF2E97 1px,transparent 1px),linear-gradient(90deg,#FF2E97 1px,transparent 1px);background-size:40px 40px;transform:perspective(300px) rotateX(60deg)}

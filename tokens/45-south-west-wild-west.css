@@ -1,0 +1,23 @@
+/* South West / Wild West — design tokens */
+@import url('https://fonts.googleapis.com/css2?family=Rye&family=Zilla+Slab&display=swap');
+:root{
+  --color-bg: #F5F2E5;
+  --color-surface: #DDC6A0;
+  --color-ink: #261E26;
+  --color-muted: #838C68;
+  --color-primary: #C75B2B;
+  --color-secondary: #2F4F6F;
+  --color-accent: #CF9661;
+  --color-line: #6C3D34;
+  --font-display: 'Rye', serif;
+  --font-body: 'Zilla Slab', system-ui, sans-serif;
+  --radius-sm: 0px;
+  --radius-md: 4px;
+  --radius-lg: 8px;
+  --border: 2px solid var(--color-line);  /* 2px solid ink, rope-style borders */
+  --shadow: 3px 3px 0 #6C3D34;  /* 3px 3px 0 #6C3D34 */
+}
+body{background:var(--color-bg);color:var(--color-ink);font-family:var(--font-body)}
+h1,h2,h3{font-family:var(--font-display)}
+/* signature snippet */
+.sheriff{clip-path:polygon(50% 0,61% 32%,95% 32%,68% 52%,79% 86%,50% 66%,21% 86%,32% 52%,5% 32%,39% 32%)}

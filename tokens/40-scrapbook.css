@@ -1,0 +1,23 @@
+/* Scrapbook — design tokens */
+@import url('https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Patrick+Hand&display=swap');
+:root{
+  --color-bg: #EEEDEB;
+  --color-surface: #FFFFFF;
+  --color-ink: #2B2426;
+  --color-muted: #6C7C86;
+  --color-primary: #6CA0B3;
+  --color-secondary: #E8B04B;
+  --color-accent: #E8505B;
+  --color-line: #C4A88B;
+  --font-display: 'Gochi Hand', serif;
+  --font-body: 'Patrick Hand', system-ui, sans-serif;
+  --radius-sm: 0px;
+  --radius-md: 4px;
+  --radius-lg: 8px;
+  --border: none;  /* white polaroid borders */
+  --shadow: 0 4px 10px rgba(0,0,0,.18);  /* 0 4px 10px rgba(0,0,0,.18) */
+}
+body{background:var(--color-bg);color:var(--color-ink);font-family:var(--font-body)}
+h1,h2,h3{font-family:var(--font-display)}
+/* signature snippet */
+.polaroid{background:#fff;padding:10px 10px 36px;box-shadow:0 4px 10px rgba(0,0,0,.18);transform:rotate(2deg)}
