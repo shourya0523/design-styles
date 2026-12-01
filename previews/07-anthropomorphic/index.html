@@ -162,14 +162,19 @@
     .note-wrap{ grid-area:1/1; align-self:end; position:relative; z-index:1; width:min(86%,20rem); margin:7.5rem 0 3rem; }
     .note-wrap .note{ width:100%; margin:0; }
     .cast{ position:absolute; left:-12%; right:-14%; bottom:calc(100% - 3.2rem); height:9rem; z-index:-1; }
-    .cast svg{ position:absolute; bottom:0; height:auto; filter:drop-shadow(2px 0 0 var(--color-line)) drop-shadow(-2px 0 0 var(--color-line)) drop-shadow(0 -2px 0 var(--color-line)) drop-shadow(4px 4px 0 var(--color-line)); }
-    .cast svg:nth-child(1){ width:46%; left:0; transform:rotate(-7deg); transform-origin:bottom; }
-    .cast svg:nth-child(2){ width:30%; left:38%; transform:rotate(3deg); transform-origin:bottom; }
-    .cast svg:nth-child(3){ width:36%; right:0; transform:rotate(9deg) scaleX(-1); transform-origin:bottom; }
+    .cast .mate{ position:absolute; bottom:0; transform-origin:bottom; }
+    .cast .mate:nth-child(1){ width:46%; left:0; transform:rotate(-7deg); }
+    .cast .mate:nth-child(2){ width:30%; left:38%; transform:rotate(3deg); }
+    .cast .mate:nth-child(3){ width:36%; right:0; transform:rotate(9deg); }
+    .mate svg{ display:block; width:100%; height:auto; transform-origin:bottom; filter:drop-shadow(2px 0 0 var(--color-line)) drop-shadow(-2px 0 0 var(--color-line)) drop-shadow(0 -2px 0 var(--color-line)) drop-shadow(4px 4px 0 var(--color-line)); }
     .hero__visual:has(.cast--on) .guy, .hero__visual:has(.cast--on) .bubble{ display:none; }
+    /* Motion: every character bobs on its own beat; blinks, smiles and gaze come from re-rendering DiceBear (script below). */
     @media (prefers-reduced-motion:no-preference){
-      .cast--on svg:nth-child(2){ animation:peek 2.6s var(--spring) infinite alternate; }
-      @keyframes peek{ from{ transform:rotate(3deg) translateY(0); } to{ transform:rotate(-3deg) translateY(-12px); } }
+      .mate{ animation:bob 2.8s var(--spring) infinite alternate; }
+      .mate:nth-child(2){ animation-duration:2.2s; animation-delay:-.7s; }
+      .mate:nth-child(3){ animation-duration:3.1s; animation-delay:-1.4s; }
+      .cta__mascot .mate{ animation-duration:2.5s; }
+      @keyframes bob{ from{ translate:0 0; scale:1 1; } 70%{ scale:1.02 .97; } to{ translate:0 -10px; scale:.98 1.03; } }
     }
     .guy{ grid-area:1/1; width:min(100%,30rem); height:auto; align-self:start; overflow:visible; }
     .note{ grid-area:1/1; align-self:end; margin:6rem 0 3rem; position:relative; z-index:1; padding:0; width:min(78%,17.5rem); border:var(--border); border-radius:var(--radius-md); background:var(--color-surface); box-shadow:var(--sticker); transform:rotate(-1.5deg); overflow:hidden; }
@@ -211,7 +216,6 @@
     .cta{ position:relative; isolation:isolate; background:var(--color-bg); border-top:var(--border); }
     .cta__box{ position:relative; }
     .cta__mascot{ position:absolute; z-index:-1; width:clamp(5rem,12vw,8rem); left:clamp(.5rem,4vw,3rem); top:calc(clamp(5rem,12vw,8rem) * -.72); }
-    .cta__mascot svg{ width:100%; height:auto; display:block; filter:drop-shadow(2px 0 0 var(--color-line)) drop-shadow(-2px 0 0 var(--color-line)) drop-shadow(0 -2px 0 var(--color-line)) drop-shadow(4px 4px 0 var(--color-line)); }
     .cta__box{ background:var(--color-secondary); border:var(--border); border-radius:var(--radius-lg); box-shadow:6px 6px 0 var(--color-ink); padding:clamp(2rem,6vw,4rem) 1.25rem; }
     .cta .btn--primary{ background:var(--color-surface); font-size:1.1rem; }
     .footer{ background:var(--color-ink); color:var(--color-bg); }
@@ -388,15 +392,80 @@
   </footer>
   <script type="module">
     // Generated cast: DiceBear "thumbs", coloured from the style tokens. Seeds keep the characters stable.
+    // Motion comes from re-rendering with DiceBear's own options: eyes (blink), mouth (smile), faceOffsetX/Y (gaze).
     const t = (n) => getComputedStyle(document.documentElement).getPropertyValue('--color-' + n).trim().replace('#', '');
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const OPEN = 'variant5W14', CLOSED = 'variant2W14', CALM = 'variant1', HAPPY = 'variant2';
+
+    // Map the pointer's offset from a character's face (in px) to DiceBear's face offset (-15..15 units).
+    function lookOffset(dx, dy) {
+      // tanh eases out: quick response up close, gentle saturation far away.
+      // Y is lopsided (-12 up, +5 down) so the eyes never slide behind the note.
+      // Beyond ~900px the pull fades, so a cursor far down the page barely moves them.
+      const reach = 1 / (1 + Math.hypot(dx, dy) / 900);
+      const y = Math.tanh(dy / 260) * (dy < 0 ? 12 : 5);
+      return { x: Math.tanh(dx / 300) * 13 * reach, y: y * reach };
+    }
+
     try {
       const { createAvatar } = await import('https://cdn.jsdelivr.net/npm/@dicebear/core@9.4.2/+esm');
       const thumbs = await import('https://cdn.jsdelivr.net/npm/@dicebear/thumbs@9.4.2/+esm');
-      const face = (seed, colour) => createAvatar(thumbs, { seed, backgroundColor: ['transparent'], shapeColor: [t(colour)], eyesColor: [t('ink')], mouthColor: [t('ink')] }).toString();
+      const mates = [];
+      const mate = (host, seed, colour, flip = false) => {
+        const el = document.createElement('span');
+        el.className = 'mate';
+        host.append(el);
+        const m = { el, seed, colour: t(colour), flip, eyes: OPEN, mouth: CALM, x: 0, y: 0 };
+        mates.push(m);
+        draw(m);
+        return m;
+      };
+      const draw = (m) => {
+        m.el.innerHTML = createAvatar(thumbs, {
+          seed: m.seed, backgroundColor: ['transparent'], shapeColor: [m.colour], eyesColor: [t('ink')], mouthColor: [t('ink')],
+          eyes: [m.eyes], mouth: [m.mouth], faceOffsetX: [m.x], faceOffsetY: [m.y], flip: m.flip,
+        }).toString();
+      };
+
       const cast = document.querySelector('.cast');
-      cast.innerHTML = face('Lumen', 'secondary') + face('Note', 'primary') + face('Sync', 'accent');
+      const crew = [mate(cast, 'Lumen', 'secondary'), mate(cast, 'Note', 'primary'), mate(cast, 'Sync', 'accent', true)];
+      const mascot = mate(document.querySelector('.cta__mascot'), 'Saturday', 'primary');
       cast.classList.add('cast--on');
-      document.querySelector('.cta__mascot').innerHTML = face('Saturday', 'primary');
+
+      // Smile while the pointer or keyboard focus is near them.
+      const smile = (group, on) => group.forEach((m) => { m.mouth = on ? HAPPY : CALM; draw(m); });
+      for (const [zone, group] of [[document.querySelector('.hero__visual'), crew], [document.querySelector('.cta__box'), [mascot]]]) {
+        zone.addEventListener('pointerenter', () => smile(group, true));
+        zone.addEventListener('pointerleave', () => smile(group, false));
+        zone.addEventListener('focusin', () => smile(group, true));
+        zone.addEventListener('focusout', () => smile(group, false));
+      }
+
+      if (!still) {
+        // Blink: each character on its own random timer, eyes closed for 140 ms.
+        const blink = (m) => setTimeout(() => {
+          m.eyes = CLOSED; draw(m);
+          setTimeout(() => { m.eyes = OPEN; draw(m); blink(m); }, 140);
+        }, 2200 + Math.random() * 4000);
+        mates.forEach(blink);
+
+        // Gaze: follow the pointer, at most one re-render per frame.
+        let px = 0, py = 0, queued = false;
+        addEventListener('pointermove', (e) => {
+          px = e.clientX; py = e.clientY;
+          if (queued) return;
+          queued = true;
+          requestAnimationFrame(() => {
+            queued = false;
+            for (const m of mates) {
+              const r = m.el.getBoundingClientRect();
+              const { x, y } = lookOffset(px - (r.left + r.width / 2), py - (r.top + r.height * 0.4));
+              const nx = Math.round((m.flip ? -x : x)), ny = Math.round(y);
+              if (nx !== m.x || ny !== m.y) { m.x = nx; m.y = ny; draw(m); }
+            }
+          });
+        }, { passive: true });
+      }
       document.documentElement.dataset.gen = 'ok';
     } catch (e) { document.documentElement.dataset.gen = 'fallback'; /* hand-drawn character stays */ }
   </script>

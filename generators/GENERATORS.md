@@ -75,6 +75,20 @@ try {
 ```
 A seed always gives the same character, so screenshots are stable. Each style takes its own colour options, such as `shapeColor`, `eyesColor` or `hairColor`, and part lists such as `eyes: [...]` / `mouth: [...]` to rule out expressions that don't fit (a grumpy face on a kawaii page). See the style's page at dicebear.com/styles.
 
+**Animating DiceBear characters.** The output SVG has no stable class names, so CSS can't reach an eye or an arm. Animate in two layers instead:
+- **Whole body, in CSS.** Wrap each character in its own element (`<span class="mate">`) and animate the wrapper with `translate`/`scale` (bob, squash, peek). Keep `rotate` in `transform` so the two compose. Give each character its own duration and a negative delay so they don't move in lockstep.
+- **Face parts, by re-rendering.** `createAvatar` is synchronous and cheap. Keep each character's options in a state object and call it again with one option changed:
+  - **blink:** swap the eyes to a closed variant for about 140 ms on a random 2–6 s timer per character;
+  - **smile:** swap the mouth on `pointerenter`/`focusin` of the surrounding area;
+  - **gaze:** set `faceOffsetX/Y` from the pointer position, re-rendering at most once per animation frame and only when the rounded offset changes.
+- **Reduced motion:** skip the CSS motion, blinks and gaze; keep the hover smile, because it is a state change, not motion.
+- **Mirroring:** use the core `flip: true` option instead of `scaleX(-1)`, and negate the gaze X for flipped characters.
+- **Thumbs variants:**
+  - closed eyes are `variant2W*`; calm open eyes are `variant5W14`;
+  - `mouth: variant2` is the big smile;
+  - `faceOffsetX/Y` range from -15 to 15.
+- Worked example: `previews/07-anthropomorphic`.
+
 ### Rough.js and Rough Notation: hand-drawn strokes (MIT)
 ```js
 const { default: rough } = await import('https://cdn.jsdelivr.net/npm/roughjs@4.6.6/+esm');
