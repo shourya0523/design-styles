@@ -2,6 +2,17 @@
 
 Skill folder for Claude: 50 design styles with tokens, fonts, radii, shapes, open-source assets and the reference image for each.
 
+## Install (Claude Code)
+
+This repo is a Claude Code plugin marketplace with one plugin. You need read access to the private repo.
+
+```bash
+claude plugin marketplace add shourya0523/design-styles
+claude plugin install design-styles@design-styles
+```
+
+To pull in later changes, run `claude plugin marketplace update design-styles`.
+
 - `SKILL.md` — entry point (picker, index, compact catalog for all 50)
 - `styles/` — one full spec per style
 - `tokens/` — drop-in CSS variables per style + `all-tokens.json`

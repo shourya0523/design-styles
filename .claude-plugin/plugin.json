@@ -1,0 +1,7 @@
+{
+  "name": "design-styles",
+  "version": "1.0.0",
+  "description": "50 named visual design styles with color tokens, fonts, open-source generators (Paper Shaders, DiceBear, Rough.js, p5.js, css-doodle) and a live preview of each.",
+  "author": { "name": "Shourya Yadav" },
+  "skills": ["./"]
+}
